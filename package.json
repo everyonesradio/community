@@ -13,7 +13,7 @@
     "@pixi/filter-kawase-blur": "^5.1.1",
     "debounce": "^2.0.0",
     "hsl-to-hex": "^1.0.0",
-    "next": "14.2.10",
+    "next": "14.2.21",
     "pixi.js": "^7.4.0",
     "react": "^18",
     "react-dom": "^18",
