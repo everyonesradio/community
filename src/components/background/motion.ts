@@ -11,7 +11,7 @@
  * interaction fades out and every orb settles back onto its ambient path.
  */
 
-export const IDLE_MS = 6000;
+export const IDLE_MS = 3000;
 
 /** Drifters: share of the pointer offset they follow (0–1), before falloff. */
 const PULL_MIN = 0.16;

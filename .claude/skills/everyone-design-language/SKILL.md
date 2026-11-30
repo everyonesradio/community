@@ -91,7 +91,7 @@ Light is warm paper with saturated orbs; dark is near-black with orbs at lower o
 
 ### 7. Motion marks a change of state
 
-The orbs lean toward the pointer and bounce from clicks, then settle after 6s idle; windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honored globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
+The orbs lean toward the pointer and bounce from clicks, then settle after 3s idle; windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honored globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
 
 ### 8. Every surface has its states
 

@@ -2,6 +2,11 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: Three followers
+
+- **Three follower orbs** instead of two: blue leads (chase rate 4.5), a new indigo one follows (3), violet trails (1.6). Speeds unchanged.
+- **Idle is 3 seconds** (was 6): the orbs settle back sooner once the pointer stops.
+
 ### 2026-11: Notes, Events hidden, orbs that follow
 
 - **Writings is now Notes** (`/notes`, `notes/`). `/writings` redirects permanently. Shorter, less formal, closer to how George writes.
