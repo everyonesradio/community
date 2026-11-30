@@ -4,7 +4,7 @@ Think in phases, not everything at once. Each phase has a goal, a short list of 
 
 **Why this order:** the studio starts on day one because it pays for everything else and George already does the work. Community comes before the directory because a directory with no community is just a list. The agent and ventures come last because they depend on everything before them.
 
-The public version is `/roadmap` (data in `src/data/roadmap.ts`).
+The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from navigation for now; About shows a short version.
 
 ---
 

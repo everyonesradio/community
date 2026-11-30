@@ -9,6 +9,7 @@ import {
   FiMap,
   FiBriefcase,
   FiRadio,
+  FiUsers,
 } from "react-icons/fi";
 
 // ** APIs, Custom Components, Hooks, Utils, etc.
@@ -23,6 +24,7 @@ export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   writings: FiFeather,
   mission: FiCompass,
   services: FiBriefcase,
+  about: FiUsers,
   roadmap: FiMap,
 };
 
@@ -31,6 +33,7 @@ export const directoryFamily: Record<DirectoryKey | "home", PaletteKey> = {
   home: "graphite",
   products: "blue",
   "music-apis": "indigo",
+  about: "rose",
   roadmap: "teal",
   events: "coral",
   writings: "amber",

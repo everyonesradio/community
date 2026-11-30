@@ -38,17 +38,17 @@ The grammar is borrowed from desktop computing: menubar, dock, folders, `.md` do
 
 A surface isn't finished until it moves someone from the left column to the right.
 
-| Surface         | Arrives feeling           | Leaves feeling                                                     |
-| --------------- | ------------------------- | ------------------------------------------------------------------ |
-| Desktop (home)  | "What is this?"           | "A place where music software gets built, and I can open anything" |
-| Products        | "Is any of this real?"    | "These are real, I can try them, and I could help"                 |
-| Product page    | "Should I use this?"      | "I know what it is, how alive it is, and how to contribute"        |
-| Music API Index | "Where do I even start?"  | "I found the API and I know if I can use it"                       |
-| Services        | "Can they help us?"       | "I know what they'd do, how long it takes, and how to start"       |
-| Mission         | "Another community?"      | "I get why it exists and where I fit"                              |
-| Events          | "Is anything happening?"  | "I know what's coming and how to be there"                         |
-| Writings        | "Who's behind this?"      | "There's a point of view here worth following"                     |
-| Roadmap         | "Is this going anywhere?" | "I can see the plan, and what's next"                              |
+| Surface         | Arrives feeling          | Leaves feeling                                                     |
+| --------------- | ------------------------ | ------------------------------------------------------------------ |
+| Desktop (home)  | "What is this?"          | "A place where music software gets built, and I can open anything" |
+| Products        | "Is any of this real?"   | "These are real, I can try them, and I could help"                 |
+| Product page    | "Should I use this?"     | "I know what it is, how alive it is, and how to contribute"        |
+| Music API Index | "Where do I even start?" | "I found the API and I know if I can use it"                       |
+| Services        | "Can they help us?"      | "I know what they'd do, how long it takes, and how to start"       |
+| Mission         | "Another community?"     | "I get why it exists and where I fit"                              |
+| Events          | "Is anything happening?" | "I know what's coming and how to be there"                         |
+| Writings        | "Who's behind this?"     | "There's a point of view here worth following"                     |
+| About           | "Who's behind this?"     | "I know the company, the people, and where it's going"             |
 
 ## Principles
 
@@ -67,7 +67,7 @@ Prefer one real thing over three placeholders. A product with a true "Building" 
 Icon color comes from the palette (`src/config/palette.ts`), and each family means something:
 
 - **Cool = things we build:** blue (products), indigo (APIs and infrastructure), teal (plans and systems)
-- **Warm = people and voice:** amber (writing), coral (gatherings), rose (fans and community)
+- **Warm = people and voice:** amber (writing), coral (gatherings), rose (people: the team, fans and community)
 - **Violet = identity and offer:** mission, services
 - **Graphite = system:** home, archived, neutral
 - **Green is never decoration.** It means _live_.
@@ -92,7 +92,7 @@ Light is warm paper with saturated orbs; dark is near-black with orbs at lower o
 
 ### 7. Motion marks a change of state
 
-Windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honored globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
+The orbs lean toward the pointer and bounce from clicks, then settle after 6s idle; windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honored globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
 
 ### 8. Every surface has its states
 

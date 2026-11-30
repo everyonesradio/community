@@ -160,10 +160,10 @@ export default function Mission() {
             say &ldquo;I wish this app did&hellip;&rdquo; and see it built. As
             products find their footing, we&apos;ll back the teams behind them.{" "}
             <Link
-              href='/roadmap'
+              href='/about#headed'
               className='font-medium text-accent hover:underline'
             >
-              See the roadmap
+              See where we&apos;re headed
             </Link>
             .
           </p>

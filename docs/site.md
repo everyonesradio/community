@@ -16,7 +16,8 @@ src/
     events/             ./events     (data: src/data/events.ts)
     writings/           ./writings   (Substack RSS via src/lib/substack.ts)
     mission/            mission.md
-    roadmap/            roadmap.md   (data: src/data/roadmap.ts)
+    about/              about.md     (data: src/data/team.ts, src/data/roadmap.ts)
+    roadmap/            roadmap.md   hidden from nav & search, still live by URL
     globals.css         Tailwind 4 theme + design tokens (light + dark), glass, buttons, chips
   components/
     shell.tsx           Background + menubar + dock around every page

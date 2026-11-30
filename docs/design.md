@@ -12,11 +12,11 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 | ------------ | --------- | --------- | --------- | ------------------------------------------ | --------------------------------------------- |
 | **Blue**     | `#5b8cff` | `#2350e6` | white     | Build: core output                         | `products/`, Co-Sign                          |
 | **Indigo**   | `#8a7dff` | `#4f37db` | white     | Build: infrastructure                      | `music-apis/`, Playlist API                   |
-| **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md`, Playlist Archives               |
+| **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md` (hidden), Playlist Archives      |
 | **Violet**   | `#b57bff` | `#7a2fdb` | white     | Identity and offer                         | `mission.md`, `services.md`                   |
 | **Amber**    | `#ffbe4d` | `#e8820c` | `#3d2300` | Voice                                      | `writings/`, Algorhythm                       |
 | **Coral**    | `#ff8a6b` | `#e0482c` | white     | People: gatherings                         | `events/`, Bandcamp Store                     |
-| **Rose**     | `#ff7aae` | `#d6336f` | white     | People: fans & community                   | `community/` (next), FanSync                  |
+| **Rose**     | `#ff7aae` | `#d6336f` | white     | People: team, fans & community             | `about.md`, `community/` (next), FanSync      |
 | **Graphite** | `#5a616d` | `#23272f` | white     | System                                     | Home, archived/neutral things, Silence Please |
 | **Green**    | `#3fcf84` | `#0f8f5c` | white     | **Reserved** for "live" and healthy states | Status dots, `Live` badges                    |
 
@@ -63,6 +63,8 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 - Rule of thumb: if it would appear in a file manager or terminal, it's mono.
 
 ## Motion (Framer Motion)
+
+- **The orbs are alive.** On capable devices they lean gently toward the pointer, bounce away from a click with a short springy wobble, and fade back to their ambient drift after 6 seconds without input. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
 
 - Windows open with a short spring (scale 0.97 → 1, y 24 → 0). Nothing else on the page animates in with them.
 - The dock magnifies on hover (pointer devices only); icons are static on touch.

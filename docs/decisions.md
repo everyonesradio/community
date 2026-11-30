@@ -2,6 +2,14 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: About page, roadmap hidden, living orbs
+
+- **About replaces Roadmap on the desktop.** `about.md` covers the company (four divisions, the flywheel), the team (George Arubi, CEO / Founder) and a short "where we're headed" drawn from the roadmap. Rose, because it's about people.
+- **Roadmap is hidden, not deleted.** `/roadmap`, `src/data/roadmap.ts` and `docs/roadmap.md` stay; the page is off the desktop, menubar, dock and sitemap and marked `noindex`. Re-show it by removing `hidden: true` in `src/config/site.ts`.
+- **`/about` no longer redirects to `/mission`.**
+- **The orbs react to the pointer.** Subtle pull toward the cursor, a springy bounce on click, back to the ambient drift after 6s idle. Only where WebGL already runs (not phones, reduced motion or low-power devices).
+- **American English** across copy, docs and skills.
+
 ### 2026-11: Lint, format and import conventions
 
 Same setup as RCC (`hard-drive-frontend`), which shares this stack.
