@@ -138,16 +138,20 @@ export default function Background({ onReady }: { onReady?: () => void }) {
           { length: 8 },
           (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
         );
-        // Two smaller orbs chase the pointer; the second trails the first.
+        // Three smaller orbs chase the pointer, each trailing the one before.
         const h = window.innerHeight;
         const followers = [
           new Orb(PALETTE[0], noise, {
             radius: h / 8,
             follow: { rate: 4.5, dx: 0, dy: 0 },
           }),
-          new Orb(PALETTE[2], noise, {
+          new Orb(PALETTE[1], noise, {
             radius: h / 10,
-            follow: { rate: 1.6, dx: -70, dy: 50 },
+            follow: { rate: 3, dx: 70, dy: 40 },
+          }),
+          new Orb(PALETTE[2], noise, {
+            radius: h / 11,
+            follow: { rate: 1.6, dx: -70, dy: 55 },
           }),
         ];
         const orbs = [...drifters, ...followers];

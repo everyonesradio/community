@@ -64,7 +64,7 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 
 ## Motion (Framer Motion)
 
-- **The orbs are alive.** On capable devices two smaller orbs follow the pointer (one trailing the other), the rest lean toward it, a click makes everything bounce away with a short springy wobble, and after 6 seconds without input (or when the pointer leaves the window) they all settle back into their ambient drift. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
+- **The orbs are alive.** On capable devices three smaller orbs follow the pointer (blue leads, indigo and violet trail), the rest lean toward it, a click makes everything bounce away with a short springy wobble, and after 3 seconds without input (or when the pointer leaves the window) they all settle back into their ambient drift. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
 
 - Windows open with a short spring (scale 0.97 → 1, y 24 → 0). Nothing else on the page animates in with them.
 - The dock magnifies on hover (pointer devices only); icons are static on touch.
