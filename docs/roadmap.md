@@ -19,7 +19,7 @@ The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from 
 - [x] Music API Index: search, categories, "open access" filter, submit-via-issue
 - [x] Products directory mirroring github.com/everyonesradio
 - [x] Notes page (was Writings) wired to Substack RSS (empty state until the first post)
-- [x] Events page (formats, "planning" status), hidden until the first event is set
+- [x] Events page (formats, "planning" status)
 - [x] Public roadmap page
 - [ ] Real copy for every product (see `content-todo.md`)
 - [ ] Screenshots / short videos for each product

@@ -2,7 +2,7 @@
 
 **An open-source community for music & technology.** We build music software with artists, in public: hackathons, keynotes, open-source products, and AI & product consulting.
 
-This repo is the community site: a desktop-style home with the Products directory, the Music API Index, Notes, the Mission, Services and About.
+This repo is the community site: a desktop-style home with the Products directory, the Music API Index, Events, Notes, the Mission, Services and About.
 
 ## Run it
 
