@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { FiGitPullRequest } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
 import { ApiIndex } from "@/components/api-index";
 import { musicApis } from "@/data/music-apis";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Music API Index",
   description:
     "An open index of music APIs for developers: streaming, live, AI & audio, analytics, metadata and more.",
-};
+  path: "/music-apis",
+});
 
 const submitUrl = `${site.links.repo}/issues/new?${new URLSearchParams({
   title: "API Index: add <name>",

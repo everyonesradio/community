@@ -16,7 +16,7 @@ export type ProductStatus = "live" | "beta" | "building" | "archived";
  * - infrastructure: APIs, libraries, SDKs, developer tools
  * - community: built with or by the Everyone community
  */
-export type ProductKind =
+export type ProductType =
   "product" | "experiment" | "infrastructure" | "community";
 
 export interface Product {
@@ -28,10 +28,12 @@ export interface Product {
   tags: string[];
   repo: string;
   url?: string;
-  kind: ProductKind;
+  type: ProductType;
   /** Icon colour family. See docs/design.md for how to pick one. */
   family: PaletteKey;
   glyph: string;
+  /** Screenshots in /public, shown on the product page. */
+  screenshots?: { src: string; alt: string }[];
 }
 
 const gh = (name: string) => `https://github.com/everyonesradio/${name}`;
@@ -47,7 +49,7 @@ export const products: Product[] = [
     tags: ["Fan data", "Artists"],
     repo: gh("fan-sync"),
     url: "https://fan-sync.vercel.app/",
-    kind: "product",
+    type: "product",
     family: "rose",
     glyph: "FS",
   },
@@ -61,7 +63,7 @@ export const products: Product[] = [
     tags: ["AI", "Vinyl", "Discovery"],
     repo: gh("algorhythm"),
     url: "https://algo-rhythm.vercel.app",
-    kind: "product",
+    type: "product",
     family: "amber",
     glyph: "Ar",
   },
@@ -75,7 +77,7 @@ export const products: Product[] = [
     tags: ["Listening"],
     repo: gh("silence-please"),
     url: "https://silence-please.vercel.app",
-    kind: "experiment",
+    type: "experiment",
     family: "graphite",
     glyph: "Sh",
   },
@@ -89,7 +91,7 @@ export const products: Product[] = [
     tags: ["Community", "Discovery"],
     repo: gh("co-sign"),
     url: "https://cosign-beta.vercel.app",
-    kind: "experiment",
+    type: "experiment",
     family: "blue",
     glyph: "Co",
   },
@@ -103,7 +105,7 @@ export const products: Product[] = [
     tags: ["Playlists", "Archive"],
     repo: gh("playlist-archives"),
     url: "https://playlist-archives.vercel.app",
-    kind: "product",
+    type: "product",
     family: "teal",
     glyph: "Pa",
   },
@@ -116,7 +118,7 @@ export const products: Product[] = [
     status: "live",
     tags: ["API", "Python", "Playlists"],
     repo: gh("playlist-api"),
-    kind: "infrastructure",
+    type: "infrastructure",
     family: "indigo",
     glyph: "{}",
   },
@@ -130,7 +132,7 @@ export const products: Product[] = [
     tags: ["Commerce", "Merch"],
     repo: gh("bandcamp-store"),
     url: "https://hifi-challenge-nine.vercel.app",
-    kind: "experiment",
+    type: "experiment",
     family: "coral",
     glyph: "Bc",
   },
@@ -143,9 +145,16 @@ export const statusLabel: Record<ProductStatus, string> = {
   archived: "Archived",
 };
 
-export const kindLabel: Record<ProductKind, string> = {
+export const typeLabel: Record<ProductType, string> = {
   product: "Product",
   experiment: "Experiment",
   infrastructure: "Infrastructure",
   community: "Community",
 };
+
+export const getProduct = (slug: string) =>
+  products.find((p) => p.slug === slug);
+
+/** `everyonesradio/fan-sync` from the repo URL */
+export const repoPath = (p: Product) =>
+  p.repo.replace("https://github.com/", "");

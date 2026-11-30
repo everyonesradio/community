@@ -40,9 +40,14 @@ export function Window({
           <Link
             href='/'
             aria-label='Close window'
-            className='grid h-3 w-3 place-items-center rounded-full bg-[#ff5f57] text-[9px] leading-none text-black/60'
+            className='relative grid h-3 w-3 place-items-center rounded-full bg-[#ff5f57] text-[9px] leading-none text-black/60 outline-none before:absolute before:-inset-2 before:content-[""] focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-transparent'
           >
-            <span className='opacity-0 group-hover:opacity-100'>×</span>
+            <span
+              className='opacity-0 group-focus-within:opacity-100 group-hover:opacity-100'
+              aria-hidden
+            >
+              ×
+            </span>
           </Link>
           <span className='h-3 w-3 rounded-full bg-[#febc2e]' aria-hidden />
           <span className='h-3 w-3 rounded-full bg-[#28c840]' aria-hidden />

@@ -7,7 +7,7 @@ Working notes for the company and the site. Read these before you change anythin
 | [vision.md](./vision.md)                       | What Everyone is, the three identities, the four divisions, the flywheel, IP rules, the Intelligence Layer |
 | [roadmap.md](./roadmap.md)                     | Phases 00–04: goals, deliverables, exit criteria, metrics                                                  |
 | [90-days.md](./90-days.md)                     | The next 12 weeks, sprint by sprint                                                                        |
-| [product-lifecycle.md](./product-lifecycle.md) | Product kinds, stages, and what every product and repo should have                                         |
+| [product-lifecycle.md](./product-lifecycle.md) | Product types, stages, and what every product and repo should have                                         |
 | [design.md](./design.md)                       | Everyone OS design guide: icon colour palette, tokens, type, motion                                        |
 | [decisions.md](./decisions.md)                 | Product and brand decisions, with the reasoning, so we don't relitigate them                               |
 | [adr/](./adr/README.md)                        | Architecture Decision Records for technical choices                                                        |

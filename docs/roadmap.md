@@ -23,8 +23,11 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 - [x] Public roadmap page
 - [ ] Real copy for every product (see `content-todo.md`)
 - [ ] Screenshots / short videos for each product
-- [ ] OG images per page
-- [ ] Custom domain + analytics (Vercel Web Analytics is enough)
+- [x] Preview (OG) images per page, favicon, sitemap, robots
+- [x] Vercel Web Analytics + Speed Insights wired in (enable in the Vercel dashboard)
+- [ ] Custom domain (then set `NEXT_PUBLIC_SITE_URL`)
+- [x] Product detail pages (`/products/[slug]`) with GitHub releases and contributors
+- [x] CI (lint, typecheck, build) and a weekly API Index link check
 
 **Content**
 
@@ -73,7 +76,7 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 - Product lifecycle in place for every repo (see `product-lifecycle.md`)
 - **Music API Index v2**: curated and opinionated, not scraped. Per API: auth, pricing, rate limits, commercial-use limits, SDKs, a short editorial take. New categories: rights & royalties, music creation / generative audio
 - ⌘K command palette across products, APIs, posts and events
-- Event and product pages get their own routes (`/products/[slug]`)
+- Event pages get their own routes
 
 **Exit criteria:** 4+ events run; 1 hackathon done; 2 products at v1 with ≥5 active artist users each; consulting covers operating costs.
 

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
 import { FiArrowRight, FiMail } from "react-icons/fi";
 import { Window } from "@/components/window";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mission",
   description:
     "Music has a software problem. Everyone is an open-source community where artists and builders fix it together.",
-};
+  path: "/mission",
+});
 
 const offering = [
   {
@@ -34,10 +36,7 @@ const offering = [
     n: "04",
     title: "Studio",
     body: "AI and product consulting for artists, labels and music-tech teams: opportunity assessments, product strategy, prototypes and engineering.",
-    link: {
-      href: `mailto:${site.email}?subject=${encodeURIComponent("Consulting enquiry")}`,
-      label: "Work with us",
-    },
+    link: { href: "/services", label: "Services" },
   },
 ];
 

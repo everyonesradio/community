@@ -41,3 +41,19 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 
 - [ ] Verify the Measure of Music "not returning in 2027" claim and stats before using them in any pitch or post.
 - [ ] Decide the org-wide licence (MIT?) so product-lifecycle.md can say it definitively.
+
+## Services (`src/data/services.ts`)
+
+- [ ] Confirm the three packages (AI Audit, Product Sprint, Fractional Product Lead), their lengths and "You get" lines.
+- [ ] Add 2–3 example engagements or past clients once you're happy to name them.
+- [ ] Swap `site.links.studio` (currently email) for a booking link if you use Cal.com or Calendly.
+
+## Vercel settings
+
+- [ ] Enable **Web Analytics** and **Speed Insights** for the project (the code is already in).
+- [ ] Add a `GITHUB_TOKEN` env var (read-only, public repos) so product pages don't hit GitHub's 60 requests/hour limit.
+- [ ] Set `NEXT_PUBLIC_SITE_URL` once the domain is live, so previews, canonical URLs and the sitemap use it.
+
+## Product screenshots
+
+- [ ] Drop images in `public/products/<slug>/` and list them under `screenshots` in `src/data/products.ts`; they appear on each product page.

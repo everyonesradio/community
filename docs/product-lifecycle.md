@@ -2,11 +2,11 @@
 
 How an idea becomes an Everyone product, and how it stays healthy. Every repo in github.com/everyonesradio should be at a known stage.
 
-## Kinds
+## Types
 
-Not every repo is an equally mature product. The directory labels each one (`kind` in `src/data/products.ts`):
+Not every repo is an equally mature product. The directory labels each one (`type` in `src/data/products.ts`):
 
-| Kind               | Meaning                          | Expectations                                      |
+| Type               | Meaning                          | Expectations                                      |
 | ------------------ | -------------------------------- | ------------------------------------------------- |
 | **Product**        | Actively maintained app          | Docs, maintainer, licence, issue triage, releases |
 | **Experiment**     | Early concept or prototype       | Honest README, may break or be archived           |
@@ -25,7 +25,7 @@ Not every repo is an equally mature product. The directory labels each one (`kin
 
 ## Every product listing has
 
-Name and icon · one-line tagline · description · kind · status · category tags · live URL · repo · docs · contributors · licence. (Docs, contributors and licence aren't shown on the site yet; add them as product pages land in Phase 01.)
+Name and icon · one-line tagline · description · type · status · category tags · live URL · repo · docs · contributors · licence. (Licence, contributors and releases show on each product page, pulled from GitHub.)
 
 ## Every product repo has
 

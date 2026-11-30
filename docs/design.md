@@ -13,7 +13,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 | **Blue**     | `#5b8cff` | `#2350e6` | white     | Build: core output                         | `products/`, Co-Sign                          |
 | **Indigo**   | `#8a7dff` | `#4f37db` | white     | Build: infrastructure                      | `music-apis/`, Playlist API                   |
 | **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md`, Playlist Archives               |
-| **Violet**   | `#b57bff` | `#7a2fdb` | white     | Identity                                   | `mission.md`                                  |
+| **Violet**   | `#b57bff` | `#7a2fdb` | white     | Identity and offer                         | `mission.md`, `services.md`                   |
 | **Amber**    | `#ffbe4d` | `#e8820c` | `#3d2300` | Voice                                      | `writings/`, Algorhythm                       |
 | **Coral**    | `#ff8a6b` | `#e0482c` | white     | People: gatherings                         | `events/`, Bandcamp Store                     |
 | **Rose**     | `#ff7aae` | `#d6336f` | white     | People: fans & community                   | `community/` (next), FanSync                  |
@@ -22,7 +22,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 
 ### The rules
 
-1. **Temperature carries meaning.** Cool hues (blue, indigo, teal) are _things we build_. Warm hues (amber, coral, rose) are _people and voice_. Violet is _identity_. Graphite is _system_. Someone scanning the desktop should feel the split between the "workshop" and the "people" without reading a label.
+1. **Temperature carries meaning.** Cool hues (blue, indigo, teal) are _things we build_. Warm hues (amber, coral, rose) are _people and voice_. Violet is _identity and offer_ (who we are, what we sell). Graphite is _system_. Someone scanning the desktop should feel the split between the "workshop" and the "people" without reading a label.
 2. **One family per directory, forever.** Once `events/` is coral it stays coral in the folder, the dock, the window title badge and any page accents. Consistency is what makes it feel like an OS rather than a collage.
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
 4. **Green is never an icon colour.** It means "live". Using it decoratively dilutes the signal.

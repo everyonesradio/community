@@ -12,7 +12,7 @@ An outside strategy write-up (pasted into the session) was reviewed. What we too
 - **Core belief:** artists should be able to influence, build, own and improve the technology that powers their work. → vision.md
 - **Homepage line: "Music is better when everyone builds it."** Bolded at the top of the home intro. Mission keeps "Music has a software problem." as its headline: home is the promise, mission is the argument.
 - **Four divisions: Community, Products, Studio, Ventures.** "Consulting" is now **Studio** on the site; "fund (soon)" is now **ventures (later)**. Don't present Everyone as a VC firm.
-- **Product kinds: product / experiment / infrastructure / community.** Shown on every card in /products. → product-lifecycle.md
+- **Product types: product / experiment / infrastructure / community.** Shown on every card in /products. → product-lifecycle.md
 - **Product lifecycle** (idea → problem → prototype → feedback → release → open contribution → stewardship). → product-lifecycle.md
 - **IP and ownership separation:** contributing never transfers ownership; separate entities for operating company, products and investment vehicle. → vision.md
 - **Intelligence Layer** (product / intelligence / experience layers) and the early decision that products expose capabilities as APIs/tools, with approval, scoping, audit and rollback. → vision.md, ADR 0002
@@ -39,6 +39,7 @@ An outside strategy write-up (pasted into the session) was reviewed. What we too
 - **"Projects" becomes "Products".** `/projects` redirects to `/products`. · Matches the marketplace/directory direction and the studio model. · Done.
 - **Mission copy is short.** Problem (2 sentences), what Everyone is (1 sentence), four offerings, four principles, where it's going. The long manifesto lives in Notion as source material. · Visitors decide in seconds; the old page was a wall of text.
 - **Desktop / OS metaphor stays and goes further.** Menubar + desktop icons + dock + every page is a window. · It's distinctive, it matches the "open source / file directory" idea, and it scales: new sections are just new folders.
+- **Products have a "Type", not a "Kind".** Product / Experiment / Infrastructure / Community. Plainer word, matches how people talk about it.
 - **No "now playing" carousel on the home page.** Replaced with a plain list of the main products. · It read as gimmicky; the desktop should show real work plainly.
 - **One icon palette with meaning.** Cool hues for things we build, warm hues for people and voice, violet for identity, graphite for system, green reserved for "live". → design.md, `src/config/palette.ts`
 - **Light and dark mode, defaulting to system.** Implemented with `next-themes` and CSS variables (`src/app/globals.css`). · Requested; also needed for an OS feel.

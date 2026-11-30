@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiChevronRight } from "react-icons/fi";
 import { products, statusLabel } from "@/data/products";
 import { gradient, palette } from "@/config/palette";
 import { phases } from "@/data/roadmap";
 
-const featured = products.filter((p) => p.kind === "product").slice(0, 3);
+const featured = products.filter((p) => p.type === "product").slice(0, 3);
 
 /** A compact list of the main products, linking out to each one */
 export function ProductsWidget() {
@@ -20,10 +20,8 @@ export function ProductsWidget() {
       <ul className='-mx-2'>
         {featured.map((p) => (
           <li key={p.slug}>
-            <a
-              href={p.url ?? p.repo}
-              target='_blank'
-              rel='noreferrer'
+            <Link
+              href={`/products/${p.slug}`}
               className='group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-fg/6'
             >
               <span
@@ -47,11 +45,11 @@ export function ProductsWidget() {
               <span className='font-mono text-[10px] uppercase tracking-wider text-muted'>
                 {statusLabel[p.status]}
               </span>
-              <FiArrowUpRight
+              <FiChevronRight
                 className='shrink-0 text-muted transition-colors group-hover:text-accent'
                 size={14}
               />
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

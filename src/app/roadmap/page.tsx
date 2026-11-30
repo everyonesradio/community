@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Window, WindowHeader } from "@/components/window";
 import { phases, type PhaseStatus } from "@/data/roadmap";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Roadmap",
   description:
     "What Everyone is building, phase by phase: foundation, community, the directory, the agent and the fund.",
-};
+  path: "/roadmap",
+});
 
 const badge: Record<PhaseStatus, string> = {
   now: "bg-live/15 text-live border-live/30",

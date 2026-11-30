@@ -6,6 +6,7 @@ import {
   FiFeather,
   FiHome,
   FiMap,
+  FiBriefcase,
   FiRadio,
 } from "react-icons/fi";
 import type { DirectoryKey } from "@/config/site";
@@ -18,6 +19,7 @@ export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   events: FiCalendar,
   writings: FiFeather,
   mission: FiCompass,
+  services: FiBriefcase,
   roadmap: FiMap,
 };
 
@@ -30,6 +32,7 @@ export const directoryFamily: Record<DirectoryKey | "home", PaletteKey> = {
   events: "coral",
   writings: "amber",
   mission: "violet",
+  services: "violet",
 };
 
 export const directorySwatch = (key: DirectoryKey | "home"): Swatch =>
