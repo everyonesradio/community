@@ -1,0 +1,21 @@
+---
+description: How to name Everyone, its divisions and its sections
+alwaysApply: true
+---
+
+# Naming
+
+- The company is **Everyone**. "Everyone's Radio" is the legacy name and the GitHub org (`everyonesradio`); use it only when referring to the org or its URLs.
+- Divisions: **Community**, **Products**, **Studio** (AI & product consulting and development; the page is `/services`), **Ventures** (later; never call Everyone a VC firm or fund).
+- **Everyone OS** is the site's design language, not a product.
+- Product **types**: Product, Experiment, Infrastructure, Community (not "kinds").
+- Product statuses: Live, Beta, Building, Archived.
+- Sections by their directory names: Products, Music APIs (the **Music API Index**), Events, Writings, Mission, Services, Roadmap.
+- George is a person, not the brand. Personal essays are George's; launches and site copy are Everyone's.
+
+```
+❌ Everyone's Radio launches a new app
+✅ Everyone releases Algorhythm
+❌ Everyone Fund invested in…
+✅ (not until Phase 04, and then "Everyone Ventures")
+```

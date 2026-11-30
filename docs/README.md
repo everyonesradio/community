@@ -11,8 +11,12 @@ Working notes for the company and the site. Read these before you change anythin
 | [design.md](./design.md)                       | Everyone OS design guide: icon colour palette, tokens, type, motion                                        |
 | [decisions.md](./decisions.md)                 | Product and brand decisions, with the reasoning, so we don't relitigate them                               |
 | [adr/](./adr/README.md)                        | Architecture Decision Records for technical choices                                                        |
+| [glossary.md](./glossary.md)                   | Everyone's vocabulary, for people and agents                                                               |
+| [agents/](./agents/domain.md)                  | Config that agent skills read: issue tracker, triage labels, domain docs                                   |
 | [ideas.md](./ideas.md)                         | Backlog of ideas that aren't on the roadmap yet                                                            |
 | [content-todo.md](./content-todo.md)           | Copy and assets on the site that still need George's input                                                 |
 | [site.md](./site.md)                           | How the site is put together and where to edit things                                                      |
+
+Agent setup (skills, rules, subagents) is described in [`AGENTS.md`](../AGENTS.md) at the repo root.
 
 The public roadmap at `/roadmap` is generated from `src/data/roadmap.ts`. Keep it in step with `roadmap.md`.

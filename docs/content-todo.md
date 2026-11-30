@@ -57,3 +57,7 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 ## Product screenshots
 
 - [ ] Drop images in `public/products/<slug>/` and list them under `screenshots` in `src/data/products.ts`; they appear on each product page.
+
+## Spelling
+
+- [ ] Copy is moving to American English. Existing UK spellings to change when touched: "catalogue", "licence", "prioritised", "personalisation", "colour" (in visible copy, not code identifiers).
