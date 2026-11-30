@@ -41,9 +41,8 @@ export function MenuBar() {
       <nav className='flex min-w-0 items-center gap-1' aria-label='Primary'>
         <Link
           href='/'
-          className='mr-2 flex items-center gap-2 rounded-md px-1.5 py-0.5 font-semibold tracking-tight hover:bg-fg/10'
+          className='ml-3.5 flex items-center gap-2 rounded-md px-1.5 py-0.5 font-semibold tracking-tight hover:bg-fg/10'
         >
-          <span className='h-3.5 w-3.5 rounded-full bg-linear-to-br from-accent to-accent2 shadow-[0_0_12px_rgb(var(--accent)/0.6)]' />
           {site.name}
         </Link>
         {navDirectories.map((d) => {
