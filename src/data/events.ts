@@ -21,7 +21,7 @@ export const eventFormats: EventFormat[] = [
     name: "Listening sessions",
     cadence: "Monthly",
     description:
-      "Records on, phones down. New releases and old favourites, with a short demo slot for something the community built.",
+      "Records on, phones down. New releases and old favorites, with a short demo slot for something the community built.",
   },
   {
     name: "Office hours",

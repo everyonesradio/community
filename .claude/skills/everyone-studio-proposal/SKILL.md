@@ -20,7 +20,7 @@ Call notes or the inbound message, who the client is (artist/manager, label/dist
 
 Start from the packages in `src/data/services.ts` and adapt:
 
-- **AI Audit** (2 weeks): they don't know where AI fits. Output: prioritised opportunities, effort, risk, a recommended first build.
+- **AI Audit** (2 weeks): they don't know where AI fits. Output: prioritized opportunities, effort, risk, a recommended first build.
 - **Product Sprint** (4–6 weeks): a known problem that needs a working prototype tested with real artists or fans.
 - **Fractional Product Lead** (monthly): a team that needs senior product leadership.
 - **Custom**: integrations, MVPs, infrastructure. Still name the outcome and the end date.
@@ -32,7 +32,7 @@ Start from the packages in `src/data/services.ts` and adapt:
 3. **What you get.** Concrete deliverables (doc, prototype, code, roadmap, weekly demos).
 4. **Timeline.** Start, milestones, end.
 5. **Price.** Fixed for audits and sprints; monthly for fractional. Leave a placeholder for George if not given; never invent a number.
-6. **Ownership.** The client owns what we build for them. Open source only if they choose it. Anything we reuse from Everyone's open-source products stays under its licence.
+6. **Ownership.** The client owns what we build for them. Open source only if they choose it. Anything we reuse from Everyone's open-source products stays under its license.
 7. **Next step.** One action: "Reply to confirm and we'll book the kickoff for <date>."
 
 ## Voice

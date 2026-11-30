@@ -22,7 +22,7 @@ Why it matters: Everyone shouldn't depend on one personality, and George's ident
 
 ## The operating model: four divisions
 
-These are a way to organise the work, not four businesses to launch at once.
+These are a way to organize the work, not four businesses to launch at once.
 
 | Division      | What it does                                                                    | Status                          |
 | ------------- | ------------------------------------------------------------------------------- | ------------------------------- |
@@ -73,14 +73,14 @@ Example: a hackathon surfaces a problem → someone prototypes it → Everyone l
 
 ## Ownership and IP (non-negotiable)
 
-- **Contributing to an open-source project never gives Everyone ownership of someone's work.** Open-source licences, commercial licences, equity and investment rights are separate things, agreed separately.
+- **Contributing to an open-source project never gives Everyone ownership of someone's work.** Open-source licenses, commercial licenses, equity and investment rights are separate things, agreed separately.
 - **Keep entities separate** as soon as money is involved: the operating company (brand, community, studio revenue), individual product entities (when one spins out), and any investment vehicle. They can share the brand without sharing ownership or liabilities.
-- **Keep a portfolio register from day one:** every product, contributors, licence, ownership, status. It makes spin-outs and acquisitions clean later.
+- **Keep a portfolio register from day one:** every product, contributors, license, ownership, status. It makes spin-outs and acquisitions clean later.
 - Get a lawyer before the first spin-out or equity conversation. This doc is not legal advice.
 
 ## The long game: the Intelligence Layer
 
-An artist opens Everyone and says _"show me every playlist I'm on"_, _"build me a dashboard of where my listeners are growing"_, or _"I wish my Spotify library had a better way of organising music."_ The AI doesn't just answer; it makes the functionality happen, by configuring, combining or extending open-source tools.
+An artist opens Everyone and says _"show me every playlist I'm on"_, _"build me a dashboard of where my listeners are growing"_, or _"I wish my Spotify library had a better way of organizing music."_ The AI doesn't just answer; it makes the functionality happen, by configuring, combining or extending open-source tools.
 
 Three layers:
 

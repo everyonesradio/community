@@ -9,7 +9,7 @@ Everyone sounds like George talks: a product person and engineer who DJs. Brief,
 - **Specific over clever.** Name the real thing: "AI for vinyls", "an r/spotifyplaylist scraper", "4–6 weeks".
 - **We, not the company.** "We build music software with artists." Address people as "you".
 - **Honest status.** "Building", "Beta", "Description coming soon" beat polished fiction.
-- **American English** (George writes "color"). Note: some existing copy uses UK spellings ("catalogue", "licence", "prioritised"); fix them when you touch that copy.
+- **American English:** color, catalog, license, prioritize, organize. Keep `aria-labelledby` and other API names as they are.
 - **Sentence case** for buttons, headings and labels. Product names keep their own casing (FanSync, Algorhythm).
 - No exclamation marks, no emoji in UI.
 

@@ -8,7 +8,7 @@ This adapts the external review's 90-day plan to where we actually are. Sprint 2
 - [x] Product types: product / experiment / infrastructure / community
 - [x] Website navigation and design system (design.md)
 - [x] Documentation conventions (decisions log, ADRs, product lifecycle)
-- [ ] Audit each existing repo: README, licence, status, maintainer → fix `content-todo.md`
+- [ ] Audit each existing repo: README, license, status, maintainer → fix `content-todo.md`
 
 ## Sprint 2 · Website (weeks 3–4)
 

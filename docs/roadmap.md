@@ -41,7 +41,7 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
   - **Product development**: MVPs, music API integrations, artist and music-company infrastructure
 - [ ] `/services` page (linked from Mission and home)
 - [ ] Land 2 paid engagements
-- [ ] Portfolio register (spreadsheet is fine): product, contributors, licence, status
+- [ ] Portfolio register (spreadsheet is fine): product, contributors, license, status
 
 **Community**
 
@@ -103,10 +103,10 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 
 - Artists describe what they want in plain language
 - The agent maps it to the right open-source product, opens an issue, drafts a PR (or a personal fork)
-- Per-artist forks and personalisation: MySpace-style customisation of music software
+- Per-artist forks and personalization: MySpace-style customization of music software
 - A shared **music-infra SDK** so the agent works against consistent interfaces
 
-**Dependencies:** shared app template (Phase 01), product directory + profiles (Phase 02), enough products to be worth customising.
+**Dependencies:** shared app template (Phase 01), product directory + profiles (Phase 02), enough products to be worth customizing.
 
 ---
 

@@ -2,7 +2,7 @@
 
 The site is an operating system for music and technology: a desktop, folders, a dock, and windows. This doc is the guide for keeping it coherent as it grows.
 
-## Colour: the icon palette
+## Color: the icon palette
 
 Every folder, dock tile, window badge and product icon comes from **one palette** (`src/config/palette.ts`) and **one recipe**:
 
@@ -25,7 +25,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 1. **Temperature carries meaning.** Cool hues (blue, indigo, teal) are _things we build_. Warm hues (amber, coral, rose) are _people and voice_. Violet is _identity and offer_ (who we are, what we sell). Graphite is _system_. Someone scanning the desktop should feel the split between the "workshop" and the "people" without reading a label.
 2. **One family per directory, forever.** Once `events/` is coral it stays coral in the folder, the dock, the window title badge and any page accents. Consistency is what makes it feel like an OS rather than a collage.
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
-4. **Green is never an icon colour.** It means "live". Using it decoratively dilutes the signal.
+4. **Green is never an icon color.** It means "live". Using it decoratively dilutes the signal.
 5. **Amber uses dark ink.** It's the only family light enough that white glyphs fail contrast.
 6. **Brand gradient ≠ icon palette.** The hero wordmark and orbs use the brand trio (blue 222° → indigo 252° → violet 282°, from the original site). Icons sit _beside_ the brand; don't paint icons with the wordmark gradient.
 
@@ -33,7 +33,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 
 Only if a new directory genuinely means something none of the above do. Keep the recipe: pick a hue, `light` ≈ OKLCH L 0.74, `deep` ≈ L 0.54 with the hue shifted ~10° warmer, chroma as high as sRGB allows (~0.18). Check white text on `deep` passes 3:1; if not, give it a dark `ink`.
 
-### Status colours (UI, not icons)
+### Status colors (UI, not icons)
 
 | Status   | Token                | Use                    |
 | -------- | -------------------- | ---------------------- |

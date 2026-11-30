@@ -1,9 +1,9 @@
 ---
 name: everyone-api-index
 description: >-
-  Curate the Everyone Music API Index (src/data/music-apis.ts): add, edit, recategorise or audit
+  Curate the Everyone Music API Index (src/data/music-apis.ts): add, edit, recategorize or audit
   music APIs with verified docs URLs, one-line plain-English descriptions, the right categories
-  and an honest "open access" flag. Use when someone submits an API (GitHub issue labelled
+  and an honest "open access" flag. Use when someone submits an API (GitHub issue labeled
   api-index), asks to add Spotify/Tidal/etc., when the weekly link check opens a link-check issue,
   or when reviewing the index for gaps.
 ---
@@ -18,7 +18,7 @@ The index is **curated and opinionated**, not scraped. Every entry should help a
 - Music-specific, or clearly central to music products (ticketing, audio recognition, rights).
 - The docs URL resolves to developer documentation, not a marketing page or a dead portal.
 
-Leave out: unofficial wrappers, scrapers, dead or invite-only-with-no-path programmes. Mention them in the PR if they're notable.
+Leave out: unofficial wrappers, scrapers, dead or invite-only-with-no-path programs. Mention them in the PR if they're notable.
 
 ## Entry rules
 
@@ -34,7 +34,7 @@ Keep the array grouped roughly by category; the page sorts alphabetically anyway
 
 ## New category?
 
-Only when three or more entries would use it (e.g. "Rights & Royalties", "Generative Audio" from `docs/roadmap.md`). Add it to `apiCategories` and recategorise existing entries in the same PR.
+Only when three or more entries would use it (e.g. "Rights & Royalties", "Generative Audio" from `docs/roadmap.md`). Add it to `apiCategories` and recategorize existing entries in the same PR.
 
 ## Fixing broken links
 

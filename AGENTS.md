@@ -35,7 +35,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 | Path                             | What                                                                           |
 | -------------------------------- | ------------------------------------------------------------------------------ |
 | `src/config/site.ts`             | Name, links, the directory list (desktop, menubar and dock all read it)        |
-| `src/config/palette.ts`          | Icon colour families. Meaning of each is in `docs/design.md`                   |
+| `src/config/palette.ts`          | Icon color families. Meaning of each is in `docs/design.md`                    |
 | `src/data/*.ts`                  | Content: products, music APIs, events, services, roadmap. **Source of truth.** |
 | `src/app/<dir>/page.tsx`         | One route per directory, wrapped in `<Window>`                                 |
 | `src/app/**/opengraph-image.tsx` | Preview images, all via `src/lib/og.tsx`                                       |
@@ -46,7 +46,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 ## Rules that bite
 
 - **Content goes in `src/data/`, not in JSX.** Pages render data. Contributors edit data files.
-- **Tokens only.** Colours come from CSS variables (`bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn`) or `palette.ts`. No hex in components, no Tailwind palette colours (`blue-500`).
+- **Tokens only.** Colors come from CSS variables (`bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn`) or `palette.ts`. No hex in components, no Tailwind palette colors (`blue-500`).
 - **Every page sets metadata through `pageMetadata()`** (`src/lib/metadata.ts`) and has an `opengraph-image.tsx`.
 - **Both themes and phone width (390px)** for every UI change.
 - **External data degrades gracefully.** GitHub and Substack calls return empty results on failure; the page still renders.
@@ -58,7 +58,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with. (`.cursor/rules/commit-message-style.mdc`)
 - **PR titles:** short Title Case headline. (`.cursor/rules/pr-title-style.mdc`)
 - **Branches:** `feature/…`, `fix/…`, `chore/…`, `content/…`. Never commit to `main`.
-- **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetised. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
+- **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetized. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
 - **Comments:** sparing. See `.cursor/rules/comment-style.mdc`.
 - **Naming:** the company is **Everyone**. See `.cursor/rules/product-naming.mdc`.
 

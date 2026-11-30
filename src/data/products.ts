@@ -29,7 +29,7 @@ export interface Product {
   repo: string;
   url?: string;
   type: ProductType;
-  /** Icon colour family. See docs/design.md for how to pick one. */
+  /** Icon color family. See docs/design.md for how to pick one. */
   family: PaletteKey;
   glyph: string;
   /** Screenshots in /public, shown on the product page. */
@@ -58,7 +58,7 @@ export const products: Product[] = [
     name: "Algorhythm",
     tagline: "AI for vinyls.",
     description:
-      "Point it at a record collection and let AI help you dig, catalogue and rediscover what's on the shelf.", // TODO(copy)
+      "Point it at a record collection and let AI help you dig, catalog and rediscover what's on the shelf.", // TODO(copy)
     status: "beta",
     tags: ["AI", "Vinyl", "Discovery"],
     repo: gh("algorhythm"),

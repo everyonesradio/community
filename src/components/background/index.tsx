@@ -87,7 +87,7 @@ export default function Background({ onReady }: { onReady?: () => void }) {
     let disposed = false;
     let onResize: (() => void) | undefined;
 
-    // Pixi 8 initialises asynchronously; the effect may be cleaned up
+    // Pixi 8 initializes asynchronously; the effect may be cleaned up
     // (React Strict Mode, fast navigation) before init resolves.
     app
       .init({ canvas, resizeTo: window, backgroundAlpha: 0, resolution: 1 })

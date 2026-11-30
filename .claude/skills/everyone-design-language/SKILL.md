@@ -1,11 +1,11 @@
 ---
 name: everyone-design-language
 description: >-
-  Everyone OS design language: the desktop/folder/window metaphor, design tokens, the icon colour
+  Everyone OS design language: the desktop/folder/window metaphor, design tokens, the icon color
   palette and what each family means, light and dark themes, motion rules, required states,
   accessibility floor, and the voice and CTA lexicon for the Everyone community site. Use whenever
   building, restyling, reviewing or writing copy for ANY Everyone UI (a page, window, card, desktop
-  icon, dock item, badge, empty state, button label, preview image) and whenever picking a colour,
+  icon, dock item, badge, empty state, button label, preview image) and whenever picking a color,
   palette family, font, spacing, radius, shadow or animation. Also use when asked if something
   "feels on-brand", "looks generic" or "feels like a template". Load it before writing UI code.
 ---
@@ -20,7 +20,7 @@ Read this, then the reference that matches the job:
 
 | Building                                                            | Read                                                     |
 | ------------------------------------------------------------------- | -------------------------------------------------------- |
-| Anything visual: colour, type, spacing, radius, shadow              | `references/tokens.md`                                   |
+| Anything visual: color, type, spacing, radius, shadow               | `references/tokens.md`                                   |
 | A component or page shell, or "what do we already have?"            | `references/components.md`                               |
 | A new directory, list page, detail page, preview image, empty state | `references/recipes.md` (start here for any new surface) |
 | Anything that moves                                                 | `references/motion.md`                                   |
@@ -62,9 +62,9 @@ The OS is presentation. Every directory is a real, server-rendered URL with its 
 
 Prefer one real thing over three placeholders. A product with a true "Building" status beats a polished card for something that doesn't exist. Empty states say what's coming _and_ give a real next action (subscribe, join, submit). Never "Lorem ipsum", never fake numbers.
 
-### 3. Colour carries meaning
+### 3. Color carries meaning
 
-Icon colour comes from the palette (`src/config/palette.ts`), and each family means something:
+Icon color comes from the palette (`src/config/palette.ts`), and each family means something:
 
 - **Cool = things we build:** blue (products), indigo (APIs and infrastructure), teal (plans and systems)
 - **Warm = people and voice:** amber (writing), coral (gatherings), rose (fans and community)
@@ -76,7 +76,7 @@ One family per directory, everywhere it appears: desktop, dock, window badge, pr
 
 ### 4. Tokens, not values
 
-Colours come from the CSS-variable tokens (`bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn`) with Tailwind alpha (`bg-fg/5`, `border-line/10`) or from `palette.ts`. No hex in components, no Tailwind palette colours (`blue-500`), no new one-off shadows. Missing a value? Add a token to `:root` _and_ `.dark` in `globals.css`, then use it.
+Colors come from the CSS-variable tokens (`bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn`) with Tailwind alpha (`bg-fg/5`, `border-line/10`) or from `palette.ts`. No hex in components, no Tailwind palette colors (`blue-500`), no new one-off shadows. Missing a value? Add a token to `:root` _and_ `.dark` in `globals.css`, then use it.
 
 ### 5. Both themes, phone width, every time
 
@@ -92,7 +92,7 @@ Light is warm paper with saturated orbs; dark is near-black with orbs at lower o
 
 ### 7. Motion marks a change of state
 
-Windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honoured globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
+Windows spring open; the dock magnifies on pointer devices; icons drag without navigating. Nothing animates just to be noticed. Reduced motion is honored globally by `<MotionConfig reducedMotion="user">`. The WebGL orbs only run on capable devices (`useLowPower`); everyone else gets `StaticOrbs`. See `references/motion.md`.
 
 ### 8. Every surface has its states
 
@@ -100,7 +100,7 @@ Design the **empty** (Writings before the first post), **degraded** (GitHub API 
 
 ### 9. Accessibility floor
 
-Visible `:focus-visible` on everything interactive. Full keyboard operation (desktop icons are buttons, dock items are links). Skip link stays first in the tab order. Click targets at least 24×24px (use `before:-inset-*` to grow small visual targets, like the close button). Colour is never the only signal: statuses have words. AA contrast in both themes. Names on icon-only controls.
+Visible `:focus-visible` on everything interactive. Full keyboard operation (desktop icons are buttons, dock items are links). Skip link stays first in the tab order. Click targets at least 24×24px (use `before:-inset-*` to grow small visual targets, like the close button). Color is never the only signal: statuses have words. AA contrast in both themes. Names on icon-only controls.
 
 ### 10. Restraint
 
@@ -109,7 +109,7 @@ No cards inside cards. No emoji in UI. No gradients except the palette recipe, t
 ## Before you call it done
 
 - [ ] Right palette family, recipe followed, green only for live
-- [ ] Tokens only, no hex or Tailwind palette colours in TSX
+- [ ] Tokens only, no hex or Tailwind palette colors in TSX
 - [ ] Light and dark, 1440 and 390, captured with `capture.mjs`
 - [ ] Empty/degraded/not-found states handled
 - [ ] Keyboard and focus checked; targets ≥ 24px

@@ -102,7 +102,7 @@ export const phases: Phase[] = [
         items: [
           "Artists describe what they want in plain language",
           "An agent turns it into issues and PRs on open-source apps",
-          "Per-artist forks and personalisation, MySpace-style",
+          "Per-artist forks and personalization, MySpace-style",
           "A shared music-infra SDK under every app",
         ],
       },

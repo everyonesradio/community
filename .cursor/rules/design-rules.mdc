@@ -9,7 +9,7 @@ alwaysApply: false
 ## Build with
 
 - **Existing pieces first:** `Window`, `WindowHeader`, `StatusBadge`, `btn-primary`, `btn-ghost`, `chip`, `glass`, `pageMetadata()`, `renderOg()`. See `references/components.md`.
-- **Tokens only:** `bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn` with Tailwind alpha. Icon colour from `palette.ts` via `gradient()`. No hex in TSX, no Tailwind palette colours.
+- **Tokens only:** `bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn` with Tailwind alpha. Icon color from `palette.ts` via `gradient()`. No hex in TSX, no Tailwind palette colors.
 - **Content in `src/data/`**, never hard-coded in JSX.
 
 ## House rules
