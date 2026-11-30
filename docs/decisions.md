@@ -2,6 +2,10 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: Bigger followers
+
+- **Follower orbs about 30% bigger** (radius ⅙, ⅟7.5 and ⅟8.5 of the viewport height, was ⅛, ⅒, ⅟11), still a touch smaller than the main orbs.
+
 ### 2026-11: Slower followers
 
 - **Follower orbs about 25% slower** (chase rates 3.4 / 2.3 / 1.2, was 4.5 / 3 / 1.6) so they drift after the pointer rather than snap to it.
