@@ -1,29 +1,47 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import Navigation from "@/components/navigation";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Providers } from "@/components/theme-provider";
+import { Shell } from "@/components/shell";
+import { site } from "@/config/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+});
 
 export const metadata: Metadata = {
-  title: "Everyone",
-  description: "Open-Source Community for Music & Technology",
+  title: {
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    title: site.name,
+    description: site.description,
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090e" },
+  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang='en' className='max-w-screen w-screen'>
-      <body
-        className={`${inter.className} flex flex-col justify-center items-center`}
-      >
-        <div className='flex flex-grow w-full mx-0'>
-          <Navigation />
-          <div className='w-full'>{children}</div>
-        </div>
+    <html lang='en' suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable} font-sans`}>
+        <Providers>
+          <Shell>{children}</Shell>
+        </Providers>
       </body>
     </html>
   );
