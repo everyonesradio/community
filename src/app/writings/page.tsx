@@ -1,10 +1,15 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+
+// ** Third-Party Imports
 import { FiArrowUpRight, FiFeather } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window, WindowHeader } from "@/components/window";
-import { getPosts } from "@/lib/substack";
-import { site } from "@/config/site";
 import { gradient, palette } from "@/config/palette";
+import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+import { getPosts } from "@/lib/substack";
 
 export const metadata: Metadata = pageMetadata({
   title: "Writings",

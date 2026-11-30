@@ -1,10 +1,15 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FiArrowRight, FiCheck, FiMail } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window, WindowHeader } from "@/components/window";
 import { site } from "@/config/site";
 import { audiences, packages, practices, steps } from "@/data/services";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",

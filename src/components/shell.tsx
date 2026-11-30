@@ -1,9 +1,15 @@
 "use client";
+
+// ** React Imports
 import dynamic from "next/dynamic";
 import { useState } from "react";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { useLowPower } from "@/lib/hooks";
-import { MenuBar } from "./menu-bar";
+
+// ** Local Imports
 import { Dock } from "./dock";
+import { MenuBar } from "./menu-bar";
 import { StaticOrbs } from "./static-orbs";
 
 const Background = dynamic(() => import("./background"), { ssr: false });

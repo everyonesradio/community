@@ -1,3 +1,4 @@
+// ** Third-Party Imports
 import type { IconType } from "react-icons";
 import {
   FiBox,
@@ -9,8 +10,10 @@ import {
   FiBriefcase,
   FiRadio,
 } from "react-icons/fi";
-import type { DirectoryKey } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { palette, type PaletteKey, type Swatch } from "@/config/palette";
+import type { DirectoryKey } from "@/config/site";
 
 export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   home: FiHome,

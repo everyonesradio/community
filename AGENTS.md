@@ -15,14 +15,20 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind 4 (CSS-
 ## Commands
 
 ```bash
-npm run dev          # localhost:3000
-npm run lint         # ESLint 10 flat config, must be clean
-npm run typecheck    # tsc --noEmit
-npm run build        # production build, must pass
-npm run check:links  # check every Music API Index URL (needs outbound network)
+npm run dev            # localhost:3000
+npm run lint           # ESLint 9 flat config, zero warnings allowed
+npm run lint:fix       # autofix, then run format:imports
+npm run format:imports # add the // ** import section banners
+npm run format         # Prettier
+npm run format:check   # what CI runs
+npm run typecheck      # tsc --noEmit
+npm run build          # production build, must pass
+npm run check:links    # check every Music API Index URL (needs outbound network)
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck and build on every PR. All three pass before a PR is ready.
+A husky pre-commit hook runs lint-staged: import banners + Prettier on staged files.
+
+CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on every PR. All four pass before a PR is ready.
 
 ## Where things live
 
@@ -52,6 +58,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck and build on every PR. All 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with. (`.cursor/rules/commit-message-style.mdc`)
 - **PR titles:** short Title Case headline. (`.cursor/rules/pr-title-style.mdc`)
 - **Branches:** `feature/…`, `fix/…`, `chore/…`, `content/…`. Never commit to `main`.
+- **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetised. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
 - **Comments:** sparing. See `.cursor/rules/comment-style.mdc`.
 - **Naming:** the company is **Everyone**. See `.cursor/rules/product-naming.mdc`.
 

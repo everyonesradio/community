@@ -1,4 +1,7 @@
+// ** React Imports
 import type { MetadataRoute } from "next";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { directories, site } from "@/config/site";
 import { products } from "@/data/products";
 

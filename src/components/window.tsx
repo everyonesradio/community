@@ -1,8 +1,16 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { motion } from "framer-motion";
-import type { DirectoryKey } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { gradient } from "@/config/palette";
+import type { DirectoryKey } from "@/config/site";
+
+// ** Local Imports
 import { directoryFamily, directoryIcons, directorySwatch } from "./icons";
 
 interface WindowProps {

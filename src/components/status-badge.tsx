@@ -1,3 +1,4 @@
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { statusLabel, type ProductStatus } from "@/data/products";
 
 const style: Record<ProductStatus, string> = {
