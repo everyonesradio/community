@@ -1,232 +1,146 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --dark-color: hsl(var(--hue), 100%, 9%);
-  --light-color: hsl(var(--hue), 95%, 98%);
-  --base: hsl(var(--hue), 95%, 50%);
-  --complimentary1: hsl(var(--hue-complimentary1), 95%, 50%);
-  --complimentary2: hsl(var(--hue-complimentary2), 95%, 50%);
+/* Theme is class-based (next-themes sets .dark on <html>) */
+@custom-variant dark (&:is(.dark *));
 
-  --font-family: "Poppins", system-ui;
+/* inline: utilities resolve the vars where they are used, so next/font vars set on <body> work */
+@theme inline {
+  --color-bg: rgb(var(--bg));
+  --color-fg: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-line: rgb(var(--line));
+  --color-accent: rgb(var(--accent));
+  --color-accent2: rgb(var(--accent2));
+  --color-live: rgb(var(--live));
+  --color-warn: rgb(var(--warn));
 
-  --bg-gradient: linear-gradient(
-    to bottom,
-    hsl(var(--hue), 95%, 99%),
-    hsl(var(--hue), 95%, 74%)
-  );
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --shadow-window:
+    0 1px 0 0 rgb(var(--highlight) / 0.06) inset,
+    0 30px 80px -20px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(var(--line) / 0.12);
+  --shadow-icon: 0 8px 24px -8px rgb(0 0 0 / 0.25);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@utility glass {
+  background: rgb(var(--panel) / var(--panel-alpha));
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@utility glass-strong {
+  background: rgb(var(--panel) / 0.86);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
 }
 
-body {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  font-family: var(--font-family);
-  color: var(--dark-color);
-}
-
-.orb-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-  background: var(--bg-gradient);
-  border-radius: 1rem;
-}
-
-strong {
-  font-weight: 600;
-}
-
-.overlay {
-  width: 100%;
-  margin: 3rem 0;
-  padding: 4rem 6rem;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.375);
-  box-shadow: 0 0.75rem 2rem 0 rgba(0, 0, 0, 0.1);
-  border-radius: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.125);
-}
-
-.overlay-main {
-  background: rgba(255, 255, 255, 0.375);
-  box-shadow: 0 0.75rem 2rem 0 rgba(0, 0, 0, 0.1);
-  border-radius: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.125);
-}
-
-.overlay__inner {
-  max-width: 36rem;
-}
-
-.overlay__title {
-  font-size: 1.875rem;
-  line-height: 2.75rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  margin-bottom: 2rem;
-}
-
-.text-gradient {
+@utility text-gradient {
   background-image: linear-gradient(
-    45deg,
-    var(--base) 25%,
-    var(--complimentary2)
+    100deg,
+    rgb(var(--fg)) 10%,
+    rgb(var(--accent)) 55%,
+    rgb(var(--accent2)) 95%
   );
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-background-clip: text;
-  -moz-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
-.overlay__description {
-  font-size: 1rem;
-  line-height: 1.75rem;
-  margin-bottom: 3rem;
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line/10 bg-[rgb(var(--panel)/0.55)] px-2.5 py-1 font-mono text-[11px] leading-none text-muted;
 }
 
-.overlay__btns {
-  width: 100%;
-  max-width: 30rem;
-  display: flex;
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/60 active:scale-[0.98];
 }
 
-.overlay__btn {
-  width: 50%;
-  height: 2.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--light-color);
-  background: var(--dark-color);
-  border: none;
-  border-radius: 0.5rem;
-  transition: transform 150ms ease;
-  outline-color: hsl(var(--hue), 95%, 50%);
+@utility btn-primary {
+  @apply btn bg-fg text-bg hover:opacity-90;
 }
 
-.overlay__btn:hover {
-  transform: scale(1.05);
-  cursor: pointer;
+@utility btn-ghost {
+  @apply btn border border-line/15 bg-fg/3 hover:bg-fg/7;
 }
 
-.overlay__btn--transparent {
-  background: transparent;
-  color: var(--dark-color);
-  border: 2px solid var(--dark-color);
-  border-width: 2px;
-  margin-right: 0.75rem;
+@utility prose-os {
+  & p {
+    @apply leading-relaxed text-fg/80;
+  }
+  & p + p {
+    @apply mt-4;
+  }
 }
 
-a {
-  text-decoration: none;
-  color: var(--dark-color);
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+@layer base {
+  /* ------------------------------------------------------------------
+   Design tokens. Values are RGB channels so Tailwind can apply alpha:
+   `bg-fg/10`, `text-muted`, `border-line/20`, etc.
+   ------------------------------------------------------------------ */
+  :root {
+    --bg: 244 243 239; /* warm paper */
+    --fg: 17 17 22;
+    --muted: 98 98 110;
+    --line: 17 17 22;
+    --highlight: 255 255 255;
+    --panel: 255 255 255;
+    --panel-alpha: 0.66;
+    --accent: 37 88 252; /* hue 222 — the original Everyone blue */
+    --accent2: 140 46 250; /* hue 282 */
+    --live: 22 163 74;
+    --warn: 217 119 6;
+
+    --desktop-dot: rgb(17 17 22 / 0.07);
+    --orb-alpha: 0.7;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 8 9 14;
+    --fg: 236 235 242;
+    --muted: 150 150 166;
+    --line: 255 255 255;
+    --highlight: 255 255 255;
+    --panel: 18 19 28;
+    --panel-alpha: 0.62;
+    --accent: 110 140 255;
+    --accent2: 182 120 255;
+    --live: 74 222 128;
+    --warn: 251 191 36;
+
+    --desktop-dot: rgb(255 255 255 / 0.06);
+    --orb-alpha: 0.42;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
 }
 
-/* Not too many browser support this yet but it's good to add! */
-@media (prefers-contrast: high) {
+/* Dotted desktop grid that sits on top of the orbs */
+@utility desktop-grid {
+  background-image: radial-gradient(var(--desktop-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Hide the orbs for people who ask for more contrast */
+@media (prefers-contrast: more) {
   .orb-canvas {
     display: none;
   }
-}
-
-@media only screen and (max-width: 1140px) {
-  .overlay {
-    padding: 4rem 4rem;
-  }
-}
-
-@media only screen and (max-width: 840px) {
-  body {
-    padding: 1.5rem;
-  }
-
-  .overlay {
-    padding: 4rem;
-    height: auto;
-  }
-
-  .overlay__title {
-    font-size: 1.25rem;
-    line-height: 2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .overlay__description {
-    font-size: 0.875rem;
-    line-height: 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .overlay {
-    padding: 1.5rem;
-  }
-
-  .overlay__btns {
-    flex-wrap: wrap;
-  }
-
-  .overlay__btn {
-    width: 100%;
-    font-size: 0.75rem;
-    margin-right: 0;
-  }
-
-  .overlay__btn:first-child {
-    margin-bottom: 1rem;
-  }
-}
-
-.icon-background {
-  display: flex;
-  width: 42px; /* Adjust size as needed */
-  height: 42px; /* Adjust size as needed */
-  background-color: rgba(255, 255, 255, 0.375); /* bg-white/[0.375] */
-  box-shadow: 0 0.75rem 2rem 0 rgba(0, 0, 0, 0.1); /* shadow-[0_0.75rem_2rem_0_rgba(0,0,0,0.1)] */
-  border-radius: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  align-items: center;
-  justify-content: center;
-}
-
-.icon-background:hover {
-  transform: scale(1.05);
-  cursor: pointer;
-}
-
-.bubble-overlay {
-  box-shadow: 0 0.75px 2px 0 rgba(0, 0, 0, 0.1);
-  border-radius: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  padding: 8px;
 }

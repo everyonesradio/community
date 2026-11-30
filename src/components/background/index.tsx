@@ -1,244 +1,150 @@
 "use client";
-// Thank you George Francis:
+// Generative orb background. Originally adapted from George Francis:
 // https://georgefrancis.dev/writing/create-a-generative-landing-page-and-webgl-powered-background/
-import React, { useEffect } from "react";
-import * as PIXI from "pixi.js";
-import { KawaseBlurFilter } from "@pixi/filter-kawase-blur";
+import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
+import { Application, Container, Graphics } from "pixi.js";
+import { KawaseBlurFilter } from "pixi-filters";
 import { createNoise2D } from "simplex-noise";
-import hsl from "hsl-to-hex";
-import debounce from "debounce";
 
-// return a random number within a range
-const random = (min: number, max: number): number => {
-  return Math.random() * (max - min) + min;
+const random = (min: number, max: number) => Math.random() * (max - min) + min;
+const map = (n: number, a1: number, b1: number, a2: number, b2: number) =>
+  ((n - a1) / (b1 - a1)) * (b2 - a2) + a2;
+
+/** hsl(h, s%, l%) → 0xRRGGBB */
+const hslToInt = (h: number, s: number, l: number) => {
+  s /= 100;
+  l /= 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) =>
+    Math.round(
+      255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))
+    );
+  return (f(0) << 16) + (f(8) << 8) + f(4);
 };
 
-// map a number from 1 range to another
-const map = (
-  n: number,
-  start1: number,
-  end1: number,
-  start2: number,
-  end2: number
-): number => {
-  return ((n - start1) / (end1 - start1)) * (end2 - start2) + start2;
+// The original Everyone palette: base hue 222 with two complements.
+const PALETTE = [222, 252, 282].map((h) => hslToInt(h, 95, 50));
+
+const ORB_ALPHA = { light: 0.72, dark: 0.5 } as const;
+
+type Bounds = { x: [number, number]; y: [number, number] };
+
+const getBounds = (): Bounds => {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const mobile = w < 768;
+  const spread = mobile ? w / 2.5 : w / 5;
+  const ox = mobile ? w / 2 : w * 0.7;
+  const oy = mobile ? h * 0.85 : h * 0.6;
+  return { x: [ox - spread, ox + spread], y: [oy - spread, oy + spread] };
 };
 
-// Create a new simplex noise instance
-const noise2D = new (createNoise2D as any)();
-
-const lerpColor = (start: number, end: number, t: number) => {
-  const startRGB = {
-    r: (start >> 16) & 255,
-    g: (start >> 8) & 255,
-    b: start & 255,
-  };
-  const endRGB = {
-    r: (end >> 16) & 255,
-    g: (end >> 8) & 255,
-    b: end & 255,
-  };
-
-  const r = Math.round(startRGB.r + (endRGB.r - startRGB.r) * t);
-  const g = Math.round(startRGB.g + (endRGB.g - startRGB.g) * t);
-  const b = Math.round(startRGB.b + (endRGB.b - startRGB.b) * t);
-
-  return (r << 16) + (g << 8) + b;
-};
-
-// ColorPalette class
-class ColorPalette {
-  hue!: number;
-  complimentaryHue1!: number;
-  complimentaryHue2!: number;
-  saturation!: number;
-  lightness!: number;
-  baseColor!: string;
-  complimentaryColor1!: string;
-  complimentaryColor2!: string;
-  colorChoices!: string[];
-
-  constructor() {
-    this.setColors();
-    this.setCustomProperties();
-  }
-
-  setColors() {
-    this.hue = 222;
-    this.complimentaryHue1 = 252;
-    this.complimentaryHue2 = 282;
-    this.saturation = 95;
-    this.lightness = 50;
-
-    this.baseColor = hsl(this.hue, this.saturation, this.lightness);
-    this.complimentaryColor1 = hsl(
-      this.complimentaryHue1,
-      this.saturation,
-      this.lightness
-    );
-    this.complimentaryColor2 = hsl(
-      this.complimentaryHue2,
-      this.saturation,
-      this.lightness
-    );
-
-    this.colorChoices = [
-      this.baseColor,
-      this.complimentaryColor1,
-      this.complimentaryColor2,
-    ];
-  }
-
-  randomColor(): string {
-    return this.colorChoices[~~random(0, this.colorChoices.length)].replace(
-      "#",
-      "0x"
-    );
-  }
-
-  setCustomProperties() {
-    document.documentElement.style.setProperty("--hue", this.hue.toString());
-    document.documentElement.style.setProperty(
-      "--hue-complimentary1",
-      this.complimentaryHue1.toString()
-    );
-    document.documentElement.style.setProperty(
-      "--hue-complimentary2",
-      this.complimentaryHue2.toString()
-    );
-  }
-}
-
-// Orb class
 class Orb {
-  bounds: { x: { min: number; max: number }; y: { min: number; max: number } };
-  x: number;
-  y: number;
-  scale: number;
-  fill: number;
-  radius: number;
-  xOff: number;
-  yOff: number;
-  inc: number;
-  graphics: PIXI.Graphics;
+  graphics = new Graphics();
+  radius = random(window.innerHeight / 6, window.innerHeight / 3);
+  xOff = random(0, 1000);
+  yOff = random(0, 1000);
+  inc = 0.0018;
 
-  constructor(fill: number = 0x000000) {
-    this.bounds = this.setBounds();
-    this.x = random(this.bounds["x"].min, this.bounds["x"].max);
-    this.y = random(this.bounds["y"].min, this.bounds["y"].max);
-    this.scale = 1;
-    this.fill = fill;
-    this.radius = random(window.innerHeight / 6, window.innerHeight / 3);
-    this.xOff = random(0, 1000);
-    this.yOff = random(0, 1000);
-    this.inc = 0.002;
-
-    this.graphics = new PIXI.Graphics();
-    this.graphics.alpha = 0.825;
-
-    window.addEventListener(
-      "resize",
-      debounce(() => {
-        this.bounds = this.setBounds();
-      }, 250)
-    );
+  constructor(
+    fill: number,
+    private noise: (x: number, y: number) => number
+  ) {
+    // Draw once; each frame only moves and scales the shape.
+    this.graphics.circle(0, 0, this.radius).fill(fill);
   }
 
-  setBounds(): {
-    x: { min: number; max: number };
-    y: { min: number; max: number };
-  } {
-    const maxDist =
-      window.innerWidth < 1000 ? window.innerWidth / 3 : window.innerWidth / 5;
-    const originX = window.innerWidth / 1.25;
-    const originY =
-      window.innerWidth < 1000
-        ? window.innerHeight
-        : window.innerHeight / 1.375;
-
-    return {
-      x: {
-        min: originX - maxDist,
-        max: originX + maxDist,
-      },
-      y: {
-        min: originY - maxDist,
-        max: originY + maxDist,
-      },
-    };
-  }
-
-  update() {
-    const xNoise = noise2D(this.xOff, this.xOff);
-    const yNoise = noise2D(this.yOff, this.yOff);
-    const scaleNoise = noise2D(this.xOff, this.yOff);
-
-    this.x = map(xNoise, -1, 1, this.bounds["x"].min, this.bounds["x"].max);
-    this.y = map(yNoise, -1, 1, this.bounds["y"].min, this.bounds["y"].max);
-    this.scale = map(scaleNoise, -1, 1, 0.5, 1);
-
+  step(bounds: Bounds) {
+    const n = this.noise;
+    const x = map(n(this.xOff, this.xOff), -1, 1, ...bounds.x);
+    const y = map(n(this.yOff, this.yOff), -1, 1, ...bounds.y);
+    const scale = map(n(this.xOff, this.yOff), -1, 1, 0.5, 1);
     this.xOff += this.inc;
     this.yOff += this.inc;
-  }
 
-  render() {
-    this.graphics.x = this.x;
-    this.graphics.y = this.y;
-    this.graphics.scale.set(this.scale);
-
-    this.graphics.clear();
-
-    this.graphics.beginFill(this.fill);
-    this.graphics.drawCircle(0, 0, this.radius);
-    this.graphics.endFill();
+    this.graphics.position.set(x, y);
+    this.graphics.scale.set(scale);
   }
 }
 
-const Background = () => {
+export default function Background({ onReady }: { onReady?: () => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const layerRef = useRef<Container | null>(null);
+  const { resolvedTheme } = useTheme();
+
   useEffect(() => {
-    const initPixi = async () => {
-      const app = new PIXI.Application({
-        view: document.querySelector(".orb-canvas") as HTMLCanvasElement,
-        resizeTo: window,
-        backgroundAlpha: 0,
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const app = new Application();
+    let ready = false;
+    let disposed = false;
+    let onResize: (() => void) | undefined;
+
+    // Pixi 8 initialises asynchronously; the effect may be cleaned up
+    // (React Strict Mode, fast navigation) before init resolves.
+    app
+      .init({ canvas, resizeTo: window, backgroundAlpha: 0, resolution: 1 })
+      .then(() => {
+        ready = true;
+        if (disposed) {
+          app.destroy({ removeView: false }, { children: true });
+          return;
+        }
+
+        const noise = createNoise2D();
+        const layer = new Container();
+        layer.filters = [
+          new KawaseBlurFilter({ strength: 30, quality: 10, clamp: true }),
+        ];
+        layer.alpha = document.documentElement.classList.contains("dark")
+          ? ORB_ALPHA.dark
+          : ORB_ALPHA.light;
+        app.stage.addChild(layer);
+        layerRef.current = layer;
+        onReady?.();
+
+        let bounds = getBounds();
+        onResize = () => (bounds = getBounds());
+        window.addEventListener("resize", onResize);
+
+        const orbs = Array.from(
+          { length: 9 },
+          (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
+        );
+        orbs.forEach((orb) => layer.addChild(orb.graphics));
+
+        const tick = () => orbs.forEach((orb) => orb.step(bounds));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          tick();
+        } else {
+          app.ticker.add(tick);
+        }
       });
 
-      const colorPalette = new ColorPalette();
-
-      app.stage.filters = [new KawaseBlurFilter(30, 10, true)];
-
-      let orbs: Orb[] = [];
-
-      for (let i = 0; i < 10; i++) {
-        const orb = new Orb(
-          parseInt(colorPalette.randomColor().replace("0x", ""), 16)
-        );
-        app.stage.addChild(orb.graphics);
-        orbs.push(orb);
-      }
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        app.ticker.add(() => {
-          orbs.forEach((orb) => {
-            orb.update();
-            orb.render();
-          });
-        });
-      } else {
-        orbs.forEach((orb) => {
-          orb.update();
-          orb.render();
-        });
-      }
-
-      colorPalette.setColors();
-      colorPalette.setCustomProperties();
+    return () => {
+      disposed = true;
+      layerRef.current = null;
+      if (onResize) window.removeEventListener("resize", onResize);
+      if (ready) app.destroy({ removeView: false }, { children: true });
     };
-
-    initPixi();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- init once
   }, []);
 
-  return <canvas className='orb-canvas' />;
-};
+  useEffect(() => {
+    if (layerRef.current) {
+      layerRef.current.alpha =
+        resolvedTheme === "dark" ? ORB_ALPHA.dark : ORB_ALPHA.light;
+    }
+  }, [resolvedTheme]);
 
-export default Background;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden
+      className='orb-canvas pointer-events-none fixed inset-0 -z-10 h-full w-full'
+    />
+  );
+}

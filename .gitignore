@@ -35,3 +35,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design captures (may show unreleased work)
+design-captures/
+
+# third-party agent skills, installed locally by scripts/update-agent-skills.sh
+.agents/
+skills-lock.json
+.claude/skills/*
+!.claude/skills/everyone-*/
+.cursor/skills/
+.claude/settings.local.json

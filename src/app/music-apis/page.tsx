@@ -1,21 +1,52 @@
-"use client";
-import React from "react";
-import { projectsGridData } from "@/data/projects.data";
-import FilterGrid from "@/components/filter-grid";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { FiGitPullRequest } from "react-icons/fi";
+import { Window, WindowHeader } from "@/components/window";
+import { ApiIndex } from "@/components/api-index";
+import { musicApis } from "@/data/music-apis";
+import { site } from "@/config/site";
 
-const MusicAPIs = () => {
+export const metadata: Metadata = pageMetadata({
+  title: "Music API Index",
+  description:
+    "An open index of music APIs for developers: streaming, live, AI & audio, analytics, metadata and more.",
+  path: "/music-apis",
+});
+
+const submitUrl = `${site.links.repo}/issues/new?${new URLSearchParams({
+  title: "API Index: add <name>",
+  body: "**Name:**\n**Docs URL:**\n**What it does (one line):**\n**Category:**\n**Free tier?**",
+  labels: "api-index",
+})}`;
+
+export default function MusicAPIs() {
   return (
-    <main className='flex flex-col items-center justify-center min-h-screen p-4 w-full max-w-screen'>
-      <div className='items-center justify-center lg:flex flex-col lg:pw-24 lg:m-10 mx-0 w-full max-w-screen min-h-screen'>
-        <div className='text-center text-white w-full'>
-          <h1 className='text-2xl lg:text-3xl leading-normal font-bold text-gradient'>
-            MUSIC API INDEX
-          </h1>
-        </div>
-        <FilterGrid items={projectsGridData} />
+    <Window
+      dir='music-apis'
+      path='~/everyone/music-apis'
+      status={
+        <>
+          <span>{musicApis.length} APIs</span>
+          <span>community maintained</span>
+        </>
+      }
+    >
+      <div className='flex flex-col justify-between gap-4 sm:flex-row sm:items-end'>
+        <WindowHeader eyebrow='./music-apis' title='The Music API Index'>
+          Everything you can build on, in one place. Streaming catalogues, live
+          events, AI audio tools, analytics and open metadata, for your next
+          hack or your next company.
+        </WindowHeader>
+        <a
+          href={submitUrl}
+          target='_blank'
+          rel='noreferrer'
+          className='btn-ghost mb-8 shrink-0 self-start sm:self-auto'
+        >
+          <FiGitPullRequest /> Submit an API
+        </a>
       </div>
-    </main>
+      <ApiIndex />
+    </Window>
   );
-};
-
-export default MusicAPIs;
+}

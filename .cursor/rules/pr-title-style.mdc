@@ -1,0 +1,19 @@
+---
+description: Pull request title style
+alwaysApply: true
+---
+
+# PR titles
+
+PR titles are not commit messages. A short **Title Case** headline for the change's intent:
+
+- a few words: the theme, not the implementation
+- capitalize principal words; short prepositions stay lowercase (`on`, `to`, `for`, `w/`)
+- `&` for and, `w/` for with; no prefix; no trailing period
+- details, issue links and checks go in the PR body
+
+```
+❌ feat: add services page and product detail pages and OG images
+✅ Add Services, Product Pages & Link Previews
+✅ Agent Skills & Rules for Everyone
+```

@@ -1,0 +1,16 @@
+---
+description: Editing site content in src/data
+globs: src/data/**
+alwaysApply: false
+---
+
+# Content data
+
+`src/data/*.ts` is the source of truth for products, music APIs, events, services and the roadmap. Pages only render it.
+
+- Products: follow `.claude/skills/everyone-add-product/SKILL.md`.
+- Music APIs: follow `.claude/skills/everyone-api-index/SKILL.md`.
+- Roadmap: keep `src/data/roadmap.ts` in step with `docs/roadmap.md`.
+- Services: draft copy; George confirms packages and prices (`docs/content-todo.md`).
+- Copy follows `.claude/skills/everyone-design-language/references/voice.md`.
+- Never invent facts (features, numbers, clients, dates). Mark unknowns `TODO(copy)` and list them in `docs/content-todo.md`.

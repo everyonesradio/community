@@ -1,0 +1,22 @@
+---
+description: Git commit message style
+alwaysApply: true
+---
+
+# Commit messages
+
+One short sentence about **why**:
+
+- all lowercase, including the first word
+- no Conventional Commits prefix (`feat:`, `fix:`, `chore(scope):`)
+- no special characters except `&` for "and" and `w/` for "with"
+- one line; no file lists
+
+```
+❌ feat(products): Add product detail pages
+❌ Added product pages and updated data
+✅ give each product its own page w/ releases & contributors
+✅ call product kinds types across the site & docs
+```
+
+Trailers required by tooling (e.g. `Co-Authored-By`) go after a blank line and don't count as the message.
