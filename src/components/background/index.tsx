@@ -143,15 +143,15 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         const followers = [
           new Orb(PALETTE[0], noise, {
             radius: h / 8,
-            follow: { rate: 4.5, dx: 0, dy: 0 },
+            follow: { rate: 3.4, dx: 0, dy: 0 },
           }),
           new Orb(PALETTE[1], noise, {
             radius: h / 10,
-            follow: { rate: 3, dx: 70, dy: 40 },
+            follow: { rate: 2.3, dx: 70, dy: 40 },
           }),
           new Orb(PALETTE[2], noise, {
             radius: h / 11,
-            follow: { rate: 1.6, dx: -70, dy: 55 },
+            follow: { rate: 1.2, dx: -70, dy: 55 },
           }),
         ];
         const orbs = [...drifters, ...followers];
