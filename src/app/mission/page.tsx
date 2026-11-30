@@ -23,7 +23,7 @@ const offering = [
     n: "01",
     title: "Community",
     body: "Hackathons, keynotes and listening sessions that put artists, developers and music companies in the same room, and give them something to build.",
-    link: { href: site.links.discord, label: "Join the Discord" },
+    link: { href: "/events", label: "Events" },
   },
   {
     n: "02",

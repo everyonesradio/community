@@ -46,6 +46,7 @@ A surface isn't finished until it moves someone from the left column to the righ
 | Music API Index | "Where do I even start?" | "I found the API and I know if I can use it"                       |
 | Services        | "Can they help us?"      | "I know what they'd do, how long it takes, and how to start"       |
 | Mission         | "Another community?"     | "I get why it exists and where I fit"                              |
+| Events          | "Is anything happening?" | "I know what's coming and how to be there"                         |
 | Notes           | "Who's behind this?"     | "There's a point of view here worth following"                     |
 | About           | "Who's behind this?"     | "I know the company, the people, and where it's going"             |
 

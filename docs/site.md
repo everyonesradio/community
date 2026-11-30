@@ -13,7 +13,7 @@ src/
     products/[slug]/    product pages (GitHub data via src/lib/github.ts)
     services/           services.md  (data: src/data/services.ts)
     music-apis/         ./music-apis (data: src/data/music-apis.ts)
-    events/             ./events     hidden from nav & search, still live by URL
+    events/             ./events     (data: src/data/events.ts)
     notes/              ./notes      (Substack RSS via src/lib/substack.ts; /writings redirects here)
     mission/            mission.md
     about/              about.md     (data: src/data/team.ts, src/data/roadmap.ts)

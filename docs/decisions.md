@@ -2,6 +2,10 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: Events back
+
+- **Events is visible again** on the desktop, menubar, dock and sitemap, and indexable. Mission's Community card links to it again. The roadmap stays hidden.
+
 ### 2026-11: Bigger followers
 
 - **Follower orbs about 30% bigger** (radius ⅙, ⅟7.5 and ⅟8.5 of the viewport height, was ⅛, ⅒, ⅟11), still a touch smaller than the main orbs.
