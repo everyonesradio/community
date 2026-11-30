@@ -93,13 +93,17 @@ class Orb {
 }
 
 export default function Background({ onReady }: { onReady?: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<Container | null>(null);
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const host = hostRef.current;
+    if (!host) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "block h-full w-full";
+    host.appendChild(canvas);
 
     const app = new Application();
     let ready = false;
@@ -208,6 +212,7 @@ export default function Background({ onReady }: { onReady?: () => void }) {
       if (onResize) window.removeEventListener("resize", onResize);
       detachPointer?.();
       if (ready) app.destroy({ removeView: false }, { children: true });
+      canvas.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- init once
   }, []);
@@ -220,8 +225,8 @@ export default function Background({ onReady }: { onReady?: () => void }) {
   }, [resolvedTheme]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={hostRef}
       aria-hidden
       className='orb-canvas pointer-events-none fixed inset-0 -z-10 h-full w-full'
     />
