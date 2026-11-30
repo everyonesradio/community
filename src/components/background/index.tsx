@@ -142,15 +142,15 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         const h = window.innerHeight;
         const followers = [
           new Orb(PALETTE[0], noise, {
-            radius: h / 8,
+            radius: h / 6,
             follow: { rate: 3.4, dx: 0, dy: 0 },
           }),
           new Orb(PALETTE[1], noise, {
-            radius: h / 10,
+            radius: h / 7.5,
             follow: { rate: 2.3, dx: 70, dy: 40 },
           }),
           new Orb(PALETTE[2], noise, {
-            radius: h / 11,
+            radius: h / 8.5,
             follow: { rate: 1.2, dx: -70, dy: 55 },
           }),
         ];
