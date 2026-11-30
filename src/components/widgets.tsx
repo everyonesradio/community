@@ -5,7 +5,7 @@ import { products, statusLabel } from "@/data/products";
 import { gradient, palette } from "@/config/palette";
 import { phases } from "@/data/roadmap";
 
-const featured = products.filter((p) => p.kind === "product").slice(0, 3);
+const featured = products.filter((p) => p.type === "product").slice(0, 3);
 
 /** A compact list of the main products, linking out to each one */
 export function ProductsWidget() {

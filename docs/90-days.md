@@ -5,7 +5,7 @@ This adapts the external review's 90-day plan to where we actually are. Sprint 2
 ## Sprint 1 · Foundation (weeks 1–2)
 
 - [x] Positioning and mission (vision.md, /mission)
-- [x] Product taxonomy: product / experiment / infrastructure / community
+- [x] Product types: product / experiment / infrastructure / community
 - [x] Website navigation and design system (design.md)
 - [x] Documentation conventions (decisions log, ADRs, product lifecycle)
 - [ ] Audit each existing repo: README, licence, status, maintainer → fix `content-todo.md`

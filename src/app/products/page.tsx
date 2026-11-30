@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FiArrowUpRight, FiGithub, FiPlus } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
 import { StatusBadge } from "@/components/status-badge";
-import { kindLabel, products } from "@/data/products";
+import { typeLabel, products } from "@/data/products";
 import { gradient, palette } from "@/config/palette";
 import { site } from "@/config/site";
 
@@ -56,7 +56,7 @@ export default function Products() {
               <StatusBadge status={p.status} />
             </div>
             <p className='mt-4 font-mono text-[10px] uppercase tracking-widest text-muted'>
-              {kindLabel[p.kind]}
+              {typeLabel[p.type]}
             </p>
             <h2 className='text-lg font-semibold'>
               <Link

@@ -13,7 +13,7 @@ import { Window } from "@/components/window";
 import { StatusBadge } from "@/components/status-badge";
 import { gradient, palette } from "@/config/palette";
 import { site } from "@/config/site";
-import { getProduct, kindLabel, products, repoPath } from "@/data/products";
+import { getProduct, typeLabel, products, repoPath } from "@/data/products";
 import { pageMetadata } from "@/lib/metadata";
 import { getContributors, getReleases, getRepo } from "@/lib/github";
 
@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
   ]);
 
   const details: [string, React.ReactNode][] = [
-    ["Kind", kindLabel[p.kind]],
+    ["Type", typeLabel[p.type]],
     ["Status", <StatusBadge key='s' status={p.status} />],
     ["Language", repo?.language ?? "—"],
     ["Licence", repo?.license ?? "Not set yet"],
@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
         </span>
         <div className='min-w-0 flex-1'>
           <p className='font-mono text-xs tracking-[0.2em] text-accent uppercase'>
-            {kindLabel[p.kind]}
+            {typeLabel[p.type]}
           </p>
           <h1 className='mt-1 text-3xl font-semibold tracking-tight sm:text-4xl'>
             {p.name}
