@@ -1,10 +1,15 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FaDiscord } from "react-icons/fa";
 import { FiArrowRight, FiMail } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window } from "@/components/window";
 import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Mission",
@@ -18,13 +23,16 @@ const offering = [
     n: "01",
     title: "Community",
     body: "Hackathons, keynotes and listening sessions that put artists, developers and music companies in the same room, and give them something to build.",
-    link: { href: "/events", label: "Events" },
+    link: { href: site.links.discord, label: "Join the Discord" },
   },
   {
     n: "02",
     title: "Artists",
     body: "Artists aren't users here, they're contributors. They write the briefs, test the builds and shape the software until it fits how they actually work.",
-    link: { href: site.links.discord, label: "Join as an artist" },
+    link: {
+      href: `mailto:${site.email}?subject=${encodeURIComponent("Artist brief")}`,
+      label: "Send us a brief",
+    },
   },
   {
     n: "03",
@@ -155,10 +163,10 @@ export default function Mission() {
             say &ldquo;I wish this app did&hellip;&rdquo; and see it built. As
             products find their footing, we&apos;ll back the teams behind them.{" "}
             <Link
-              href='/roadmap'
+              href='/about#headed'
               className='font-medium text-accent hover:underline'
             >
-              See the roadmap
+              See where we&apos;re headed
             </Link>
             .
           </p>

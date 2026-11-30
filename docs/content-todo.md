@@ -20,7 +20,7 @@ Copy was written from repo names and GitHub descriptions. Please confirm or rewr
 - [ ] Read it through in your own voice. Especially the **Consulting** line: name the kinds of clients or outcomes you want to be known for.
 - [ ] Decide whether to name yourself on the page (founder note + LinkedIn). Recommended: one line at the bottom.
 
-## Writings
+## Notes
 
 - [ ] Create the Substack publication. If the URL isn't `georgearubi.substack.com`, update `site.links.substack` in `src/config/site.ts`.
 
@@ -40,7 +40,7 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 ## From the strategy review
 
 - [ ] Verify the Measure of Music "not returning in 2027" claim and stats before using them in any pitch or post.
-- [ ] Decide the org-wide licence (MIT?) so product-lifecycle.md can say it definitively.
+- [ ] Decide the org-wide license (MIT?) so product-lifecycle.md can say it definitively.
 
 ## Services (`src/data/services.ts`)
 
@@ -60,4 +60,4 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 
 ## Spelling
 
-- [ ] Copy is moving to American English. Existing UK spellings to change when touched: "catalogue", "licence", "prioritised", "personalisation", "colour" (in visible copy, not code identifiers).
+- [x] Copy, docs and skills moved to American English.

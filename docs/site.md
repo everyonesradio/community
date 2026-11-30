@@ -13,10 +13,11 @@ src/
     products/[slug]/    product pages (GitHub data via src/lib/github.ts)
     services/           services.md  (data: src/data/services.ts)
     music-apis/         ./music-apis (data: src/data/music-apis.ts)
-    events/             ./events     (data: src/data/events.ts)
-    writings/           ./writings   (Substack RSS via src/lib/substack.ts)
+    events/             ./events     hidden from nav & search, still live by URL
+    notes/              ./notes      (Substack RSS via src/lib/substack.ts; /writings redirects here)
     mission/            mission.md
-    roadmap/            roadmap.md   (data: src/data/roadmap.ts)
+    about/              about.md     (data: src/data/team.ts, src/data/roadmap.ts)
+    roadmap/            roadmap.md   hidden from nav & search, still live by URL
     globals.css         Tailwind 4 theme + design tokens (light + dark), glass, buttons, chips
   components/
     shell.tsx           Background + menubar + dock around every page
@@ -27,8 +28,8 @@ src/
     desktop-icon.tsx    Draggable folder/doc icons on the home page
     widgets.tsx         product list and roadmap phase widgets
     api-index.tsx       Searchable, filterable API list
-    icons.tsx           Folder/doc glyphs, icon + colour per directory
-  config/palette.ts     Icon colour families (see docs/design.md)
+    icons.tsx           Folder/doc glyphs, icon + color per directory
+  config/palette.ts     Icon color families (see docs/design.md)
   config/site.ts        Name, links, directory list (add a section here)
 ```
 
@@ -37,8 +38,8 @@ src/
 - **Add a section**: add an entry to `directories` in `src/config/site.ts`, an icon + palette family in `components/icons.tsx` (pick the family using `docs/design.md`), and a route in `src/app/<key>/page.tsx` wrapped in `<Window>`. It shows up on the desktop, menubar and dock automatically.
 - **Add an API**: append to `musicApis` in `src/data/music-apis.ts`.
 - **Add a product**: append to `products` in `src/data/products.ts`.
-- **Change icon colours**: edit `src/config/palette.ts`.
-- **Change UI colours**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
+- **Change icon colors**: edit `src/config/palette.ts`.
+- **Change UI colors**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
 
 ## SEO and previews
 
@@ -54,7 +55,7 @@ src/
 ## CI
 
 - `.github/workflows/ci.yml`: lint, typecheck, build on every PR.
-- `.github/workflows/link-check.yml`: weekly check of every API Index URL; opens an issue labelled `link-check` when something breaks. Run locally with `npm run check:links`.
+- `.github/workflows/link-check.yml`: weekly check of every API Index URL; opens an issue labeled `link-check` when something breaks. Run locally with `npm run check:links`.
 
 ## Redirects
 

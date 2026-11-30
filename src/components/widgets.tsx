@@ -1,8 +1,14 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FiChevronRight } from "react-icons/fi";
-import { products, statusLabel } from "@/data/products";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { gradient, palette } from "@/config/palette";
+import { products, statusLabel } from "@/data/products";
 import { phases } from "@/data/roadmap";
 
 const featured = products.filter((p) => p.type === "product").slice(0, 3);
@@ -57,12 +63,12 @@ export function ProductsWidget() {
   );
 }
 
-/** Compact roadmap status: what phase we're in */
+/** Compact roadmap status: what phase we're in. Links to About while the roadmap page is hidden. */
 export function PhaseWidget() {
-  const current = phases.find((p) => p.status === "now")!;
+  const current = phases.find((p) => p.status === "now") ?? phases[0];
   return (
     <Link
-      href='/roadmap'
+      href='/about#headed'
       className='glass group block w-full rounded-2xl border border-line/10 p-4 shadow-window transition-transform hover:-translate-y-0.5'
     >
       <div className='mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted'>
@@ -74,7 +80,7 @@ export function PhaseWidget() {
           Phase {current.id}
         </span>
         <span className='transition-transform group-hover:translate-x-0.5'>
-          roadmap.md →
+          about.md →
         </span>
       </div>
       <p className='font-semibold'>{current.name}</p>

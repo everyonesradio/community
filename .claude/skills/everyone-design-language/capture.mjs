@@ -20,7 +20,7 @@ const BASE = process.env.BASE ?? "http://localhost:3000";
 const LABEL = process.env.LABEL ?? "capture";
 const ROUTES = (
   process.env.ROUTES ??
-  "/,/products,/products/fan-sync,/music-apis,/events,/writings,/mission,/services,/roadmap"
+  "/,/products,/products/fan-sync,/music-apis,/notes,/about,/mission,/services,/roadmap"
 ).split(",");
 const THEMES = (process.env.THEMES ?? "light,dark").split(",");
 const SIZES = {

@@ -1,17 +1,26 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+
+// ** Third-Party Imports
 import { FaDiscord } from "react-icons/fa";
 import { FiMail } from "react-icons/fi";
-import { Window, WindowHeader } from "@/components/window";
-import { eventFormats } from "@/data/events";
-import { site } from "@/config/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Events",
-  description:
-    "Hackathons, keynotes and listening sessions for artists and builders.",
-  path: "/events",
-});
+// ** APIs, Custom Components, Hooks, Utils, etc.
+import { Window, WindowHeader } from "@/components/window";
+import { site } from "@/config/site";
+import { eventFormats } from "@/data/events";
+import { pageMetadata } from "@/lib/metadata";
+
+// Hidden from navigation and search for now (see site.ts); the page still works by URL.
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Events",
+    description:
+      "Hackathons, keynotes and listening sessions for artists and builders.",
+    path: "/events",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function Events() {
   return (

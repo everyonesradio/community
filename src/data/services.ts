@@ -45,9 +45,9 @@ export const packages: Package[] = [
     name: "AI Audit",
     length: "2 weeks",
     description:
-      "A look at your catalogue, workflows and data to find where AI can save time or open new products.",
+      "A look at your catalog, workflows and data to find where AI can save time or open new products.",
     outcome:
-      "A prioritised list of opportunities with effort, risk and a recommended first build.",
+      "A prioritized list of opportunities with effort, risk and a recommended first build.",
   },
   {
     name: "Product Sprint",
@@ -74,7 +74,7 @@ export const audiences = [
   },
   {
     name: "Labels & distributors",
-    text: "AI strategy, catalogue tooling, internal products.",
+    text: "AI strategy, catalog tooling, internal products.",
   },
   {
     name: "Music-tech startups",

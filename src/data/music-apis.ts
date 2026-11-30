@@ -28,7 +28,7 @@ export const musicApis: MusicApi[] = [
   {
     name: "Spotify",
     description:
-      "Catalogue, playlists, playback and listener libraries from the largest streaming service.",
+      "Catalog, playlists, playback and listener libraries from the largest streaming service.",
     categories: ["Streaming"],
     url: "https://developer.spotify.com/",
     open: true,
@@ -36,13 +36,13 @@ export const musicApis: MusicApi[] = [
   {
     name: "Apple Music",
     description:
-      "The Apple Music catalogue plus a listener's personal iCloud Music Library.",
+      "The Apple Music catalog plus a listener's personal iCloud Music Library.",
     categories: ["Streaming"],
     url: "https://developer.apple.com/documentation/applemusicapi/",
   },
   {
     name: "TIDAL",
-    description: "TIDAL's high-fidelity catalogue and exclusive content.",
+    description: "TIDAL's high-fidelity catalog and exclusive content.",
     categories: ["Streaming"],
     url: "https://developer.tidal.com/",
     open: true,
@@ -56,8 +56,7 @@ export const musicApis: MusicApi[] = [
   },
   {
     name: "Deezer",
-    description:
-      "Streaming catalogue with recommendations and social features.",
+    description: "Streaming catalog with recommendations and social features.",
     categories: ["Streaming"],
     url: "https://developers.deezer.com/",
     open: true,
@@ -77,7 +76,7 @@ export const musicApis: MusicApi[] = [
   },
   {
     name: "Pandora",
-    description: "Personalised internet radio stations.",
+    description: "Personalized internet radio stations.",
     categories: ["Streaming"],
     url: "https://developer.pandora.com/docs/key-concepts/apis/",
   },
@@ -92,7 +91,7 @@ export const musicApis: MusicApi[] = [
   {
     name: "Bandcamp",
     description:
-      "Sales and catalogue data for artists and labels selling directly to fans.",
+      "Sales and catalog data for artists and labels selling directly to fans.",
     categories: ["Commerce", "Streaming"],
     url: "https://bandcamp.com/developer",
   },
@@ -130,6 +129,21 @@ export const musicApis: MusicApi[] = [
     open: true,
   },
   {
+    name: "ElevenLabs",
+    description:
+      "Text to speech, voice cloning, sound effects and music generation.",
+    categories: ["AI & Audio"],
+    url: "https://elevenlabs.io/docs/overview",
+    open: true,
+  },
+  {
+    name: "Suno",
+    description:
+      "Generate songs, covers and mashups over REST, plus an MCP endpoint for AI assistants.",
+    categories: ["AI & Audio"],
+    url: "https://platform.suno.com/",
+  },
+  {
     name: "AudioShake",
     description: "AI stem separation for remixing, sync and immersive audio.",
     categories: ["AI & Audio"],
@@ -137,7 +151,7 @@ export const musicApis: MusicApi[] = [
   },
   {
     name: "Musiio",
-    description: "AI audio tagging and search for large catalogues.",
+    description: "AI audio tagging and search for large catalogs.",
     categories: ["AI & Audio", "Metadata"],
     url: "https://docs.musiio.com/tag/",
   },
@@ -212,8 +226,7 @@ export const musicApis: MusicApi[] = [
   },
   {
     name: "LabelGrid",
-    description:
-      "Distribution and catalogue management for independent labels.",
+    description: "Distribution and catalog management for independent labels.",
     categories: ["Distribution"],
     url: "https://developers.labelgrid.com/",
   },

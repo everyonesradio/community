@@ -19,7 +19,7 @@ Use what exists before building something new. If a pattern appears twice, extra
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Window`                        | Every inner page. Props: `dir` (palette + icon), `path` (title bar), `status` (bottom bar), `width` (`"wide"` default, `"prose"` for documents) |
 | `WindowHeader`                  | Eyebrow + title + intro paragraph at the top of a window                                                                                        |
-| `StatusBadge`                   | Product status pill. Don't hand-roll status colours                                                                                             |
+| `StatusBadge`                   | Product status pill. Don't hand-roll status colors                                                                                              |
 | `DesktopIcon`                   | Draggable folder/doc icon on the desktop. Driven by `directories` in `site.ts`                                                                  |
 | `FolderGlyph`, `DocGlyph`       | The SVG icons, tinted by a palette swatch                                                                                                       |
 | `ProductsWidget`, `PhaseWidget` | Desktop widgets (home only)                                                                                                                     |

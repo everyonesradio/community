@@ -15,6 +15,7 @@ Load **`everyone-design-language`**. It is the law for tokens, the icon palette,
 ## Before you open a PR
 
 ```bash
+npm run lint:fix && npm run format:imports && npm run format
 npm run lint && npm run typecheck && npm run build
 ```
 

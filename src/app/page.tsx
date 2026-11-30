@@ -1,11 +1,17 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
 import { useRef } from "react";
+
+// ** Third-Party Imports
 import { motion } from "framer-motion";
 import { FaDiscord } from "react-icons/fa";
-import { directories, site } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { DesktopIcon } from "@/components/desktop-icon";
 import { PhaseWidget, ProductsWidget } from "@/components/widgets";
+import { navDirectories, site } from "@/config/site";
 
 const pillars = ["community", "products", "studio"];
 
@@ -94,7 +100,7 @@ export default function Desktop() {
       {/* Desktop: icons + widgets */}
       <section className='flex flex-col gap-6 lg:items-end'>
         <div className='grid grid-cols-4 justify-items-center gap-y-3 lg:gap-x-1'>
-          {directories.map((d, i) => (
+          {navDirectories.map((d, i) => (
             <DesktopIcon
               key={d.key}
               dir={d}

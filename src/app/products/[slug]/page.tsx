@@ -1,7 +1,10 @@
+// ** React Imports
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+// ** Third-Party Imports
 import {
   FiArrowLeft,
   FiArrowUpRight,
@@ -9,13 +12,15 @@ import {
   FiMessageCircle,
   FiTag,
 } from "react-icons/fi";
-import { Window } from "@/components/window";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { StatusBadge } from "@/components/status-badge";
+import { Window } from "@/components/window";
 import { gradient, palette } from "@/config/palette";
 import { site } from "@/config/site";
 import { getProduct, typeLabel, products, repoPath } from "@/data/products";
-import { pageMetadata } from "@/lib/metadata";
 import { getContributors, getReleases, getRepo } from "@/lib/github";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,7 +65,7 @@ export default async function ProductPage({ params }: Props) {
     ["Type", typeLabel[p.type]],
     ["Status", <StatusBadge key='s' status={p.status} />],
     ["Language", repo?.language ?? "—"],
-    ["Licence", repo?.license ?? "Not set yet"],
+    ["License", repo?.license ?? "Not set yet"],
     ["Last updated", repo ? fmt(repo.pushedAt) : "—"],
     ["Stars", repo ? String(repo.stars) : "—"],
   ];

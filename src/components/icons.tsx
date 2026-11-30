@@ -1,3 +1,4 @@
+// ** Third-Party Imports
 import type { IconType } from "react-icons";
 import {
   FiBox,
@@ -8,18 +9,22 @@ import {
   FiMap,
   FiBriefcase,
   FiRadio,
+  FiUsers,
 } from "react-icons/fi";
-import type { DirectoryKey } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { palette, type PaletteKey, type Swatch } from "@/config/palette";
+import type { DirectoryKey } from "@/config/site";
 
 export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   home: FiHome,
   products: FiBox,
   "music-apis": FiRadio,
   events: FiCalendar,
-  writings: FiFeather,
+  notes: FiFeather,
   mission: FiCompass,
   services: FiBriefcase,
+  about: FiUsers,
   roadmap: FiMap,
 };
 
@@ -28,9 +33,10 @@ export const directoryFamily: Record<DirectoryKey | "home", PaletteKey> = {
   home: "graphite",
   products: "blue",
   "music-apis": "indigo",
+  about: "rose",
   roadmap: "teal",
   events: "coral",
-  writings: "amber",
+  notes: "amber",
   mission: "violet",
   services: "violet",
 };

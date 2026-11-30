@@ -1,16 +1,21 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+
+// ** Third-Party Imports
 import { FiArrowUpRight, FiFeather } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window, WindowHeader } from "@/components/window";
-import { getPosts } from "@/lib/substack";
-import { site } from "@/config/site";
 import { gradient, palette } from "@/config/palette";
+import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+import { getPosts } from "@/lib/substack";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Writings",
+  title: "Notes",
   description:
     "Notes on music, software and the business between them. Published on Substack.",
-  path: "/writings",
+  path: "/notes",
 });
 
 export const revalidate = 3600;
@@ -26,13 +31,13 @@ const fmt = (d: string) => {
       });
 };
 
-export default async function Writings() {
+export default async function Notes() {
   const posts = await getPosts();
 
   return (
     <Window
-      dir='writings'
-      path='~/everyone/writings'
+      dir='notes'
+      path='~/everyone/notes'
       width='prose'
       status={
         <>
@@ -41,7 +46,7 @@ export default async function Writings() {
         </>
       }
     >
-      <WindowHeader eyebrow='./writings' title='Writings'>
+      <WindowHeader eyebrow='./notes' title='Notes'>
         Notes on music, software and the business between them: what we&apos;re
         building, what we&apos;re learning, and where music tech is heading.
       </WindowHeader>

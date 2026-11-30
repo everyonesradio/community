@@ -1,3 +1,9 @@
-# Ignore artifacts:
-build
-coverage
+node_modules/
+.next/
+out/
+build/
+coverage/
+design-captures/
+package-lock.json
+public/
+src/assets/

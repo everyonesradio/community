@@ -1,5 +1,8 @@
+// ** React Imports
 import type { MetadataRoute } from "next";
-import { directories, site } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
+import { navDirectories, site } from "@/config/site";
 import { products } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...directories.map((d) => ({
+    ...navDirectories.map((d) => ({
       url: `${site.url}${d.href}`,
       lastModified: now,
       changeFrequency: "weekly" as const,

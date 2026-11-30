@@ -1,11 +1,26 @@
 "use client";
 // Generative orb background. Originally adapted from George Francis:
 // https://georgefrancis.dev/writing/create-a-generative-landing-page-and-webgl-powered-background/
+
+// ** React Imports
 import { useEffect, useRef } from "react";
+
+// ** Third-Party Imports
 import { useTheme } from "next-themes";
-import { Application, Container, Graphics } from "pixi.js";
 import { KawaseBlurFilter } from "pixi-filters";
+import { Application, Container, Graphics } from "pixi.js";
 import { createNoise2D } from "simplex-noise";
+
+// ** Local Imports
+import {
+  createPointer,
+  OrbMotion,
+  releasePointer,
+  stepWeight,
+  type Click,
+  type Follow,
+  type PointerState,
+} from "./motion";
 
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
 const map = (n: number, a1: number, b1: number, a2: number, b2: number) =>
@@ -43,29 +58,37 @@ const getBounds = (): Bounds => {
 
 class Orb {
   graphics = new Graphics();
-  radius = random(window.innerHeight / 6, window.innerHeight / 3);
+  radius: number;
   xOff = random(0, 1000);
   yOff = random(0, 1000);
   inc = 0.0018;
+  motion: OrbMotion;
+  baseX = 0;
+  baseY = 0;
 
   constructor(
     fill: number,
-    private noise: (x: number, y: number) => number
+    private noise: (x: number, y: number) => number,
+    options: { radius?: number; follow?: Follow } = {}
   ) {
+    this.radius =
+      options.radius ?? random(window.innerHeight / 6, window.innerHeight / 3);
+    this.motion = new OrbMotion({ follow: options.follow });
     // Draw once; each frame only moves and scales the shape.
     this.graphics.circle(0, 0, this.radius).fill(fill);
   }
 
-  step(bounds: Bounds) {
+  step(bounds: Bounds, pointer: PointerState, weight: number, dt: number) {
     const n = this.noise;
-    const x = map(n(this.xOff, this.xOff), -1, 1, ...bounds.x);
-    const y = map(n(this.yOff, this.yOff), -1, 1, ...bounds.y);
+    this.baseX = map(n(this.xOff, this.xOff), -1, 1, ...bounds.x);
+    this.baseY = map(n(this.yOff, this.yOff), -1, 1, ...bounds.y);
     const scale = map(n(this.xOff, this.yOff), -1, 1, 0.5, 1);
     this.xOff += this.inc;
     this.yOff += this.inc;
 
-    this.graphics.position.set(x, y);
-    this.graphics.scale.set(scale);
+    const m = this.motion.step(this.baseX, this.baseY, pointer, weight, dt);
+    this.graphics.position.set(this.baseX + m.x, this.baseY + m.y);
+    this.graphics.scale.set(scale * m.scale);
   }
 }
 
@@ -82,8 +105,9 @@ export default function Background({ onReady }: { onReady?: () => void }) {
     let ready = false;
     let disposed = false;
     let onResize: (() => void) | undefined;
+    let detachPointer: (() => void) | undefined;
 
-    // Pixi 8 initialises asynchronously; the effect may be cleaned up
+    // Pixi 8 initializes asynchronously; the effect may be cleaned up
     // (React Strict Mode, fast navigation) before init resolves.
     app
       .init({ canvas, resizeTo: window, backgroundAlpha: 0, resolution: 1 })
@@ -110,24 +134,79 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         onResize = () => (bounds = getBounds());
         window.addEventListener("resize", onResize);
 
-        const orbs = Array.from(
-          { length: 9 },
+        const drifters = Array.from(
+          { length: 8 },
           (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
         );
+        // Three smaller orbs chase the pointer, each trailing the one before.
+        const h = window.innerHeight;
+        const followers = [
+          new Orb(PALETTE[0], noise, {
+            radius: h / 8,
+            follow: { rate: 4.5, dx: 0, dy: 0 },
+          }),
+          new Orb(PALETTE[1], noise, {
+            radius: h / 10,
+            follow: { rate: 3, dx: 70, dy: 40 },
+          }),
+          new Orb(PALETTE[2], noise, {
+            radius: h / 11,
+            follow: { rate: 1.6, dx: -70, dy: 55 },
+          }),
+        ];
+        const orbs = [...drifters, ...followers];
         orbs.forEach((orb) => layer.addChild(orb.graphics));
 
-        const tick = () => orbs.forEach((orb) => orb.step(bounds));
+        const pointer = createPointer();
+        const clicks: Click[] = [];
+        let weight = 0;
+
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          tick();
-        } else {
-          app.ticker.add(tick);
+          orbs.forEach((orb) => orb.step(bounds, pointer, 0, 0));
+          return;
         }
+
+        // The canvas ignores pointer events, so listen on the window.
+        const onMove = (e: PointerEvent) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.lastInput = performance.now();
+        };
+        const onDown = (e: PointerEvent) => {
+          onMove(e);
+          clicks.push({ x: e.clientX, y: e.clientY });
+        };
+        // Leaving the window sends the orbs home without waiting for IDLE_MS.
+        const onLeave = (e: PointerEvent) => {
+          if (!e.relatedTarget) releasePointer(pointer, performance.now());
+        };
+        const onBlur = () => releasePointer(pointer, performance.now());
+        window.addEventListener("pointermove", onMove, { passive: true });
+        window.addEventListener("pointerdown", onDown, { passive: true });
+        document.addEventListener("pointerout", onLeave, { passive: true });
+        window.addEventListener("blur", onBlur);
+        detachPointer = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerdown", onDown);
+          document.removeEventListener("pointerout", onLeave);
+          window.removeEventListener("blur", onBlur);
+        };
+
+        app.ticker.add((ticker) => {
+          const dt = Math.min(ticker.deltaMS / 1000, 0.05);
+          weight = stepWeight(weight, pointer, performance.now(), dt);
+          for (const click of clicks.splice(0)) {
+            orbs.forEach((orb) => orb.motion.kick(click, orb.baseX, orb.baseY));
+          }
+          orbs.forEach((orb) => orb.step(bounds, pointer, weight, dt));
+        });
       });
 
     return () => {
       disposed = true;
       layerRef.current = null;
       if (onResize) window.removeEventListener("resize", onResize);
+      detachPointer?.();
       if (ready) app.destroy({ removeView: false }, { children: true });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- init once

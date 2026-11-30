@@ -2,7 +2,7 @@
 
 All tokens live in `src/app/globals.css`. Values are RGB channels so Tailwind can add alpha: `bg-fg/5`, `border-line/10`, `text-accent`.
 
-## Colour roles
+## Color roles
 
 | Token                   | Light                                             | Dark                | Use                                                           |
 | ----------------------- | ------------------------------------------------- | ------------------- | ------------------------------------------------------------- |
@@ -29,7 +29,7 @@ Surfaces inside a window use `bg-fg/2` (cards) or `bg-fg/4` (inputs, hover). Bor
 
 ## Icon palette
 
-`src/config/palette.ts`. See SKILL.md principle 3 and `docs/design.md` for meanings and hex values. Use `gradient(family)` for backgrounds and `palette[family].ink` for the glyph colour. Never hand-write an icon gradient.
+`src/config/palette.ts`. See SKILL.md principle 3 and `docs/design.md` for meanings and hex values. Use `gradient(family)` for backgrounds and `palette[family].ink` for the glyph color. Never hand-write an icon gradient.
 
 ## Type
 

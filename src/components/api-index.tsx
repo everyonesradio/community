@@ -1,7 +1,13 @@
 "use client";
+
+// ** React Imports
 import { useMemo, useState } from "react";
+
+// ** Third-Party Imports
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowUpRight, FiSearch } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { apiCategories, musicApis, type ApiCategory } from "@/data/music-apis";
 
 export function ApiIndex() {

@@ -1,10 +1,17 @@
+// ** React Imports
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+
+// ** Third-Party Imports
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Providers } from "@/components/theme-provider";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Shell } from "@/components/shell";
+import { Providers } from "@/components/theme-provider";
 import { site } from "@/config/site";
+
+// ** Styles
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });

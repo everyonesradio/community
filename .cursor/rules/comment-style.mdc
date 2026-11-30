@@ -6,13 +6,30 @@ alwaysApply: false
 
 # Comments
 
+## Always: import section banners
+
+Match `import/order` in `eslint.config.mjs`. Use these labels only, omit empty sections, one blank line between:
+
+```ts
+// ** React Imports            react, react-dom, next, next/*
+// ** Third-Party Imports      other packages, node: builtins
+// ** APIs, Custom Components, Hooks, Utils, etc.   @/… aliases
+// ** Module Imports           ../ relative
+// ** Local Imports            ./ relative
+// ** Styles                   side-effect .css imports
+```
+
+After `npm run lint:fix`, run `npm run format:imports`: ESLint reorders imports but doesn't move banners. The pre-commit hook does this for staged files.
+
+## Everything else
+
 Names and structure carry the meaning. Comment only when a reader would otherwise get it wrong.
 
 ## Write
 
 - **A short header on contributor-facing files** (`src/data/*.ts`, `src/config/*.ts`) saying what the file is and how to add to it. This repo is open source; strangers edit these.
-- **JSDoc on fields contributors fill in** (`src/data`, `src/config`) when the rule isn't obvious from the name (e.g. "Icon colour family. See docs/design.md").
-- **One sentence above a function** when its behaviour would surprise a maintainer: why WebGL is skipped, why a fetch fails soft, why theme vars are inline.
+- **JSDoc on fields contributors fill in** (`src/data`, `src/config`) when the rule isn't obvious from the name (e.g. "Icon color family. See docs/design.md").
+- **One sentence above a function** when its behavior would surprise a maintainer: why WebGL is skipped, why a fetch fails soft, why theme vars are inline.
 - `TODO(copy)` / `TODO` that a person can act on.
 
 ## Don't write
