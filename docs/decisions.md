@@ -2,6 +2,10 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: Slower followers
+
+- **Follower orbs about 25% slower** (chase rates 3.4 / 2.3 / 1.2, was 4.5 / 3 / 1.6) so they drift after the pointer rather than snap to it.
+
 ### 2026-11: Three followers
 
 - **Three follower orbs** instead of two: blue leads (chase rate 4.5), a new indigo one follows (3), violet trails (1.6). Speeds unchanged.
