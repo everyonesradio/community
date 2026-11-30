@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { FiArrowUpRight, FiFeather } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
 import { getPosts } from "@/lib/substack";
 import { site } from "@/config/site";
 import { gradient, palette } from "@/config/palette";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Writings",
   description:
     "Notes on music, software and the business between them. Published on Substack.",
-};
+  path: "/writings",
+});
 
 export const revalidate = 3600;
 

@@ -39,7 +39,7 @@ function DockItem({
     useTransform(
       distance,
       [-120, 0, 120],
-      compact ? [38, 38, 38] : [46, 66, 46]
+      compact ? [34, 34, 34] : [46, 66, 46]
     ),
     {
       mass: 0.15,
@@ -57,7 +57,7 @@ function DockItem({
       href={item.href}
       aria-label={item.label}
       aria-current={active ? "page" : undefined}
-      className='group relative flex flex-col items-center'
+      className='group relative flex flex-col items-center outline-none'
     >
       <span className='pointer-events-none absolute -top-9 whitespace-nowrap rounded-md bg-fg px-2 py-1 font-mono text-[11px] text-bg opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'>
         ./{item.key === "home" ? "" : item.key}
@@ -70,7 +70,7 @@ function DockItem({
           color: swatch.ink,
         }}
         whileTap={{ scale: 0.9 }}
-        className='grid aspect-square place-items-center rounded-[28%] shadow-icon ring-1 ring-inset ring-white/20'
+        className='grid aspect-square place-items-center rounded-[28%] shadow-icon ring-1 ring-white/20 ring-inset group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-bg'
       >
         <Icon className='h-[42%] w-[42%]' />
       </motion.span>
@@ -95,7 +95,7 @@ export function Dock() {
         transition={{ type: "spring", stiffness: 140, damping: 18, delay: 0.2 }}
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className='glass border border-line/10 pointer-events-auto flex h-[58px] items-end gap-1.5 rounded-2xl px-2 pb-1 shadow-window sm:h-[66px] sm:gap-2.5 sm:px-3'
+        className='glass border border-line/10 pointer-events-auto flex h-[54px] items-end gap-1 rounded-2xl px-2 pb-1 shadow-window sm:h-[66px] sm:gap-2.5 sm:px-3'
       >
         {items.map((item) => (
           <DockItem

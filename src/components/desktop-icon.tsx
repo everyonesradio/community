@@ -45,18 +45,18 @@ export function DesktopIcon({
       whileTap={{ scale: 0.94 }}
       whileDrag={{ scale: 1.06, zIndex: 20, cursor: "grabbing" }}
       aria-label={`Open ${dir.label}: ${dir.blurb}`}
-      className='group flex w-[104px] cursor-default touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-hidden focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[108px]'
+      className='group flex w-[82px] cursor-default touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-hidden focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[100px]'
     >
-      <span className='block h-14 w-16 transition-transform sm:h-16 sm:w-[72px]'>
+      <span className='block h-12 w-14 transition-transform sm:h-16 sm:w-[72px]'>
         {dir.kind === "folder" ? (
           <FolderGlyph tint={tint} id={dir.key} />
         ) : (
-          <span className='mx-auto block h-full w-[52px]'>
+          <span className='mx-auto block h-full w-10 sm:w-[52px]'>
             <DocGlyph tint={tint} id={dir.key} />
           </span>
         )}
       </span>
-      <span className='rounded-md px-1.5 py-0.5 whitespace-nowrap font-mono text-[11px] font-medium leading-tight text-fg group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white'>
+      <span className='rounded-md px-1.5 py-0.5 whitespace-nowrap font-mono text-[10px] sm:text-[11px] font-medium leading-tight text-fg group-hover:bg-accent group-hover:text-white group-focus-visible:bg-accent group-focus-visible:text-white'>
         {dir.file}
       </span>
     </motion.button>

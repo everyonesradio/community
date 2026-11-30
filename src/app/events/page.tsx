@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { FaDiscord } from "react-icons/fa";
 import { FiMail } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
 import { eventFormats } from "@/data/events";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Events",
   description:
     "Hackathons, keynotes and listening sessions for artists and builders.",
-};
+  path: "/events",
+});
 
 export default function Events() {
   return (

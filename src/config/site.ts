@@ -2,8 +2,20 @@
  * Single source of truth for names, links and directories.
  * Change a link here and it updates everywhere.
  */
+/**
+ * Canonical URL for metadata, sitemap and preview images. Set
+ * NEXT_PUBLIC_SITE_URL once the production domain is live; until then the
+ * Vercel production URL (or localhost) is used.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const site = {
   name: "Everyone",
+  url: siteUrl,
   tagline: "an open-source community for music & technology",
   description:
     "Everyone builds music software with artists, in public. Hackathons, keynotes, open-source products, and AI & product consulting for the music industry.",
@@ -15,11 +27,21 @@ export const site = {
     substack: "https://georgearubi.substack.com",
     substackProfile: "https://substack.com/@georgearubi",
     waitlist: "https://1c9jh8g7jq6.typeform.com/to/SawCuFuh",
+    /** Studio enquiries. Swap for a Cal.com / Calendly link when there is one. */
+    studio:
+      "mailto:everyonesradio@gmail.com?subject=" +
+      encodeURIComponent("Everyone Studio enquiry"),
   },
 } as const;
 
 export type DirectoryKey =
-  "products" | "music-apis" | "events" | "writings" | "mission" | "roadmap";
+  | "products"
+  | "music-apis"
+  | "events"
+  | "writings"
+  | "mission"
+  | "services"
+  | "roadmap";
 
 export interface Directory {
   key: DirectoryKey;
@@ -71,6 +93,14 @@ export const directories: Directory[] = [
     label: "Mission",
     kind: "doc",
     blurb: "Why we exist and what we offer.",
+  },
+  {
+    key: "services",
+    href: "/services",
+    file: "services.md",
+    label: "Services",
+    kind: "doc",
+    blurb: "Everyone Studio: AI & product consulting and development.",
   },
   {
     key: "roadmap",

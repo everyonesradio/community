@@ -93,7 +93,7 @@ export default function Desktop() {
 
       {/* Desktop: icons + widgets */}
       <section className='flex flex-col gap-6 lg:items-end'>
-        <div className='grid grid-cols-3 justify-items-center gap-y-3 md:grid-cols-6 lg:grid-cols-3 lg:gap-x-2'>
+        <div className='grid grid-cols-4 justify-items-center gap-y-3 lg:gap-x-1'>
           {directories.map((d, i) => (
             <DesktopIcon
               key={d.key}

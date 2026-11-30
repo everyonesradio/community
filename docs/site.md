@@ -10,6 +10,8 @@ src/
     layout.tsx          Fonts, theme provider, the OS shell
     page.tsx            Desktop: hero, desktop icons, widgets
     products/           ./products   (data: src/data/products.ts)
+    products/[slug]/    product pages (GitHub data via src/lib/github.ts)
+    services/           services.md  (data: src/data/services.ts)
     music-apis/         ./music-apis (data: src/data/music-apis.ts)
     events/             ./events     (data: src/data/events.ts)
     writings/           ./writings   (Substack RSS via src/lib/substack.ts)
@@ -37,6 +39,22 @@ src/
 - **Add a product**: append to `products` in `src/data/products.ts`.
 - **Change icon colours**: edit `src/config/palette.ts`.
 - **Change UI colours**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
+
+## SEO and previews
+
+- Every route has an `opengraph-image.tsx` built from `src/lib/og.tsx` (fonts in `src/assets/fonts`).
+- Page metadata goes through `pageMetadata()` in `src/lib/metadata.ts` so each page has its own canonical URL and preview title.
+- `sitemap.ts` and `robots.ts` live in `src/app`. The base URL comes from `site.url` (`NEXT_PUBLIC_SITE_URL`).
+
+## Performance and accessibility
+
+- The WebGL orbs load only on capable devices; low-power devices, data saver, reduced motion and small touch screens get a static CSS version (`static-orbs.tsx`, `useLowPower`).
+- Skip-to-content link, visible focus on the dock and window controls.
+
+## CI
+
+- `.github/workflows/ci.yml`: lint, typecheck, build on every PR.
+- `.github/workflows/link-check.yml`: weekly check of every API Index URL; opens an issue labelled `link-check` when something breaks. Run locally with `npm run check:links`.
 
 ## Redirects
 

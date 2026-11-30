@@ -37,3 +37,29 @@ export function useNow(ms = 15_000) {
   );
   return tick === null ? null : new Date(tick * ms);
 }
+
+/**
+ * True when the device should skip the WebGL background: reduced motion,
+ * data saver, few CPU cores / little memory, or a small touch screen.
+ * The answer doesn't change during a visit, so there's nothing to subscribe to.
+ */
+export function useLowPower() {
+  return useSyncExternalStore(
+    noop,
+    () => {
+      const nav = navigator as Navigator & {
+        connection?: { saveData?: boolean };
+        deviceMemory?: number;
+      };
+      const mq = (q: string) => window.matchMedia(q).matches;
+      return (
+        mq("(prefers-reduced-motion: reduce)") ||
+        Boolean(nav.connection?.saveData) ||
+        (nav.hardwareConcurrency ?? 8) <= 4 ||
+        (nav.deviceMemory ?? 8) <= 4 ||
+        mq("(pointer: coarse) and (max-width: 768px)")
+      );
+    },
+    () => true
+  );
+}

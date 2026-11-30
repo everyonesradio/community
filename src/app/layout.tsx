@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/theme-provider";
 import { Shell } from "@/components/shell";
 import { site } from "@/config/site";
@@ -12,6 +14,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s · ${site.name}`,
@@ -20,8 +23,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.name,
     description: site.description,
+    siteName: site.name,
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -42,6 +47,8 @@ export default function RootLayout({
         <Providers>
           <Shell>{children}</Shell>
         </Providers>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

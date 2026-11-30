@@ -69,7 +69,7 @@ class Orb {
   }
 }
 
-export default function Background() {
+export default function Background({ onReady }: { onReady?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const layerRef = useRef<Container | null>(null);
   const { resolvedTheme } = useTheme();
@@ -104,6 +104,7 @@ export default function Background() {
           : ORB_ALPHA.light;
         app.stage.addChild(layer);
         layerRef.current = layer;
+        onReady?.();
 
         let bounds = getBounds();
         onResize = () => (bounds = getBounds());
@@ -129,6 +130,7 @@ export default function Background() {
       if (onResize) window.removeEventListener("resize", onResize);
       if (ready) app.destroy({ removeView: false }, { children: true });
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- init once
   }, []);
 
   useEffect(() => {

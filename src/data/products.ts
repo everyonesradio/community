@@ -32,6 +32,8 @@ export interface Product {
   /** Icon colour family. See docs/design.md for how to pick one. */
   family: PaletteKey;
   glyph: string;
+  /** Screenshots in /public, shown on the product page. */
+  screenshots?: { src: string; alt: string }[];
 }
 
 const gh = (name: string) => `https://github.com/everyonesradio/${name}`;
@@ -149,3 +151,10 @@ export const kindLabel: Record<ProductKind, string> = {
   infrastructure: "Infrastructure",
   community: "Community",
 };
+
+export const getProduct = (slug: string) =>
+  products.find((p) => p.slug === slug);
+
+/** `everyonesradio/fan-sync` from the repo URL */
+export const repoPath = (p: Product) =>
+  p.repo.replace("https://github.com/", "");
