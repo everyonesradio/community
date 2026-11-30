@@ -1,13 +1,114 @@
 "use client";
-import React from "react";
-import WelcomeBanner from "@/components/welcome-banner";
+import Link from "next/link";
+import { useRef } from "react";
+import { motion } from "framer-motion";
+import { FaDiscord } from "react-icons/fa";
+import { directories, site } from "@/config/site";
+import { DesktopIcon } from "@/components/desktop-icon";
+import { NowPlaying, PhaseWidget } from "@/components/widgets";
 
-const Home = () => {
+const pillars = ["community", "artists", "products", "consulting"];
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+});
+
+export default function Desktop() {
+  const desktopRef = useRef<HTMLDivElement>(null);
+
   return (
-    <main className='flex flex-col items-center justify-center font-mono mx-24 my-8'>
-      <WelcomeBanner />
-    </main>
-  );
-};
+    <div
+      ref={desktopRef}
+      className='mx-auto grid min-h-[calc(100dvh-12rem)] max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-8'
+    >
+      {/* Hero */}
+      <section className='pt-6 lg:pt-0'>
+        <motion.p {...rise(0)} className='mb-5 font-mono text-xs text-muted'>
+          ~/everyone <span className='text-accent'>$</span> whoami
+        </motion.p>
+        <motion.h1
+          {...rise(0.08)}
+          className='text-gradient select-none text-[clamp(4rem,13vw,10rem)] font-semibold leading-[0.85] tracking-[-0.05em]'
+        >
+          Everyone
+        </motion.h1>
+        <motion.p
+          {...rise(0.18)}
+          className='mt-6 font-mono text-sm text-fg/80 sm:text-base'
+        >
+          {site.tagline}
+          <motion.span
+            className='ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-accent'
+            animate={{ opacity: [1, 1, 0, 0] }}
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              times: [0, 0.5, 0.5, 1],
+            }}
+          />
+        </motion.p>
+        <motion.p
+          {...rise(0.26)}
+          className='mt-5 max-w-xl text-lg leading-relaxed text-fg/75 sm:text-xl'
+        >
+          We build music software with artists, in public. Hackathons and
+          keynotes to bring people together, open-source products to try and
+          fork, and AI &amp; product consulting for the teams building what
+          comes next.
+        </motion.p>
+        <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
+          <a
+            href={site.links.discord}
+            target='_blank'
+            rel='noreferrer'
+            className='btn-primary'
+          >
+            <FaDiscord /> Join the community
+          </a>
+          <Link href='/mission' className='btn-ghost'>
+            Read the mission
+          </Link>
+        </motion.div>
+        <motion.ul
+          {...rise(0.42)}
+          className='mt-10 flex flex-wrap gap-2'
+          aria-label='What we do'
+        >
+          {pillars.map((p) => (
+            <li key={p} className='chip'>
+              <span className='h-1.5 w-1.5 rounded-full bg-accent' />
+              {p}
+            </li>
+          ))}
+          <li className='chip opacity-60'>
+            <span className='h-1.5 w-1.5 rounded-full border border-muted' />
+            fund (soon)
+          </li>
+        </motion.ul>
+      </section>
 
-export default Home;
+      {/* Desktop: icons + widgets */}
+      <section className='flex flex-col gap-6 lg:items-end'>
+        <div className='grid grid-cols-3 justify-items-center gap-y-3 md:grid-cols-6 lg:grid-cols-3 lg:gap-x-2'>
+          {directories.map((d, i) => (
+            <DesktopIcon
+              key={d.key}
+              dir={d}
+              index={i}
+              constraints={desktopRef}
+            />
+          ))}
+        </div>
+        <motion.div
+          {...rise(0.7)}
+          className='grid w-full gap-4 sm:grid-cols-2 lg:max-w-sm lg:grid-cols-1'
+        >
+          <NowPlaying />
+          <PhaseWidget />
+        </motion.div>
+      </section>
+    </div>
+  );
+}

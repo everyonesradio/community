@@ -1,0 +1,41 @@
+# The site
+
+Next.js 14 (App Router) · Tailwind · Framer Motion · Pixi.js · next-themes. Deploys on Vercel.
+
+## Map
+
+```
+src/
+  app/
+    layout.tsx          Fonts, theme provider, the OS shell
+    page.tsx            Desktop: hero, desktop icons, widgets
+    products/           ./products   (data: src/data/products.ts)
+    music-apis/         ./music-apis (data: src/data/music-apis.ts)
+    events/             ./events     (data: src/data/events.ts)
+    writings/           ./writings   (Substack RSS via src/lib/substack.ts)
+    mission/            mission.md
+    roadmap/            roadmap.md   (data: src/data/roadmap.ts)
+    globals.css         Design tokens (light + dark), glass, buttons, chips
+  components/
+    shell.tsx           Background + menubar + dock around every page
+    background/         WebGL orbs (Pixi), theme-aware
+    menu-bar.tsx        Top bar: logo, sections, socials, theme toggle, clock
+    dock.tsx            Bottom dock with magnification
+    window.tsx          Window chrome every inner page sits in
+    desktop-icon.tsx    Draggable folder/doc icons on the home page
+    widgets.tsx         "Now playing" product carousel, roadmap phase widget
+    api-index.tsx       Searchable, filterable API list
+    icons.tsx           Folder/doc glyphs, icon + colour per directory
+  config/site.ts        Name, links, directory list (add a section here)
+```
+
+## Common edits
+
+- **Add a section**: add an entry to `directories` in `src/config/site.ts`, an icon + tint in `components/icons.tsx`, and a route in `src/app/<key>/page.tsx` wrapped in `<Window>`. It shows up on the desktop, menubar and dock automatically.
+- **Add an API**: append to `musicApis` in `src/data/music-apis.ts`.
+- **Add a product**: append to `products` in `src/data/products.ts`.
+- **Change colours**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
+
+## Redirects
+
+`/about` → `/mission`, `/projects` → `/products` (`next.config.mjs`).
