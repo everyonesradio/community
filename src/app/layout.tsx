@@ -50,7 +50,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang='en' suppressHydrationWarning>
-      <body className={`${sans.variable} ${mono.variable} font-sans`}>
+      {/* Extensions like Grammarly add attributes to <body> before hydration */}
+      <body
+        className={`${sans.variable} ${mono.variable} font-sans`}
+        suppressHydrationWarning
+      >
         <Providers>
           <Shell>{children}</Shell>
         </Providers>
