@@ -6,6 +6,23 @@ alwaysApply: false
 
 # Comments
 
+## Always: import section banners
+
+Match `import/order` in `eslint.config.mjs`. Use these labels only, omit empty sections, one blank line between:
+
+```ts
+// ** React Imports            react, react-dom, next, next/*
+// ** Third-Party Imports      other packages, node: builtins
+// ** APIs, Custom Components, Hooks, Utils, etc.   @/… aliases
+// ** Module Imports           ../ relative
+// ** Local Imports            ./ relative
+// ** Styles                   side-effect .css imports
+```
+
+After `npm run lint:fix`, run `npm run format:imports`: ESLint reorders imports but doesn't move banners. The pre-commit hook does this for staged files.
+
+## Everything else
+
 Names and structure carry the meaning. Comment only when a reader would otherwise get it wrong.
 
 ## Write

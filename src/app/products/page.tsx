@@ -1,12 +1,17 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FiArrowUpRight, FiGithub, FiPlus } from "react-icons/fi";
-import { Window, WindowHeader } from "@/components/window";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { StatusBadge } from "@/components/status-badge";
-import { typeLabel, products } from "@/data/products";
+import { Window, WindowHeader } from "@/components/window";
 import { gradient, palette } from "@/config/palette";
 import { site } from "@/config/site";
+import { typeLabel, products } from "@/data/products";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Products",

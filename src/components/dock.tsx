@@ -1,8 +1,11 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { useMediaQuery } from "@/lib/hooks";
+
+// ** Third-Party Imports
 import {
   motion,
   useMotionValue,
@@ -10,8 +13,13 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { directories } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { gradient } from "@/config/palette";
+import { directories } from "@/config/site";
+import { useMediaQuery } from "@/lib/hooks";
+
+// ** Local Imports
 import { directoryFamily, directoryIcons, directorySwatch } from "./icons";
 
 const items = [

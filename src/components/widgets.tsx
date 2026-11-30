@@ -1,8 +1,14 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FiChevronRight } from "react-icons/fi";
-import { products, statusLabel } from "@/data/products";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { gradient, palette } from "@/config/palette";
+import { products, statusLabel } from "@/data/products";
 import { phases } from "@/data/roadmap";
 
 const featured = products.filter((p) => p.type === "product").slice(0, 3);
@@ -59,7 +65,7 @@ export function ProductsWidget() {
 
 /** Compact roadmap status: what phase we're in */
 export function PhaseWidget() {
-  const current = phases.find((p) => p.status === "now")!;
+  const current = phases.find((p) => p.status === "now") ?? phases[0];
   return (
     <Link
       href='/roadmap'

@@ -1,11 +1,17 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
 import { useRef } from "react";
+
+// ** Third-Party Imports
 import { motion } from "framer-motion";
 import { FaDiscord } from "react-icons/fa";
-import { directories, site } from "@/config/site";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { DesktopIcon } from "@/components/desktop-icon";
 import { PhaseWidget, ProductsWidget } from "@/components/widgets";
+import { directories, site } from "@/config/site";
 
 const pillars = ["community", "products", "studio"];
 

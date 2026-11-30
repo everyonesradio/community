@@ -1,9 +1,17 @@
 "use client";
+
+// ** React Imports
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useNow } from "@/lib/hooks";
+
+// ** Third-Party Imports
 import { FaDiscord, FaGithub } from "react-icons/fa";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { directories, site } from "@/config/site";
+import { useNow } from "@/lib/hooks";
+
+// ** Local Imports
 import { ThemeToggle } from "./theme-toggle";
 
 function Clock() {

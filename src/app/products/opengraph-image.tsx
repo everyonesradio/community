@@ -1,3 +1,4 @@
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
 export const alt = "Everyone products";

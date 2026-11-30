@@ -1,6 +1,11 @@
+// ** React Imports
+import { ImageResponse } from "next/og";
+
+// ** Third-Party Imports
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ImageResponse } from "next/og";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { palette, type PaletteKey } from "@/config/palette";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -191,10 +196,10 @@ export async function renderOg({
     {
       ...ogSize,
       fonts: [
-        { name: "Inter", data: await inter, weight: 600, style: "normal" },
+        { name: "Inter", data: inter, weight: 600, style: "normal" },
         {
           name: "JetBrains Mono",
-          data: await mono,
+          data: mono,
           weight: 500,
           style: "normal",
         },

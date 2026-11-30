@@ -1,3 +1,7 @@
+// ** React Imports
+import { notFound } from "next/navigation";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { getProduct, products } from "@/data/products";
 import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
@@ -15,7 +19,8 @@ export default async function Image({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = getProduct(slug)!;
+  const p = getProduct(slug);
+  if (!p) notFound();
   return renderOg({
     path: `~/everyone/products/${p.slug}`,
     title: p.name,

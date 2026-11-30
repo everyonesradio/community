@@ -1,7 +1,10 @@
 "use client";
+
+// ** React Imports
 import { useSyncExternalStore } from "react";
 
-const noop = () => () => {};
+const unsubscribe = () => undefined;
+const noop = () => unsubscribe;
 
 /** false during SSR and hydration, true once running in the browser */
 export function useMounted() {
@@ -55,7 +58,7 @@ export function useLowPower() {
       return (
         mq("(prefers-reduced-motion: reduce)") ||
         Boolean(nav.connection?.saveData) ||
-        (nav.hardwareConcurrency ?? 8) <= 4 ||
+        nav.hardwareConcurrency <= 4 ||
         (nav.deviceMemory ?? 8) <= 4 ||
         mq("(pointer: coarse) and (max-width: 768px)")
       );

@@ -1,4 +1,7 @@
+// ** React Imports
 import type { Metadata } from "next";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { site } from "@/config/site";
 
 /**

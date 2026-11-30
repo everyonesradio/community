@@ -1,6 +1,8 @@
 "use client";
-import { ThemeProvider as NextThemes } from "next-themes";
+
+// ** Third-Party Imports
 import { MotionConfig } from "framer-motion";
+import { ThemeProvider as NextThemes } from "next-themes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (

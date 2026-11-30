@@ -1,10 +1,15 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+
+// ** Third-Party Imports
 import { FiGitPullRequest } from "react-icons/fi";
-import { Window, WindowHeader } from "@/components/window";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { ApiIndex } from "@/components/api-index";
-import { musicApis } from "@/data/music-apis";
+import { Window, WindowHeader } from "@/components/window";
 import { site } from "@/config/site";
+import { musicApis } from "@/data/music-apis";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Music API Index",

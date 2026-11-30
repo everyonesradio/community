@@ -1,3 +1,4 @@
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { site } from "@/config/site";
 
 export interface Post {
@@ -21,7 +22,7 @@ const decode = (s: string) =>
     .trim();
 
 const tag = (xml: string, name: string) => {
-  const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  const m = new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`).exec(xml);
   return m ? decode(m[1]) : "";
 };
 
@@ -45,7 +46,7 @@ export async function getPosts(): Promise<Post[]> {
 
     const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
     return items.map((item) => {
-      const enclosure = item.match(/<enclosure[^>]*url="([^"]+)"/);
+      const enclosure = /<enclosure[^>]*url="([^"]+)"/.exec(item);
       const excerpt = stripHtml(tag(item, "description"));
       return {
         title: tag(item, "title"),

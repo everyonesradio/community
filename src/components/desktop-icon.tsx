@@ -1,8 +1,16 @@
 "use client";
+
+// ** React Imports
 import { useRouter } from "next/navigation";
 import { useRef, type RefObject } from "react";
+
+// ** Third-Party Imports
 import { motion } from "framer-motion";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import type { Directory } from "@/config/site";
+
+// ** Local Imports
 import { directorySwatch, DocGlyph, FolderGlyph } from "./icons";
 
 /**

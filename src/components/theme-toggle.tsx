@@ -1,7 +1,11 @@
 "use client";
-import { useTheme } from "next-themes";
+
+// ** Third-Party Imports
 import { AnimatePresence, motion } from "framer-motion";
+import { useTheme } from "next-themes";
 import { FiMoon, FiSun } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { useMounted } from "@/lib/hooks";
 
 export function ThemeToggle() {

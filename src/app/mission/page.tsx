@@ -1,10 +1,15 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+
+// ** Third-Party Imports
 import { FaDiscord } from "react-icons/fa";
 import { FiArrowRight, FiMail } from "react-icons/fi";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window } from "@/components/window";
 import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Mission",

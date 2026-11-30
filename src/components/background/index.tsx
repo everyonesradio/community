@@ -1,10 +1,14 @@
 "use client";
 // Generative orb background. Originally adapted from George Francis:
 // https://georgefrancis.dev/writing/create-a-generative-landing-page-and-webgl-powered-background/
+
+// ** React Imports
 import { useEffect, useRef } from "react";
+
+// ** Third-Party Imports
 import { useTheme } from "next-themes";
-import { Application, Container, Graphics } from "pixi.js";
 import { KawaseBlurFilter } from "pixi-filters";
+import { Application, Container, Graphics } from "pixi.js";
 import { createNoise2D } from "simplex-noise";
 
 const random = (min: number, max: number) => Math.random() * (max - min) + min;

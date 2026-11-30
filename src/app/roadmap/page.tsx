@@ -1,7 +1,10 @@
+// ** React Imports
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+
+// ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window, WindowHeader } from "@/components/window";
 import { phases, type PhaseStatus } from "@/data/roadmap";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Roadmap",

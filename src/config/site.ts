@@ -111,6 +111,3 @@ export const directories: Directory[] = [
     blurb: "What we're building, phase by phase.",
   },
 ];
-
-export const directoryByKey = (key: DirectoryKey) =>
-  directories.find((d) => d.key === key)!;
