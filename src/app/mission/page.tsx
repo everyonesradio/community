@@ -23,13 +23,16 @@ const offering = [
     n: "01",
     title: "Community",
     body: "Hackathons, keynotes and listening sessions that put artists, developers and music companies in the same room, and give them something to build.",
-    link: { href: "/events", label: "Events" },
+    link: { href: site.links.discord, label: "Join the Discord" },
   },
   {
     n: "02",
     title: "Artists",
     body: "Artists aren't users here, they're contributors. They write the briefs, test the builds and shape the software until it fits how they actually work.",
-    link: { href: site.links.discord, label: "Join as an artist" },
+    link: {
+      href: `mailto:${site.email}?subject=${encodeURIComponent("Artist brief")}`,
+      label: "Send us a brief",
+    },
   },
   {
     n: "03",

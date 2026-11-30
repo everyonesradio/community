@@ -15,8 +15,10 @@ import { createNoise2D } from "simplex-noise";
 import {
   createPointer,
   OrbMotion,
+  releasePointer,
   stepWeight,
   type Click,
+  type Follow,
   type PointerState,
 } from "./motion";
 
@@ -56,22 +58,25 @@ const getBounds = (): Bounds => {
 
 class Orb {
   graphics = new Graphics();
-  radius = random(window.innerHeight / 6, window.innerHeight / 3);
+  radius: number;
   xOff = random(0, 1000);
   yOff = random(0, 1000);
   inc = 0.0018;
+  motion: OrbMotion;
+  baseX = 0;
+  baseY = 0;
 
   constructor(
     fill: number,
-    private noise: (x: number, y: number) => number
+    private noise: (x: number, y: number) => number,
+    options: { radius?: number; follow?: Follow } = {}
   ) {
+    this.radius =
+      options.radius ?? random(window.innerHeight / 6, window.innerHeight / 3);
+    this.motion = new OrbMotion({ follow: options.follow });
     // Draw once; each frame only moves and scales the shape.
     this.graphics.circle(0, 0, this.radius).fill(fill);
   }
-
-  motion = new OrbMotion();
-  baseX = 0;
-  baseY = 0;
 
   step(bounds: Bounds, pointer: PointerState, weight: number, dt: number) {
     const n = this.noise;
@@ -129,10 +134,23 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         onResize = () => (bounds = getBounds());
         window.addEventListener("resize", onResize);
 
-        const orbs = Array.from(
-          { length: 9 },
+        const drifters = Array.from(
+          { length: 8 },
           (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
         );
+        // Two smaller orbs chase the pointer; the second trails the first.
+        const h = window.innerHeight;
+        const followers = [
+          new Orb(PALETTE[0], noise, {
+            radius: h / 8,
+            follow: { rate: 4.5, dx: 0, dy: 0 },
+          }),
+          new Orb(PALETTE[2], noise, {
+            radius: h / 10,
+            follow: { rate: 1.6, dx: -70, dy: 50 },
+          }),
+        ];
+        const orbs = [...drifters, ...followers];
         orbs.forEach((orb) => layer.addChild(orb.graphics));
 
         const pointer = createPointer();
@@ -154,11 +172,20 @@ export default function Background({ onReady }: { onReady?: () => void }) {
           onMove(e);
           clicks.push({ x: e.clientX, y: e.clientY });
         };
+        // Leaving the window sends the orbs home without waiting for IDLE_MS.
+        const onLeave = (e: PointerEvent) => {
+          if (!e.relatedTarget) releasePointer(pointer, performance.now());
+        };
+        const onBlur = () => releasePointer(pointer, performance.now());
         window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerdown", onDown, { passive: true });
+        document.addEventListener("pointerout", onLeave, { passive: true });
+        window.addEventListener("blur", onBlur);
         detachPointer = () => {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerdown", onDown);
+          document.removeEventListener("pointerout", onLeave);
+          window.removeEventListener("blur", onBlur);
         };
 
         app.ticker.add((ticker) => {

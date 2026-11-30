@@ -129,6 +129,21 @@ export const musicApis: MusicApi[] = [
     open: true,
   },
   {
+    name: "ElevenLabs",
+    description:
+      "Text to speech, voice cloning, sound effects and music generation.",
+    categories: ["AI & Audio"],
+    url: "https://elevenlabs.io/docs/overview",
+    open: true,
+  },
+  {
+    name: "Suno",
+    description:
+      "Generate songs, covers and mashups over REST, plus an MCP endpoint for AI assistants.",
+    categories: ["AI & Audio"],
+    url: "https://platform.suno.com/",
+  },
+  {
     name: "AudioShake",
     description: "AI stem separation for remixing, sync and immersive audio.",
     categories: ["AI & Audio"],

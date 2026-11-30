@@ -11,12 +11,16 @@ import { site } from "@/config/site";
 import { eventFormats } from "@/data/events";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Events",
-  description:
-    "Hackathons, keynotes and listening sessions for artists and builders.",
-  path: "/events",
-});
+// Hidden from navigation and search for now (see site.ts); the page still works by URL.
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Events",
+    description:
+      "Hackathons, keynotes and listening sessions for artists and builders.",
+    path: "/events",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function Events() {
   return (

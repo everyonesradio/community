@@ -21,7 +21,7 @@ export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   products: FiBox,
   "music-apis": FiRadio,
   events: FiCalendar,
-  writings: FiFeather,
+  notes: FiFeather,
   mission: FiCompass,
   services: FiBriefcase,
   about: FiUsers,
@@ -36,7 +36,7 @@ export const directoryFamily: Record<DirectoryKey | "home", PaletteKey> = {
   about: "rose",
   roadmap: "teal",
   events: "coral",
-  writings: "amber",
+  notes: "amber",
   mission: "violet",
   services: "violet",
 };

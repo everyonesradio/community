@@ -43,7 +43,8 @@ export function useNow(ms = 15_000) {
 
 /**
  * True when the device should skip the WebGL background: reduced motion,
- * data saver, few CPU cores / little memory, or a small touch screen.
+ * data saver, a genuinely weak device, or a small touch screen. Browsers
+ * often under-report cores for privacy, so only very low values count.
  * The answer doesn't change during a visit, so there's nothing to subscribe to.
  */
 export function useLowPower() {
@@ -58,8 +59,8 @@ export function useLowPower() {
       return (
         mq("(prefers-reduced-motion: reduce)") ||
         Boolean(nav.connection?.saveData) ||
-        nav.hardwareConcurrency <= 4 ||
-        (nav.deviceMemory ?? 8) <= 4 ||
+        nav.hardwareConcurrency <= 2 ||
+        (nav.deviceMemory ?? 8) <= 2 ||
         mq("(pointer: coarse) and (max-width: 768px)")
       );
     },

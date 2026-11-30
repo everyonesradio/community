@@ -2,40 +2,49 @@
  * Pointer physics for the orb background. Pure math, no Pixi, so it can be
  * reasoned about (and tested) on its own.
  *
- * Each orb keeps its ambient noise path (the "base" position) and adds two
- * small offsets on top:
- *   - a gentle pull toward the pointer while it moves, weighted by distance
- *   - a springy push away from a click, which wobbles back to rest
- * When the pointer has been still for IDLE_MS, the pull fades out and the
- * orbs drift back to the ambient animation alone.
+ * Every orb keeps its ambient noise path (the "base" position) and adds
+ * offsets on top:
+ *   - drifters lean toward the pointer, weighted by distance
+ *   - followers (one or two smaller orbs) chase the pointer itself
+ *   - a click pushes everything away with a springy wobble
+ * When the pointer has been still for IDLE_MS (or leaves the window), the
+ * interaction fades out and every orb settles back onto its ambient path.
  */
 
 export const IDLE_MS = 6000;
 
-/** How much of the pointer offset an orb follows (0–1), before falloff. */
-const PULL_MIN = 0.1;
-const PULL_MAX = 0.22;
-/** Largest pull offset in px, so orbs drift rather than chase. */
-const PULL_MAX_PX = 90;
-/** Pull fades with distance: full strength inside this radius (px)… */
-const PULL_RADIUS = 700;
-/** Per-second smoothing rate for the pull offset. Higher = snappier. */
+/** Drifters: share of the pointer offset they follow (0–1), before falloff. */
+const PULL_MIN = 0.16;
+const PULL_MAX = 0.32;
+/** Largest drifter offset in px, so they lean rather than chase. */
+const PULL_MAX_PX = 160;
+/** Drifter pull fades out by this distance (px). */
+const PULL_RADIUS = 900;
+/** Per-second smoothing rate for the drifter pull. Higher = snappier. */
 const PULL_RATE = 3.2;
 
-/** Weight eases in quickly when the pointer moves and out slowly when idle. */
-const WEIGHT_IN_RATE = 2.5;
-const WEIGHT_OUT_RATE = 0.7;
+/** Interaction weight eases in quickly on input and out slowly when idle. */
+const WEIGHT_IN_RATE = 3;
+const WEIGHT_OUT_RATE = 0.8;
 
 /** Click spring: stiffness and damping (underdamped, so it wobbles once). */
-const SPRING_K = 38;
-const SPRING_C = 7.5;
-/** Peak outward kick (px/s) for an orb at the click point; falls off with distance. */
-const KICK_SPEED = 620;
-const KICK_RADIUS = 700;
+const SPRING_K = 36;
+const SPRING_C = 6.5;
+/** Peak outward kick (px/s) at the click point; falls off with distance. */
+const KICK_SPEED = 950;
+const KICK_RADIUS = 800;
 /** Scale "breath" on a click, also sprung. */
-const KICK_SCALE = 0.9;
-/** Gentle swell when the pointer hovers near an orb. */
-const HOVER_SWELL = 0.07;
+const KICK_SCALE = 1.3;
+/** Swell when the pointer is near an orb. */
+const HOVER_SWELL = 0.1;
+
+export interface Follow {
+  /** Per-second chase rate; lower trails further behind */
+  rate: number;
+  /** Where the orb sits relative to the pointer, so followers don't stack */
+  dx: number;
+  dy: number;
+}
 
 export interface PointerState {
   x: number;
@@ -54,6 +63,11 @@ export const createPointer = (): PointerState => ({
   y: 0,
   lastInput: -Infinity,
 });
+
+/** Mark the pointer idle now, e.g. when it leaves the window. */
+export const releasePointer = (pointer: PointerState, now: number) => {
+  pointer.lastInput = Math.min(pointer.lastInput, now - IDLE_MS);
+};
 
 const approach = (current: number, target: number, rate: number, dt: number) =>
   current + (target - current) * (1 - Math.exp(-rate * dt));
@@ -78,7 +92,9 @@ export function stepWeight(
 }
 
 export class OrbMotion {
-  /** Smoothed pull toward the pointer */
+  readonly pull: number;
+  readonly follow: Follow | null;
+  /** Smoothed offset toward the pointer */
   px = 0;
   py = 0;
   /** Click spring offset and velocity */
@@ -92,10 +108,10 @@ export class OrbMotion {
   /** Hover swell, smoothed */
   swell = 0;
 
-  readonly pull: number;
-
-  constructor(pull = PULL_MIN + Math.random() * (PULL_MAX - PULL_MIN)) {
-    this.pull = pull;
+  constructor(options: { pull?: number; follow?: Follow } = {}) {
+    this.pull =
+      options.pull ?? PULL_MIN + Math.random() * (PULL_MAX - PULL_MIN);
+    this.follow = options.follow ?? null;
   }
 
   /** Push away from a click, harder the closer the orb is. */
@@ -120,20 +136,32 @@ export class OrbMotion {
     weight: number,
     dt: number
   ) {
-    const dx = pointer.x - baseX;
-    const dy = pointer.y - baseY;
-    const d = Math.hypot(dx, dy);
-    const near = falloff(d, PULL_RADIUS) * weight;
+    let tx: number;
+    let ty: number;
+    let rate = PULL_RATE;
+    let near: number;
 
-    let tx = dx * this.pull * near;
-    let ty = dy * this.pull * near;
-    const len = Math.hypot(tx, ty);
-    if (len > PULL_MAX_PX) {
-      tx = (tx / len) * PULL_MAX_PX;
-      ty = (ty / len) * PULL_MAX_PX;
+    if (this.follow) {
+      // Chase the pointer itself; the weight blends back to the ambient path.
+      tx = (pointer.x + this.follow.dx - baseX) * weight;
+      ty = (pointer.y + this.follow.dy - baseY) * weight;
+      rate = this.follow.rate;
+      near = weight;
+    } else {
+      const dx = pointer.x - baseX;
+      const dy = pointer.y - baseY;
+      near = Math.max(0, 1 - Math.hypot(dx, dy) / PULL_RADIUS) * weight;
+      tx = dx * this.pull * near;
+      ty = dy * this.pull * near;
+      const len = Math.hypot(tx, ty);
+      if (len > PULL_MAX_PX) {
+        tx = (tx / len) * PULL_MAX_PX;
+        ty = (ty / len) * PULL_MAX_PX;
+      }
     }
-    this.px = approach(this.px, tx, PULL_RATE, dt);
-    this.py = approach(this.py, ty, PULL_RATE, dt);
+
+    this.px = approach(this.px, tx, rate, dt);
+    this.py = approach(this.py, ty, rate, dt);
     this.swell = approach(this.swell, near * HOVER_SWELL, PULL_RATE, dt);
 
     // Semi-implicit Euler keeps the spring stable at low frame rates.

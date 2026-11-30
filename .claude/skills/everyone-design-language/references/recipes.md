@@ -33,7 +33,7 @@
 
 ## Empty state
 
-Dashed border box, palette icon tile, one-line headline, one or two sentences, one `btn-primary` to a real action. See `/writings`.
+Dashed border box, palette icon tile, one-line headline, one or two sentences, one `btn-primary` to a real action. See `/notes`.
 
 ## Preview image
 
