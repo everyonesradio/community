@@ -11,6 +11,15 @@ import { KawaseBlurFilter } from "pixi-filters";
 import { Application, Container, Graphics } from "pixi.js";
 import { createNoise2D } from "simplex-noise";
 
+// ** Local Imports
+import {
+  createPointer,
+  OrbMotion,
+  stepWeight,
+  type Click,
+  type PointerState,
+} from "./motion";
+
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
 const map = (n: number, a1: number, b1: number, a2: number, b2: number) =>
   ((n - a1) / (b1 - a1)) * (b2 - a2) + a2;
@@ -60,16 +69,21 @@ class Orb {
     this.graphics.circle(0, 0, this.radius).fill(fill);
   }
 
-  step(bounds: Bounds) {
+  motion = new OrbMotion();
+  baseX = 0;
+  baseY = 0;
+
+  step(bounds: Bounds, pointer: PointerState, weight: number, dt: number) {
     const n = this.noise;
-    const x = map(n(this.xOff, this.xOff), -1, 1, ...bounds.x);
-    const y = map(n(this.yOff, this.yOff), -1, 1, ...bounds.y);
+    this.baseX = map(n(this.xOff, this.xOff), -1, 1, ...bounds.x);
+    this.baseY = map(n(this.yOff, this.yOff), -1, 1, ...bounds.y);
     const scale = map(n(this.xOff, this.yOff), -1, 1, 0.5, 1);
     this.xOff += this.inc;
     this.yOff += this.inc;
 
-    this.graphics.position.set(x, y);
-    this.graphics.scale.set(scale);
+    const m = this.motion.step(this.baseX, this.baseY, pointer, weight, dt);
+    this.graphics.position.set(this.baseX + m.x, this.baseY + m.y);
+    this.graphics.scale.set(scale * m.scale);
   }
 }
 
@@ -86,8 +100,9 @@ export default function Background({ onReady }: { onReady?: () => void }) {
     let ready = false;
     let disposed = false;
     let onResize: (() => void) | undefined;
+    let detachPointer: (() => void) | undefined;
 
-    // Pixi 8 initialises asynchronously; the effect may be cleaned up
+    // Pixi 8 initializes asynchronously; the effect may be cleaned up
     // (React Strict Mode, fast navigation) before init resolves.
     app
       .init({ canvas, resizeTo: window, backgroundAlpha: 0, resolution: 1 })
@@ -120,18 +135,47 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         );
         orbs.forEach((orb) => layer.addChild(orb.graphics));
 
-        const tick = () => orbs.forEach((orb) => orb.step(bounds));
+        const pointer = createPointer();
+        const clicks: Click[] = [];
+        let weight = 0;
+
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          tick();
-        } else {
-          app.ticker.add(tick);
+          orbs.forEach((orb) => orb.step(bounds, pointer, 0, 0));
+          return;
         }
+
+        // The canvas ignores pointer events, so listen on the window.
+        const onMove = (e: PointerEvent) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.lastInput = performance.now();
+        };
+        const onDown = (e: PointerEvent) => {
+          onMove(e);
+          clicks.push({ x: e.clientX, y: e.clientY });
+        };
+        window.addEventListener("pointermove", onMove, { passive: true });
+        window.addEventListener("pointerdown", onDown, { passive: true });
+        detachPointer = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerdown", onDown);
+        };
+
+        app.ticker.add((ticker) => {
+          const dt = Math.min(ticker.deltaMS / 1000, 0.05);
+          weight = stepWeight(weight, pointer, performance.now(), dt);
+          for (const click of clicks.splice(0)) {
+            orbs.forEach((orb) => orb.motion.kick(click, orb.baseX, orb.baseY));
+          }
+          orbs.forEach((orb) => orb.step(bounds, pointer, weight, dt));
+        });
       });
 
     return () => {
       disposed = true;
       layerRef.current = null;
       if (onResize) window.removeEventListener("resize", onResize);
+      detachPointer?.();
       if (ready) app.destroy({ removeView: false }, { children: true });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- init once

@@ -1,6 +1,6 @@
 ---
 name: api-curator
-description: Verifies and drafts Music API Index entries for the Everyone site. Given API names, a GitHub issue labelled api-index or link-check, or a category to fill, it checks each docs URL, writes the entry in the house style, and flags anything that fails the inclusion bar. Use for batches of API submissions or after the weekly link check finds broken links.
+description: Verifies and drafts Music API Index entries for the Everyone site. Given API names, a GitHub issue labeled api-index or link-check, or a category to fill, it checks each docs URL, writes the entry in the house style, and flags anything that fails the inclusion bar. Use for batches of API submissions or after the weekly link check finds broken links.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 ---
 

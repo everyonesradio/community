@@ -6,12 +6,16 @@ import { Window, WindowHeader } from "@/components/window";
 import { phases, type PhaseStatus } from "@/data/roadmap";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Roadmap",
-  description:
-    "What Everyone is building, phase by phase: foundation, community, the directory, the agent and the fund.",
-  path: "/roadmap",
-});
+// Hidden from navigation and search for now (see site.ts); the page still works by URL.
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Roadmap",
+    description:
+      "What Everyone is building, phase by phase: foundation, community, the directory, the agent and ventures.",
+    path: "/roadmap",
+  }),
+  robots: { index: false, follow: true },
+};
 
 const badge: Record<PhaseStatus, string> = {
   now: "bg-live/15 text-live border-live/30",

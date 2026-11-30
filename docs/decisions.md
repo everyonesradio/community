@@ -2,6 +2,14 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: About page, roadmap hidden, living orbs
+
+- **About replaces Roadmap on the desktop.** `about.md` covers the company (four divisions, the flywheel), the team (George Arubi, CEO / Founder) and a short "where we're headed" drawn from the roadmap. Rose, because it's about people.
+- **Roadmap is hidden, not deleted.** `/roadmap`, `src/data/roadmap.ts` and `docs/roadmap.md` stay; the page is off the desktop, menubar, dock and sitemap and marked `noindex`. Re-show it by removing `hidden: true` in `src/config/site.ts`.
+- **`/about` no longer redirects to `/mission`.**
+- **The orbs react to the pointer.** Subtle pull toward the cursor, a springy bounce on click, back to the ambient drift after 6s idle. Only where WebGL already runs (not phones, reduced motion or low-power devices).
+- **American English** across copy, docs and skills.
+
 ### 2026-11: Lint, format and import conventions
 
 Same setup as RCC (`hard-drive-frontend`), which shares this stack.
@@ -13,7 +21,7 @@ Same setup as RCC (`hard-drive-frontend`), which shares this stack.
 
 ### 2026-11: Agent skills and rules
 
-Modelled on the Patchbay (`hub-frontend`, `hub-api`) and RCC (`hard-drive-frontend`) setups, fitted to Everyone.
+Modeled on the Patchbay (`hub-frontend`, `hub-api`) and RCC (`hard-drive-frontend`) setups, fitted to Everyone.
 
 - **`AGENTS.md` is the universal entry point; `CLAUDE.md` imports it** and adds Claude-specific workflow. Cursor rules in `.cursor/rules/` are the short law; skills in `.claude/skills/everyone-*` are the full detail.
 - **Everyone's own skills are written fresh and committed:** product flow, design language (with a capture script), add a product, API Index, writing, Studio proposals. Two subagents: `design-reviewer`, `api-curator`.
@@ -21,7 +29,7 @@ Modelled on the Patchbay (`hub-frontend`, `hub-api`) and RCC (`hard-drive-fronte
 - **George's house style carries over:** lowercase one-line commit messages, Title Case PR titles, no username branch prefixes.
 - **Comments: sparing, Patchbay-style, with one open-source exception:** contributor-facing data and config files keep short headers and field docs. RCC's "no comments at all" was too strict for a repo strangers edit. Import section banners adopted (see below).
 - **Issue tracker is GitHub Issues** (Patchbay uses Linear). Public by default; outside issues are a request surface.
-- **American English** for copy going forward. Some existing site copy uses UK spellings; fix as it's touched.
+- **American English** everywhere (copy, docs, skills). UK spellings were swept out in the living-orbs PR.
 
 ### 2026-11: External strategy review
 
@@ -69,12 +77,12 @@ An outside strategy write-up (pasted into the session) was reviewed. What we too
 - **Writings come from Substack RSS**, revalidated hourly, with an empty state until the publication exists. · George owns the audience on Substack; the site mirrors it. No CMS to maintain.
 - **Content lives in typed data files** (`src/data/*.ts`) rather than a CMS. · It's open source: anyone can PR a new API or product. Revisit in Phase 02 when submissions open.
 - **API submissions go through GitHub issues** (prefilled template, `api-index` label). · Zero infra, public by default, fits open source.
-- **Dropped the waitlist CTA** in favour of "Join the community" (Discord). · A waitlist implies a single product launch; the community already exists. The Typeform link is still in `src/config/site.ts` if we need it.
+- **Dropped the waitlist CTA** in favor of "Join the community" (Discord). · A waitlist implies a single product launch; the community already exists. The Typeform link is still in `src/config/site.ts` if we need it.
 
 ### Open questions
 
 - Domain: what's the production domain?
 - Substack: confirm the publication URL once it's created (`site.links.substack` in `src/config/site.ts`).
-- Licence across product repos: MIT everywhere? Needed before any spin-out.
+- License across product repos: MIT everywhere? Needed before any spin-out.
 - Event platform: Luma vs Partiful vs own RSVP.
 - Is "Everyone" trademarkable in music/software classes? Check before spending on brand.

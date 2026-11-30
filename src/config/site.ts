@@ -41,6 +41,7 @@ export type DirectoryKey =
   | "writings"
   | "mission"
   | "services"
+  | "about"
   | "roadmap";
 
 export interface Directory {
@@ -51,6 +52,8 @@ export interface Directory {
   label: string;
   kind: "folder" | "doc";
   blurb: string;
+  /** Still a live page, but left off the desktop, menubar, dock and sitemap. */
+  hidden?: boolean;
 }
 
 export const directories: Directory[] = [
@@ -103,11 +106,23 @@ export const directories: Directory[] = [
     blurb: "Everyone Studio: AI & product consulting and development.",
   },
   {
+    key: "about",
+    href: "/about",
+    file: "about.md",
+    label: "About",
+    kind: "doc",
+    blurb: "The company, the team and where we're headed.",
+  },
+  {
     key: "roadmap",
     href: "/roadmap",
     file: "roadmap.md",
     label: "Roadmap",
     kind: "doc",
     blurb: "What we're building, phase by phase.",
+    hidden: true,
   },
 ];
+
+/** Directories shown on the desktop, menubar, dock and sitemap. */
+export const navDirectories = directories.filter((d) => !d.hidden);

@@ -2,7 +2,7 @@
 
 The site is an operating system for music and technology: a desktop, folders, a dock, and windows. This doc is the guide for keeping it coherent as it grows.
 
-## Colour: the icon palette
+## Color: the icon palette
 
 Every folder, dock tile, window badge and product icon comes from **one palette** (`src/config/palette.ts`) and **one recipe**:
 
@@ -12,11 +12,11 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 | ------------ | --------- | --------- | --------- | ------------------------------------------ | --------------------------------------------- |
 | **Blue**     | `#5b8cff` | `#2350e6` | white     | Build: core output                         | `products/`, Co-Sign                          |
 | **Indigo**   | `#8a7dff` | `#4f37db` | white     | Build: infrastructure                      | `music-apis/`, Playlist API                   |
-| **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md`, Playlist Archives               |
+| **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md` (hidden), Playlist Archives      |
 | **Violet**   | `#b57bff` | `#7a2fdb` | white     | Identity and offer                         | `mission.md`, `services.md`                   |
 | **Amber**    | `#ffbe4d` | `#e8820c` | `#3d2300` | Voice                                      | `writings/`, Algorhythm                       |
 | **Coral**    | `#ff8a6b` | `#e0482c` | white     | People: gatherings                         | `events/`, Bandcamp Store                     |
-| **Rose**     | `#ff7aae` | `#d6336f` | white     | People: fans & community                   | `community/` (next), FanSync                  |
+| **Rose**     | `#ff7aae` | `#d6336f` | white     | People: team, fans & community             | `about.md`, `community/` (next), FanSync      |
 | **Graphite** | `#5a616d` | `#23272f` | white     | System                                     | Home, archived/neutral things, Silence Please |
 | **Green**    | `#3fcf84` | `#0f8f5c` | white     | **Reserved** for "live" and healthy states | Status dots, `Live` badges                    |
 
@@ -25,7 +25,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 1. **Temperature carries meaning.** Cool hues (blue, indigo, teal) are _things we build_. Warm hues (amber, coral, rose) are _people and voice_. Violet is _identity and offer_ (who we are, what we sell). Graphite is _system_. Someone scanning the desktop should feel the split between the "workshop" and the "people" without reading a label.
 2. **One family per directory, forever.** Once `events/` is coral it stays coral in the folder, the dock, the window title badge and any page accents. Consistency is what makes it feel like an OS rather than a collage.
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
-4. **Green is never an icon colour.** It means "live". Using it decoratively dilutes the signal.
+4. **Green is never an icon color.** It means "live". Using it decoratively dilutes the signal.
 5. **Amber uses dark ink.** It's the only family light enough that white glyphs fail contrast.
 6. **Brand gradient ≠ icon palette.** The hero wordmark and orbs use the brand trio (blue 222° → indigo 252° → violet 282°, from the original site). Icons sit _beside_ the brand; don't paint icons with the wordmark gradient.
 
@@ -33,7 +33,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 
 Only if a new directory genuinely means something none of the above do. Keep the recipe: pick a hue, `light` ≈ OKLCH L 0.74, `deep` ≈ L 0.54 with the hue shifted ~10° warmer, chroma as high as sRGB allows (~0.18). Check white text on `deep` passes 3:1; if not, give it a dark `ink`.
 
-### Status colours (UI, not icons)
+### Status colors (UI, not icons)
 
 | Status   | Token                | Use                    |
 | -------- | -------------------- | ---------------------- |
@@ -63,6 +63,8 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 - Rule of thumb: if it would appear in a file manager or terminal, it's mono.
 
 ## Motion (Framer Motion)
+
+- **The orbs are alive.** On capable devices they lean gently toward the pointer, bounce away from a click with a short springy wobble, and fade back to their ambient drift after 6 seconds without input. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
 
 - Windows open with a short spring (scale 0.97 → 1, y 24 → 0). Nothing else on the page animates in with them.
 - The dock magnifies on hover (pointer devices only); icons are static on touch.

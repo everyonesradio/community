@@ -38,7 +38,7 @@ export default function MusicAPIs() {
     >
       <div className='flex flex-col justify-between gap-4 sm:flex-row sm:items-end'>
         <WindowHeader eyebrow='./music-apis' title='The Music API Index'>
-          Everything you can build on, in one place. Streaming catalogues, live
+          Everything you can build on, in one place. Streaming catalogs, live
           events, AI audio tools, analytics and open metadata, for your next
           hack or your next company.
         </WindowHeader>

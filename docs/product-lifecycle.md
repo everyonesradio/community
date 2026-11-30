@@ -8,7 +8,7 @@ Not every repo is an equally mature product. The directory labels each one (`typ
 
 | Type               | Meaning                          | Expectations                                      |
 | ------------------ | -------------------------------- | ------------------------------------------------- |
-| **Product**        | Actively maintained app          | Docs, maintainer, licence, issue triage, releases |
+| **Product**        | Actively maintained app          | Docs, maintainer, license, issue triage, releases |
 | **Experiment**     | Early concept or prototype       | Honest README, may break or be archived           |
 | **Infrastructure** | APIs, libraries, SDKs, dev tools | Versioned, documented interface                   |
 | **Community**      | Built with or by the community   | Credited to its makers; Everyone helps distribute |
@@ -21,11 +21,11 @@ Not every repo is an equally mature product. The directory labels each one (`typ
 4. **Feedback**: at least 3 artists use it for real. Write down what they said.
 5. **Release**: launch to the community (launch post, Substack write-up, directory listing). Treat releases like singles: a name, a cover, a date.
 6. **Open contribution**: CONTRIBUTING.md, good-first-issues, review policy.
-7. **Stewardship**: named maintainer(s), licence confirmed, ownership recorded in the portfolio register. Decide: keep maintaining, spin out, hand over, or archive.
+7. **Stewardship**: named maintainer(s), license confirmed, ownership recorded in the portfolio register. Decide: keep maintaining, spin out, hand over, or archive.
 
 ## Every product listing has
 
-Name and icon · one-line tagline · description · type · status · category tags · live URL · repo · docs · contributors · licence. (Licence, contributors and releases show on each product page, pulled from GitHub.)
+Name and icon · one-line tagline · description · type · status · category tags · live URL · repo · docs · contributors · license. (License, contributors and releases show on each product page, pulled from GitHub.)
 
 ## Every product repo has
 

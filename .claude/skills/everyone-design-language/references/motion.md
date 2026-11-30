@@ -11,18 +11,22 @@ Framer Motion everywhere; never CSS keyframes for interaction.
 
 ## The vocabulary
 
-| Moment                      | Motion                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| Window opens                | Spring `stiffness: 260, damping: 26`, from `opacity 0, y 24, scale 0.97`              |
-| Hero entrance               | `opacity 0, y 20` → rest, `duration 0.6`, ease `[0.22, 1, 0.36, 1]`, staggered ~0.08s |
-| Desktop icons appear        | Spring, staggered `0.06s` per icon after `0.35s`                                      |
-| Dock magnification          | Spring `mass 0.15, stiffness 180, damping 14`, 46 → 66px, pointer devices only        |
-| Hover lift on cards/widgets | `-translate-y-0.5`, CSS transition                                                    |
-| List filtering              | `layout` + fade `0.15s`                                                               |
-| Theme icon swap             | rotate ±90° + fade, `0.2s`                                                            |
+| Moment                      | Motion                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Orbs follow the pointer     | Each orb drifts up to ~90px toward the cursor (pull 0.10–0.22, falls off by 700px), smoothed; slight swell when near |
+| Orbs on click               | Outward kick up to 620px/s with distance falloff, spring `k 38, c 7.5` (one soft wobble), scale pulse ~+9%           |
+| Orbs when idle              | After 6s with no pointer input, the interaction weight eases to 0 over ~2s and orbs return to the ambient noise path |
+| Window opens                | Spring `stiffness: 260, damping: 26`, from `opacity 0, y 24, scale 0.97`                                             |
+| Hero entrance               | `opacity 0, y 20` → rest, `duration 0.6`, ease `[0.22, 1, 0.36, 1]`, staggered ~0.08s                                |
+| Desktop icons appear        | Spring, staggered `0.06s` per icon after `0.35s`                                                                     |
+| Dock magnification          | Spring `mass 0.15, stiffness 180, damping 14`, 46 → 66px, pointer devices only                                       |
+| Hover lift on cards/widgets | `-translate-y-0.5`, CSS transition                                                                                   |
+| List filtering              | `layout` + fade `0.15s`                                                                                              |
+| Theme icon swap             | rotate ±90° + fade, `0.2s`                                                                                           |
 
 ## Never
 
-- Ambient loops (pulsing, shimmering, marquee) except the live-status ping and the hero cursor blink.
+- Ambient loops (pulsing, shimmering, marquee) except the live-status ping, the hero cursor blink and the orbs.
+- A second interactive canvas, or pointer effects that move UI the user is trying to click.
 - Animating on scroll for its own sake.
 - Anything over ~0.6s for UI feedback.

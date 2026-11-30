@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { FaDiscord, FaGithub } from "react-icons/fa";
 
 // ** APIs, Custom Components, Hooks, Utils, etc.
-import { directories, site } from "@/config/site";
+import { navDirectories, site } from "@/config/site";
 import { useNow } from "@/lib/hooks";
 
 // ** Local Imports
@@ -46,7 +46,7 @@ export function MenuBar() {
           <span className='h-3.5 w-3.5 rounded-full bg-linear-to-br from-accent to-accent2 shadow-[0_0_12px_rgb(var(--accent)/0.6)]' />
           {site.name}
         </Link>
-        {directories.map((d) => {
+        {navDirectories.map((d) => {
           const active = pathname.startsWith(d.href);
           return (
             <Link

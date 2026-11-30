@@ -43,4 +43,4 @@ If you can't find a real description, write `Description coming soon.` and add t
 
 ## 4. Lifecycle
 
-Note the product's stage in `docs/product-lifecycle.md` terms (idea → … → stewardship) in the PR body. A new `product`-type entry should have a README, a licence and a named maintainer; if it doesn't, list what's missing in the PR.
+Note the product's stage in `docs/product-lifecycle.md` terms (idea → … → stewardship) in the PR body. A new `product`-type entry should have a README, a license and a named maintainer; if it doesn't, list what's missing in the PR.

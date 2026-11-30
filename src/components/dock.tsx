@@ -16,7 +16,7 @@ import {
 
 // ** APIs, Custom Components, Hooks, Utils, etc.
 import { gradient } from "@/config/palette";
-import { directories } from "@/config/site";
+import { navDirectories } from "@/config/site";
 import { useMediaQuery } from "@/lib/hooks";
 
 // ** Local Imports
@@ -24,7 +24,7 @@ import { directoryFamily, directoryIcons, directorySwatch } from "./icons";
 
 const items = [
   { key: "home" as const, href: "/", label: "Home" },
-  ...directories.map((d) => ({ key: d.key, href: d.href, label: d.label })),
+  ...navDirectories.map((d) => ({ key: d.key, href: d.href, label: d.label })),
 ];
 
 function DockItem({

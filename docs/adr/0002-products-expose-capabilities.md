@@ -5,7 +5,7 @@
 
 ## Context
 
-The long-term plan (vision.md, Intelligence Layer) is an agent that lets artists personalise and combine music software in plain language. An agent can only work with software whose capabilities are discoverable and well-defined. Retrofitting that onto dozens of apps later is expensive.
+The long-term plan (vision.md, Intelligence Layer) is an agent that lets artists personalize and combine music software in plain language. An agent can only work with software whose capabilities are discoverable and well-defined. Retrofitting that onto dozens of apps later is expensive.
 
 ## Decision
 

@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: Props) {
     ["Type", typeLabel[p.type]],
     ["Status", <StatusBadge key='s' status={p.status} />],
     ["Language", repo?.language ?? "—"],
-    ["Licence", repo?.license ?? "Not set yet"],
+    ["License", repo?.license ?? "Not set yet"],
     ["Last updated", repo ? fmt(repo.pushedAt) : "—"],
     ["Stars", repo ? String(repo.stars) : "—"],
   ];
