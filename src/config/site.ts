@@ -90,20 +90,20 @@ export const directories: Directory[] = [
     blurb: "Notes on music, software and the business between them.",
   },
   {
-    key: "mission",
-    href: "/mission",
-    file: "mission.md",
-    label: "Mission",
-    kind: "doc",
-    blurb: "Why we exist and what we offer.",
-  },
-  {
     key: "services",
     href: "/services",
     file: "services.md",
     label: "Services",
     kind: "doc",
     blurb: "Everyone Studio: AI & product consulting and development.",
+  },
+  {
+    key: "mission",
+    href: "/mission",
+    file: "mission.md",
+    label: "Mission",
+    kind: "doc",
+    blurb: "Why we exist and what we offer.",
   },
   {
     key: "about",
