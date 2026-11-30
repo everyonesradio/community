@@ -10,7 +10,7 @@ alwaysApply: true
 - **Everyone OS** is the site's design language, not a product.
 - Product **types**: Product, Experiment, Infrastructure, Community (not "kinds").
 - Product statuses: Live, Beta, Building, Archived.
-- Sections by their directory names: Products, Music APIs (the **Music API Index**), Notes, Mission, Services, About. Events and Roadmap exist but are hidden for now. "Notes" is the section; "Writings" is the old name.
+- Sections by their directory names: Products, Music APIs (the **Music API Index**), Events, Notes, Mission, Services, About. Roadmap exists but is hidden for now. "Notes" is the section; "Writings" is the old name.
 - George is a person, not the brand. Personal essays are George's; launches and site copy are Everyone's.
 
 ```

@@ -15,7 +15,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 | **Teal**     | `#2cc9d4` | `#0e8796` | white     | Build: plans & systems                     | `roadmap.md` (hidden), Playlist Archives      |
 | **Violet**   | `#b57bff` | `#7a2fdb` | white     | Identity and offer                         | `mission.md`, `services.md`                   |
 | **Amber**    | `#ffbe4d` | `#e8820c` | `#3d2300` | Voice                                      | `notes/`, Algorhythm                          |
-| **Coral**    | `#ff8a6b` | `#e0482c` | white     | People: gatherings                         | `events/` (hidden), Bandcamp Store            |
+| **Coral**    | `#ff8a6b` | `#e0482c` | white     | People: gatherings                         | `events/`, Bandcamp Store                     |
 | **Rose**     | `#ff7aae` | `#d6336f` | white     | People: team, fans & community             | `about.md`, `community/` (next), FanSync      |
 | **Graphite** | `#5a616d` | `#23272f` | white     | System                                     | Home, archived/neutral things, Silence Please |
 | **Green**    | `#3fcf84` | `#0f8f5c` | white     | **Reserved** for "live" and healthy states | Status dots, `Live` badges                    |

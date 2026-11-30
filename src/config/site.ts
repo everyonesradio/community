@@ -80,7 +80,6 @@ export const directories: Directory[] = [
     label: "Events",
     kind: "folder",
     blurb: "Hackathons, keynotes and listening sessions.",
-    hidden: true,
   },
   {
     key: "notes",
