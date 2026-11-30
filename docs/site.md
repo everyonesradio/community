@@ -1,6 +1,6 @@
 # The site
 
-Next.js 14 (App Router) · Tailwind · Framer Motion · Pixi.js · next-themes. Deploys on Vercel.
+Next.js 16 (App Router) · React 19 · Tailwind 4 · Framer Motion · Pixi.js 8 · next-themes. Node 22. Deploys on Vercel.
 
 ## Map
 
@@ -15,7 +15,7 @@ src/
     writings/           ./writings   (Substack RSS via src/lib/substack.ts)
     mission/            mission.md
     roadmap/            roadmap.md   (data: src/data/roadmap.ts)
-    globals.css         Design tokens (light + dark), glass, buttons, chips
+    globals.css         Tailwind 4 theme + design tokens (light + dark), glass, buttons, chips
   components/
     shell.tsx           Background + menubar + dock around every page
     background/         WebGL orbs (Pixi), theme-aware

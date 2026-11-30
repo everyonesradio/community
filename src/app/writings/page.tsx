@@ -52,7 +52,7 @@ export default async function Writings() {
                 href={p.link}
                 target='_blank'
                 rel='noreferrer'
-                className='group block rounded-xl px-3 py-5 transition-colors hover:bg-fg/[0.04]'
+                className='group block rounded-xl px-3 py-5 transition-colors hover:bg-fg/4'
               >
                 <time className='font-mono text-xs text-muted'>
                   {fmt(p.date)}

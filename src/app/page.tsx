@@ -12,7 +12,7 @@ const pillars = ["community", "products", "studio"];
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
 });
 
 export default function Desktop() {
@@ -30,7 +30,7 @@ export default function Desktop() {
         </motion.p>
         <motion.h1
           {...rise(0.08)}
-          className='text-gradient select-none text-[clamp(4rem,13vw,10rem)] font-semibold leading-[0.85] tracking-[-0.05em]'
+          className='text-gradient select-none text-[clamp(4rem,13vw,10rem)] font-semibold leading-[0.85] tracking-tighter'
         >
           Everyone
         </motion.h1>

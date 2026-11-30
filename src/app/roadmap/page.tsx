@@ -44,7 +44,7 @@ export default function Roadmap() {
               {p.id}
             </span>
             <div
-              className={`rounded-2xl border p-5 ${p.status === "now" ? "border-live/30 bg-live/[0.04]" : "border-line/10 bg-fg/[0.02]"}`}
+              className={`rounded-2xl border p-5 ${p.status === "now" ? "border-live/30 bg-live/4" : "border-line/10 bg-fg/2"}`}
             >
               <div className='flex flex-wrap items-center gap-2'>
                 <h2 className='text-lg font-semibold'>{p.name}</h2>

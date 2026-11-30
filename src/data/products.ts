@@ -17,10 +17,7 @@ export type ProductStatus = "live" | "beta" | "building" | "archived";
  * - community: built with or by the Everyone community
  */
 export type ProductKind =
-  | "product"
-  | "experiment"
-  | "infrastructure"
-  | "community";
+  "product" | "experiment" | "infrastructure" | "community";
 
 export interface Product {
   slug: string;

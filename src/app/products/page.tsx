@@ -48,7 +48,7 @@ export default function Products() {
         {products.map((p) => (
           <li
             key={p.slug}
-            className='group flex flex-col rounded-2xl border border-line/10 bg-fg/[0.02] p-5 transition-all hover:-translate-y-0.5 hover:border-line/20 hover:bg-fg/[0.04]'
+            className='group flex flex-col rounded-2xl border border-line/10 bg-fg/2 p-5 transition-all hover:-translate-y-0.5 hover:border-line/20 hover:bg-fg/4'
           >
             <div className='flex items-start justify-between'>
               <span

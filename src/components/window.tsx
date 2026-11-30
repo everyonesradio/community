@@ -31,7 +31,7 @@ export function Window({
       initial={{ opacity: 0, y: 24, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 260, damping: 26 }}
-      className={`glass-strong mx-auto w-full overflow-hidden rounded-2xl shadow-window ${
+      className={`glass-strong mx-auto w-full overflow-hidden rounded-2xl border border-line/10 shadow-window ${
         width === "prose" ? "max-w-3xl" : "max-w-6xl"
       }`}
     >
@@ -49,7 +49,7 @@ export function Window({
         </div>
         <div className='pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 font-mono text-[12px] text-muted'>
           <span
-            className='grid h-4 w-4 place-items-center rounded'
+            className='grid h-4 w-4 place-items-center rounded-sm'
             style={{
               backgroundImage: gradient(directoryFamily[dir]),
               color: swatch.ink,

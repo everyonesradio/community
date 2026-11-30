@@ -33,7 +33,7 @@ export default function Events() {
         {eventFormats.map((e) => (
           <li
             key={e.name}
-            className='rounded-2xl border border-line/10 bg-fg/[0.02] p-5'
+            className='rounded-2xl border border-line/10 bg-fg/2 p-5'
           >
             <div className='flex items-center justify-between gap-3'>
               <h2 className='text-lg font-semibold'>{e.name}</h2>

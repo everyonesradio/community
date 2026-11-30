@@ -16,7 +16,7 @@ export function DesktopIcon({
 }: {
   dir: Directory;
   index: number;
-  constraints: RefObject<HTMLElement>;
+  constraints: RefObject<HTMLElement | null>;
 }) {
   const router = useRouter();
   const dragged = useRef(false);
@@ -45,7 +45,7 @@ export function DesktopIcon({
       whileTap={{ scale: 0.94 }}
       whileDrag={{ scale: 1.06, zIndex: 20, cursor: "grabbing" }}
       aria-label={`Open ${dir.label}: ${dir.blurb}`}
-      className='group flex w-[104px] cursor-default touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-none focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[108px]'
+      className='group flex w-[104px] cursor-default touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-hidden focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[108px]'
     >
       <span className='block h-14 w-16 transition-transform sm:h-16 sm:w-[72px]'>
         {dir.kind === "folder" ? (

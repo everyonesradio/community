@@ -1,18 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useNow } from "@/lib/hooks";
 import { FaDiscord, FaGithub } from "react-icons/fa";
 import { directories, site } from "@/config/site";
 import { ThemeToggle } from "./theme-toggle";
 
 function Clock() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 15_000);
-    return () => clearInterval(id);
-  }, []);
+  const now = useNow();
   if (!now) return <span className='w-28' />;
   return (
     <time className='hidden tabular-nums sm:block' dateTime={now.toISOString()}>
@@ -34,13 +29,13 @@ export function MenuBar() {
   const pathname = usePathname();
 
   return (
-    <header className='glass-strong fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-between border-x-0 border-t-0 px-3 text-[13px] sm:px-4'>
+    <header className='glass-strong fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-between border-b border-line/10 px-3 text-[13px] sm:px-4'>
       <nav className='flex min-w-0 items-center gap-1' aria-label='Primary'>
         <Link
           href='/'
           className='mr-2 flex items-center gap-2 rounded-md px-1.5 py-0.5 font-semibold tracking-tight hover:bg-fg/10'
         >
-          <span className='h-3.5 w-3.5 rounded-full bg-gradient-to-br from-accent to-accent2 shadow-[0_0_12px_rgb(var(--accent)/0.6)]' />
+          <span className='h-3.5 w-3.5 rounded-full bg-linear-to-br from-accent to-accent2 shadow-[0_0_12px_rgb(var(--accent)/0.6)]' />
           {site.name}
         </Link>
         {directories.map((d) => {

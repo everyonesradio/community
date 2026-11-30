@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useMediaQuery } from "@/lib/hooks";
 import {
   motion,
   useMotionValue,
@@ -83,14 +84,7 @@ function DockItem({
 export function Dock() {
   const pathname = usePathname();
   const mouseX = useMotionValue(Infinity);
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px), (hover: none)");
-    const update = () => setCompact(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const compact = useMediaQuery("(max-width: 640px), (hover: none)");
 
   return (
     <div className='pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center'>
@@ -101,7 +95,7 @@ export function Dock() {
         transition={{ type: "spring", stiffness: 140, damping: 18, delay: 0.2 }}
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className='glass pointer-events-auto flex h-[58px] items-end gap-1.5 rounded-2xl px-2 pb-1 shadow-window sm:h-[66px] sm:gap-2.5 sm:px-3'
+        className='glass border border-line/10 pointer-events-auto flex h-[58px] items-end gap-1.5 rounded-2xl px-2 pb-1 shadow-window sm:h-[66px] sm:gap-2.5 sm:px-3'
       >
         {items.map((item) => (
           <DockItem

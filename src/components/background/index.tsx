@@ -3,8 +3,8 @@
 // https://georgefrancis.dev/writing/create-a-generative-landing-page-and-webgl-powered-background/
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
-import * as PIXI from "pixi.js";
-import { KawaseBlurFilter } from "@pixi/filter-kawase-blur";
+import { Application, Container, Graphics } from "pixi.js";
+import { KawaseBlurFilter } from "pixi-filters";
 import { createNoise2D } from "simplex-noise";
 
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
@@ -42,16 +42,19 @@ const getBounds = (): Bounds => {
 };
 
 class Orb {
-  graphics = new PIXI.Graphics();
+  graphics = new Graphics();
   radius = random(window.innerHeight / 6, window.innerHeight / 3);
   xOff = random(0, 1000);
   yOff = random(0, 1000);
   inc = 0.0018;
 
   constructor(
-    private fill: number,
+    fill: number,
     private noise: (x: number, y: number) => number
-  ) {}
+  ) {
+    // Draw once; each frame only moves and scales the shape.
+    this.graphics.circle(0, 0, this.radius).fill(fill);
+  }
 
   step(bounds: Bounds) {
     const n = this.noise;
@@ -63,57 +66,68 @@ class Orb {
 
     this.graphics.position.set(x, y);
     this.graphics.scale.set(scale);
-    this.graphics.clear();
-    this.graphics.beginFill(this.fill);
-    this.graphics.drawCircle(0, 0, this.radius);
-    this.graphics.endFill();
   }
 }
 
 export default function Background() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const layerRef = useRef<PIXI.Container | null>(null);
+  const layerRef = useRef<Container | null>(null);
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    const view = canvasRef.current;
-    if (!view) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    const app = new PIXI.Application({
-      view,
-      resizeTo: window,
-      backgroundAlpha: 0,
-      resolution: 1,
-    });
+    const app = new Application();
+    let ready = false;
+    let disposed = false;
+    let onResize: (() => void) | undefined;
 
-    const noise = createNoise2D();
-    const layer = new PIXI.Container();
-    layer.filters = [new KawaseBlurFilter(30, 10, true)];
-    layer.alpha = ORB_ALPHA.light;
-    app.stage.addChild(layer);
-    layerRef.current = layer;
+    // Pixi 8 initialises asynchronously; the effect may be cleaned up
+    // (React Strict Mode, fast navigation) before init resolves.
+    app
+      .init({ canvas, resizeTo: window, backgroundAlpha: 0, resolution: 1 })
+      .then(() => {
+        ready = true;
+        if (disposed) {
+          app.destroy({ removeView: false }, { children: true });
+          return;
+        }
 
-    let bounds = getBounds();
-    const onResize = () => (bounds = getBounds());
-    window.addEventListener("resize", onResize);
+        const noise = createNoise2D();
+        const layer = new Container();
+        layer.filters = [
+          new KawaseBlurFilter({ strength: 30, quality: 10, clamp: true }),
+        ];
+        layer.alpha = document.documentElement.classList.contains("dark")
+          ? ORB_ALPHA.dark
+          : ORB_ALPHA.light;
+        app.stage.addChild(layer);
+        layerRef.current = layer;
 
-    const orbs = Array.from(
-      { length: 9 },
-      (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
-    );
-    orbs.forEach((orb) => layer.addChild(orb.graphics));
+        let bounds = getBounds();
+        onResize = () => (bounds = getBounds());
+        window.addEventListener("resize", onResize);
 
-    const tick = () => orbs.forEach((orb) => orb.step(bounds));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      tick();
-    } else {
-      app.ticker.add(tick);
-    }
+        const orbs = Array.from(
+          { length: 9 },
+          (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
+        );
+        orbs.forEach((orb) => layer.addChild(orb.graphics));
+
+        const tick = () => orbs.forEach((orb) => orb.step(bounds));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          tick();
+        } else {
+          app.ticker.add(tick);
+        }
+      });
 
     return () => {
-      window.removeEventListener("resize", onResize);
+      disposed = true;
       layerRef.current = null;
-      app.destroy(false, { children: true });
+      if (onResize) window.removeEventListener("resize", onResize);
+      if (ready) app.destroy({ removeView: false }, { children: true });
     };
   }, []);
 

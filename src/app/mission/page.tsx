@@ -105,7 +105,7 @@ export default function Mission() {
             return (
               <li
                 key={o.n}
-                className='flex flex-col rounded-2xl border border-line/10 bg-fg/[0.02] p-5'
+                className='flex flex-col rounded-2xl border border-line/10 bg-fg/2 p-5'
               >
                 <span className='font-mono text-xs text-muted'>{o.n}</span>
                 <h3 className='mt-1 text-lg font-semibold'>{o.title}</h3>

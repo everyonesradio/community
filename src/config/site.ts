@@ -19,12 +19,7 @@ export const site = {
 } as const;
 
 export type DirectoryKey =
-  | "products"
-  | "music-apis"
-  | "events"
-  | "writings"
-  | "mission"
-  | "roadmap";
+  "products" | "music-apis" | "events" | "writings" | "mission" | "roadmap";
 
 export interface Directory {
   key: DirectoryKey;

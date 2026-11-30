@@ -41,7 +41,7 @@ export function ApiIndex() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Search'
-            className='w-full rounded-lg border border-line/10 bg-fg/[0.04] py-2 pl-8 pr-3 text-sm outline-none placeholder:text-muted focus:border-accent/50 focus:ring-2 focus:ring-accent/20'
+            className='w-full rounded-lg border border-line/10 bg-fg/4 py-2 pl-8 pr-3 text-sm outline-hidden placeholder:text-muted focus:border-accent/50 focus:ring-2 focus:ring-accent/20'
           />
         </label>
         <p className='mb-1 mt-5 hidden px-2 font-mono text-[10px] uppercase tracking-widest text-muted lg:block'>
@@ -56,9 +56,7 @@ export function ApiIndex() {
                 type='button'
                 onClick={() => setActive(c)}
                 className={`flex shrink-0 items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors ${
-                  selected
-                    ? "bg-accent text-white"
-                    : "text-fg/80 hover:bg-fg/[0.06]"
+                  selected ? "bg-accent text-white" : "text-fg/80 hover:bg-fg/6"
                 }`}
               >
                 <span>{c ?? "All APIs"}</span>
@@ -110,7 +108,7 @@ export function ApiIndex() {
                   <span className='flex items-center gap-2 font-medium'>
                     {a.name}
                     {a.open && (
-                      <span className='rounded bg-live/15 px-1 font-mono text-[9px] uppercase text-live'>
+                      <span className='rounded-sm bg-live/15 px-1 font-mono text-[9px] uppercase text-live'>
                         open
                       </span>
                     )}
