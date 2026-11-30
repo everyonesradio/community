@@ -20,7 +20,7 @@ Copy was written from repo names and GitHub descriptions. Please confirm or rewr
 - [ ] Read it through in your own voice. Especially the **Consulting** line: name the kinds of clients or outcomes you want to be known for.
 - [ ] Decide whether to name yourself on the page (founder note + LinkedIn). Recommended: one line at the bottom.
 
-## Writings
+## Notes
 
 - [ ] Create the Substack publication. If the URL isn't `georgearubi.substack.com`, update `site.links.substack` in `src/config/site.ts`.
 

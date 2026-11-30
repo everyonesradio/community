@@ -46,8 +46,7 @@ A surface isn't finished until it moves someone from the left column to the righ
 | Music API Index | "Where do I even start?" | "I found the API and I know if I can use it"                       |
 | Services        | "Can they help us?"      | "I know what they'd do, how long it takes, and how to start"       |
 | Mission         | "Another community?"     | "I get why it exists and where I fit"                              |
-| Events          | "Is anything happening?" | "I know what's coming and how to be there"                         |
-| Writings        | "Who's behind this?"     | "There's a point of view here worth following"                     |
+| Notes           | "Who's behind this?"     | "There's a point of view here worth following"                     |
 | About           | "Who's behind this?"     | "I know the company, the people, and where it's going"             |
 
 ## Principles
@@ -96,7 +95,7 @@ The orbs lean toward the pointer and bounce from clicks, then settle after 6s id
 
 ### 8. Every surface has its states
 
-Design the **empty** (Writings before the first post), **degraded** (GitHub API down: product pages show "—" and a link), **not found** (`notFound()` for unknown slugs) and **loading** states. A blank area is a bug.
+Design the **empty** (Notes before the first post), **degraded** (GitHub API down: product pages show "—" and a link), **not found** (`notFound()` for unknown slugs) and **loading** states. A blank area is a bug.
 
 ### 9. Accessibility floor
 

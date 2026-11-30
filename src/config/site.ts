@@ -38,7 +38,7 @@ export type DirectoryKey =
   | "products"
   | "music-apis"
   | "events"
-  | "writings"
+  | "notes"
   | "mission"
   | "services"
   | "about"
@@ -80,12 +80,13 @@ export const directories: Directory[] = [
     label: "Events",
     kind: "folder",
     blurb: "Hackathons, keynotes and listening sessions.",
+    hidden: true,
   },
   {
-    key: "writings",
-    href: "/writings",
-    file: "writings/",
-    label: "Writings",
+    key: "notes",
+    href: "/notes",
+    file: "notes/",
+    label: "Notes",
     kind: "folder",
     blurb: "Notes on music, software and the business between them.",
   },

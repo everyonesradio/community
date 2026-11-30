@@ -2,6 +2,13 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-11: Notes, Events hidden, orbs that follow
+
+- **Writings is now Notes** (`/notes`, `notes/`). `/writings` redirects permanently. Shorter, less formal, closer to how George writes.
+- **Events is hidden, not deleted**, like the roadmap: off the desktop, menubar, dock and sitemap, `noindex`, still live by URL. Mission's Community card links to Discord instead; the Artists card asks for a brief by email.
+- **Two follower orbs chase the pointer** (one trailing the other) and rejoin the rest 6s after the pointer goes idle or leaves the window. The other orbs lean harder than before (linear falloff, up to 160px) and clicks kick harder.
+- **WebGL is no longer turned off for ≤4-core / ≤4GB machines.** Browsers under-report hardware for privacy, so normal laptops were getting the static fallback, which looked blurrier and didn't react. Now only ≤2 cores or ≤2GB, small touch screens, reduced motion or data saver get it, and the fallback itself was made sharper to match WebGL.
+
 ### 2026-11: About page, roadmap hidden, living orbs
 
 - **About replaces Roadmap on the desktop.** `about.md` covers the company (four divisions, the flywheel), the team (George Arubi, CEO / Founder) and a short "where we're headed" drawn from the roadmap. Rose, because it's about people.
