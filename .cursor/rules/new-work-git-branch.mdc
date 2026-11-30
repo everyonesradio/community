@@ -1,0 +1,13 @@
+---
+description: Start new work on a dedicated branch
+alwaysApply: true
+---
+
+# New work, new branch
+
+1. `git status -sb`. Never edit on a stale checkout.
+2. Only create a branch if you're on `main`. Already on a feature branch? Stay on it.
+3. Names: `feature/<slug>`, `fix/<slug>`, `chore/<slug>`, `content/<slug>` (copy and data-only changes). With a GitHub issue: `feature/123-<slug>`.
+4. Never prefix with a username.
+
+Don't commit or push unless asked.

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run build)",
+      "Bash(npm run check:links)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(node .claude/skills/everyone-design-language/capture.mjs)"
+    ],
+    "deny": ["Read(./.env*)", "Edit(./.env*)"]
+  }
+}

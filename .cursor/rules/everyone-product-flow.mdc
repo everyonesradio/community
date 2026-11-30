@@ -1,0 +1,16 @@
+---
+description: Agent product development — route non-trivial work through everyone-product-flow
+alwaysApply: true
+---
+
+# Everyone product flow (agents)
+
+For non-trivial work, read **`.claude/skills/everyone-product-flow/SKILL.md`** first and pick a track.
+
+- **UI:** `.claude/skills/everyone-design-language/` before writing code; capture before/after in both themes.
+- **Products / APIs:** `everyone-add-product`, `everyone-api-index`.
+- **Words:** `everyone-writing`.
+- **Studio:** `everyone-studio-proposal`.
+- **Big or foggy ideas:** write a proposal (issue or ADR) and check the phase in `docs/roadmap.md` before building.
+
+Skip only for continuations, pure meta, or an explicit **just do it**.

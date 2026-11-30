@@ -1,0 +1,30 @@
+---
+description: Building or changing UI on the Everyone site
+globs: src/app/**,src/components/**,src/app/globals.css,src/config/palette.ts
+alwaysApply: false
+---
+
+**Full design language:** `.claude/skills/everyone-design-language/SKILL.md`. This file is the short law; where they disagree, the skill wins.
+
+## Build with
+
+- **Existing pieces first:** `Window`, `WindowHeader`, `StatusBadge`, `btn-primary`, `btn-ghost`, `chip`, `glass`, `pageMetadata()`, `renderOg()`. See `references/components.md`.
+- **Tokens only:** `bg`, `fg`, `muted`, `line`, `accent`, `accent2`, `live`, `warn` with Tailwind alpha. Icon colour from `palette.ts` via `gradient()`. No hex in TSX, no Tailwind palette colours.
+- **Content in `src/data/`**, never hard-coded in JSX.
+
+## House rules
+
+1. Every directory is a real page in a `<Window>` with a path in the title bar.
+2. Folders (`name/`) hold many things; documents (`name.md`) are one piece of writing.
+3. Palette by meaning: cool = build, warm = people and voice, violet = identity and offer, graphite = system. **Green only means live.**
+4. One `btn-primary` per window.
+5. Mono for the OS layer (paths, eyebrows, labels, status); Inter for reading.
+6. Light and dark, 1440px and 390px. Nothing scrolls sideways.
+7. Empty, degraded and not-found states designed, never blank.
+8. Visible focus on everything; targets ≥ 24px; skip link first.
+9. Motion marks a change of state. Opacity and transform only. Reduced motion is global.
+10. New route → `pageMetadata()` + `opengraph-image.tsx`.
+
+## Words
+
+Verb-first, sentence-case CTAs that say what happens ("Start a conversation", "Submit an API"). No "Learn more", no hype. `references/voice.md`.
