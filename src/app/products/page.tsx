@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { FiArrowUpRight, FiGithub, FiPlus } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
-import { products, statusLabel, type ProductStatus } from "@/data/products";
+import {
+  kindLabel,
+  products,
+  statusLabel,
+  type ProductStatus,
+} from "@/data/products";
+import { gradient, palette } from "@/config/palette";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -46,9 +52,10 @@ export default function Products() {
           >
             <div className='flex items-start justify-between'>
               <span
-                className='grid h-12 w-12 place-items-center rounded-[28%] font-mono text-sm font-bold text-white shadow-icon ring-1 ring-inset ring-white/20'
+                className='grid h-12 w-12 place-items-center rounded-[28%] font-mono text-sm font-bold shadow-icon ring-1 ring-inset ring-white/20'
                 style={{
-                  backgroundImage: `linear-gradient(135deg, ${p.icon[0]}, ${p.icon[1]})`,
+                  backgroundImage: gradient(p.family),
+                  color: palette[p.family].ink,
                 }}
                 aria-hidden
               >
@@ -60,7 +67,10 @@ export default function Products() {
                 {statusLabel[p.status]}
               </span>
             </div>
-            <h2 className='mt-4 text-lg font-semibold'>{p.name}</h2>
+            <p className='mt-4 font-mono text-[10px] uppercase tracking-widest text-muted'>
+              {kindLabel[p.kind]}
+            </p>
+            <h2 className='text-lg font-semibold'>{p.name}</h2>
             <p className='text-sm font-medium text-fg/80'>{p.tagline}</p>
             <p className='mt-2 flex-1 text-sm leading-relaxed text-muted'>
               {p.description}

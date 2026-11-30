@@ -9,6 +9,7 @@ import {
   FiRadio,
 } from "react-icons/fi";
 import type { DirectoryKey } from "@/config/site";
+import { palette, type PaletteKey, type Swatch } from "@/config/palette";
 
 export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   home: FiHome,
@@ -20,25 +21,22 @@ export const directoryIcons: Record<DirectoryKey | "home", IconType> = {
   roadmap: FiMap,
 };
 
-/** Gradient per directory, used by dock tiles and desktop icons */
-export const directoryTint: Record<DirectoryKey | "home", [string, string]> = {
-  home: ["#3b3b46", "#14141a"],
-  products: ["#2558fc", "#6d3afa"],
-  "music-apis": ["#f97316", "#e11d48"],
-  events: ["#10b981", "#0e7490"],
-  writings: ["#f59e0b", "#ea580c"],
-  mission: ["#8c2efa", "#db2777"],
-  roadmap: ["#0ea5e9", "#2558fc"],
+/** Palette family per directory. See src/config/palette.ts for the rules. */
+export const directoryFamily: Record<DirectoryKey | "home", PaletteKey> = {
+  home: "graphite",
+  products: "blue",
+  "music-apis": "indigo",
+  roadmap: "teal",
+  events: "coral",
+  writings: "amber",
+  mission: "violet",
 };
 
+export const directorySwatch = (key: DirectoryKey | "home"): Swatch =>
+  palette[directoryFamily[key]];
+
 /** A Finder-style folder, tinted per directory */
-export function FolderGlyph({
-  tint,
-  id,
-}: {
-  tint: [string, string];
-  id: string;
-}) {
+export function FolderGlyph({ tint, id }: { tint: Swatch; id: string }) {
   return (
     <svg
       viewBox='0 0 64 52'
@@ -47,12 +45,12 @@ export function FolderGlyph({
     >
       <defs>
         <linearGradient id={`f-back-${id}`} x1='0' y1='0' x2='0' y2='1'>
-          <stop offset='0' stopColor={tint[0]} stopOpacity='0.75' />
-          <stop offset='1' stopColor={tint[1]} stopOpacity='0.85' />
+          <stop offset='0' stopColor={tint.deep} />
+          <stop offset='1' stopColor={tint.deep} stopOpacity='0.8' />
         </linearGradient>
         <linearGradient id={`f-front-${id}`} x1='0' y1='0' x2='1' y2='1'>
-          <stop offset='0' stopColor={tint[0]} />
-          <stop offset='1' stopColor={tint[1]} />
+          <stop offset='0' stopColor={tint.light} />
+          <stop offset='1' stopColor={tint.deep} />
         </linearGradient>
       </defs>
       <path
@@ -73,7 +71,7 @@ export function FolderGlyph({
 }
 
 /** A text document with a folded corner */
-export function DocGlyph({ tint, id }: { tint: [string, string]; id: string }) {
+export function DocGlyph({ tint, id }: { tint: Swatch; id: string }) {
   return (
     <svg
       viewBox='0 0 52 64'
@@ -82,8 +80,8 @@ export function DocGlyph({ tint, id }: { tint: [string, string]; id: string }) {
     >
       <defs>
         <linearGradient id={`d-${id}`} x1='0' y1='0' x2='1' y2='1'>
-          <stop offset='0' stopColor={tint[0]} />
-          <stop offset='1' stopColor={tint[1]} />
+          <stop offset='0' stopColor={tint.light} />
+          <stop offset='1' stopColor={tint.deep} />
         </linearGradient>
       </defs>
       <path
@@ -108,7 +106,7 @@ export function DocGlyph({ tint, id }: { tint: [string, string]; id: string }) {
         fontFamily='ui-monospace, monospace'
         fontSize='8'
         fontWeight='700'
-        fill={tint[0]}
+        fill={tint.deep}
       >
         .md
       </text>

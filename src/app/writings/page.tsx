@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiFeather } from "react-icons/fi";
 import { Window, WindowHeader } from "@/components/window";
 import { getPosts } from "@/lib/substack";
 import { site } from "@/config/site";
+import { gradient, palette } from "@/config/palette";
 
 export const metadata: Metadata = {
   title: "Writings",
@@ -71,7 +72,13 @@ export default async function Writings() {
         </ul>
       ) : (
         <div className='flex flex-col items-center rounded-2xl border border-dashed border-line/20 px-6 py-14 text-center'>
-          <span className='grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#ea580c] text-white shadow-icon'>
+          <span
+            className='grid h-12 w-12 place-items-center rounded-2xl shadow-icon'
+            style={{
+              backgroundImage: gradient("amber"),
+              color: palette.amber.ink,
+            }}
+          >
             <FiFeather size={20} />
           </span>
           <h2 className='mt-5 text-lg font-semibold'>

@@ -36,3 +36,8 @@ Copy was written from repo names and GitHub descriptions. Please confirm or rewr
 ## Sources I couldn't reach
 
 The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and LinkedIn were blocked from the build environment, so the docs don't draw on them directly. Worth a pass to pull anything important from the Notion into `vision.md`.
+
+## From the strategy review
+
+- [ ] Verify the Measure of Music "not returning in 2027" claim and stats before using them in any pitch or post.
+- [ ] Decide the org-wide licence (MIT?) so product-lifecycle.md can say it definitively.

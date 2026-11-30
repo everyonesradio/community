@@ -2,6 +2,8 @@
 
 Think in phases, not everything at once. Each phase has a goal, a short list of deliverables, and **exit criteria**: what must be true before the next phase gets real attention. Dates are targets, not promises.
 
+**Why this order:** the studio starts on day one because it pays for everything else and George already does the work. Community comes before the directory because a directory with no community is just a list. The agent and ventures come last because they depend on everything before them.
+
 The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 
 ---
@@ -13,7 +15,7 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 **Site**
 
 - [x] Desktop-style landing page (OS directory, WebGL orbs, Framer Motion, light & dark)
-- [x] Mission page replaces About: short manifesto + the offering (community, artists, products, consulting)
+- [x] Mission page replaces About: short manifesto + the offering (community, products, studio)
 - [x] Music API Index: search, categories, "open access" filter, submit-via-issue
 - [x] Products directory mirroring github.com/everyonesradio
 - [x] Writings page wired to Substack RSS (empty state until the first post)
@@ -29,9 +31,12 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 - [ ] Create the Substack publication (`georgearubi.substack.com`) and publish post #1
 - [ ] Cadence: 2 posts/month. Mix: product write-ups, industry essays, event recaps
 
-**Business**
+**Studio**
 
-- [ ] Write the consulting offer: 2–3 packages (e.g. AI audit, product sprint, fractional product lead)
+- [ ] Write the Studio offer in two lines of work:
+  - **AI & product consulting**: AI opportunity assessments, product strategy and roadmaps, AI workflow design, technical advisory
+  - **Product development**: MVPs, music API integrations, artist and music-company infrastructure
+- [ ] `/services` page (linked from Mission and home)
 - [ ] Land 2 paid engagements
 - [ ] Portfolio register (spreadsheet is fine): product, contributors, licence, status
 
@@ -62,7 +67,12 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 
 **Site**
 
+- Three formats to start: **Everyone Sessions** (talks + demos), **Everyone Meetups** (informal), **Everyone Hackathon** (the flagship, once the smaller ones have built a crowd)
 - `/events`: real calendar, RSVP (Luma or similar), past-event recaps
+- `/community`: contributors, artists, how to take part
+- Product lifecycle in place for every repo (see `product-lifecycle.md`)
+- **Music API Index v2**: curated and opinionated, not scraped. Per API: auth, pricing, rate limits, commercial-use limits, SDKs, a short editorial take. New categories: rights & royalties, music creation / generative audio
+- ⌘K command palette across products, APIs, posts and events
 - Event and product pages get their own routes (`/products/[slug]`)
 
 **Exit criteria:** 4+ events run; 1 hackathon done; 2 products at v1 with ≥5 active artist users each; consulting covers operating costs.
@@ -77,6 +87,7 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 - "Tried & tested" artist reviews on each product
 - Open submissions to the API Index and product directory (moderated)
 - Artist and builder profiles (who built what, who tested what)
+- Every product exposes its capabilities as an API / agent tool (ADR 0002)
 - Needs: auth, a database, moderation tools
 
 **Exit criteria:** 25+ products listed, 50% from outside the core team; reviews from 20+ artists.
@@ -96,11 +107,13 @@ The public version is `/roadmap` (data in `src/data/roadmap.ts`).
 
 ---
 
-## Phase 04: The Fund (2028+)
+## Phase 04: Ventures (2028+)
 
 **Goal:** Back the builders who grow up in the community.
 
+- Incubate ideas from hackathons; partner with independent founders
 - Angel cheques into music-tech teams (start personal / syndicate)
+- Separate investment vehicle from the operating company
 - Spin out products with traction; Everyone keeps equity
 - Portfolio support: talent from the community, distribution through the directory, artist network
 

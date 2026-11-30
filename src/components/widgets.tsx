@@ -1,144 +1,60 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowUpRight, FiPause, FiPlay, FiSkipForward } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import { products, statusLabel } from "@/data/products";
+import { gradient, palette } from "@/config/palette";
 import { phases } from "@/data/roadmap";
 
-const playable = products.filter((p) => p.status !== "archived");
+const featured = products.filter((p) => p.kind === "product").slice(0, 3);
 
-function Equalizer({ playing }: { playing: boolean }) {
-  return (
-    <span className='flex h-3 items-end gap-[2px]' aria-hidden>
-      {[0.6, 1, 0.4, 0.8].map((h, i) => (
-        <motion.span
-          key={i}
-          className='w-[3px] rounded-full bg-accent'
-          animate={
-            playing
-              ? { height: ["30%", "100%", "45%", "85%", "30%"] }
-              : { height: `${h * 40}%` }
-          }
-          transition={
-            playing
-              ? {
-                  duration: 1.1 + i * 0.17,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-              : { duration: 0.3 }
-          }
-        />
-      ))}
-    </span>
-  );
-}
-
-/** A "now playing" widget that cycles through the product catalogue */
-export function NowPlaying() {
-  const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const p = playable[i];
-
-  useEffect(() => {
-    if (!playing) return;
-    const id = setTimeout(() => setI((n) => (n + 1) % playable.length), 6000);
-    return () => clearTimeout(id);
-  }, [i, playing]);
-
+/** A compact list of the main products, linking out to each one */
+export function ProductsWidget() {
   return (
     <div className='glass w-full rounded-2xl p-4 shadow-window'>
-      <div className='mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted'>
-        <span className='flex items-center gap-2'>
-          <Equalizer playing={playing} /> Now playing
-        </span>
-        <span>
-          {String(i + 1).padStart(2, "0")}/
-          {String(playable.length).padStart(2, "0")}
-        </span>
+      <div className='mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted'>
+        <span>Products</span>
+        <Link href='/products' className='hover:text-fg'>
+          all {products.length} →
+        </Link>
       </div>
-      <div className='flex items-center gap-3'>
-        <AnimatePresence mode='wait'>
-          <motion.div
-            key={p.slug}
-            initial={{ opacity: 0, rotate: -40, scale: 0.8 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, rotate: 40, scale: 0.8 }}
-            transition={{ duration: 0.35 }}
-            className='relative grid h-14 w-14 shrink-0 place-items-center rounded-full font-mono text-xs font-bold text-white shadow-icon'
-            style={{
-              backgroundImage: `conic-gradient(from 0deg, ${p.icon[0]}, ${p.icon[1]}, ${p.icon[0]})`,
-            }}
-          >
-            <motion.span
-              className='absolute inset-0 rounded-full'
-              style={{
-                backgroundImage:
-                  "repeating-radial-gradient(circle, transparent 0 3px, rgb(0 0 0 / 0.12) 3px 4px)",
-              }}
-              animate={playing ? { rotate: 360 } : {}}
-              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-            />
-            <span className='relative grid h-5 w-5 place-items-center rounded-full bg-bg text-[8px] text-fg'>
-              {p.glyph}
-            </span>
-          </motion.div>
-        </AnimatePresence>
-        <div className='min-w-0 flex-1'>
-          <AnimatePresence mode='wait'>
-            <motion.div
-              key={p.slug}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
+      <ul className='-mx-2'>
+        {featured.map((p) => (
+          <li key={p.slug}>
+            <a
+              href={p.url ?? p.repo}
+              target='_blank'
+              rel='noreferrer'
+              className='group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-fg/[0.06]'
             >
-              <p className='truncate font-semibold'>{p.name}</p>
-              <p className='truncate text-sm text-muted'>{p.tagline}</p>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-      <div className='mt-4 h-1 overflow-hidden rounded-full bg-fg/10'>
-        <motion.div
-          key={`${p.slug}-${playing}`}
-          className='h-full rounded-full bg-gradient-to-r from-accent to-accent2'
-          initial={{ width: "0%" }}
-          animate={{ width: playing ? "100%" : "35%" }}
-          transition={{ duration: playing ? 6 : 0.3, ease: "linear" }}
-        />
-      </div>
-      <div className='mt-3 flex items-center justify-between'>
-        <span className='chip'>{statusLabel[p.status]}</span>
-        <div className='flex items-center gap-1'>
-          <button
-            type='button'
-            onClick={() => setPlaying((v) => !v)}
-            aria-label={playing ? "Pause" : "Play"}
-            className='grid h-8 w-8 place-items-center rounded-full hover:bg-fg/10'
-          >
-            {playing ? <FiPause size={14} /> : <FiPlay size={14} />}
-          </button>
-          <button
-            type='button'
-            onClick={() => setI((n) => (n + 1) % playable.length)}
-            aria-label='Next product'
-            className='grid h-8 w-8 place-items-center rounded-full hover:bg-fg/10'
-          >
-            <FiSkipForward size={14} />
-          </button>
-          <a
-            href={p.url ?? p.repo}
-            target='_blank'
-            rel='noreferrer'
-            aria-label={`Open ${p.name}`}
-            className='grid h-8 w-8 place-items-center rounded-full bg-fg text-bg hover:opacity-90'
-          >
-            <FiArrowUpRight size={14} />
-          </a>
-        </div>
-      </div>
+              <span
+                className='grid h-9 w-9 shrink-0 place-items-center rounded-[28%] font-mono text-[11px] font-bold shadow-icon ring-1 ring-inset ring-white/20'
+                style={{
+                  backgroundImage: gradient(p.family),
+                  color: palette[p.family].ink,
+                }}
+                aria-hidden
+              >
+                {p.glyph}
+              </span>
+              <span className='min-w-0 flex-1'>
+                <span className='block truncate text-sm font-semibold'>
+                  {p.name}
+                </span>
+                <span className='block truncate text-xs text-muted'>
+                  {p.tagline}
+                </span>
+              </span>
+              <span className='font-mono text-[10px] uppercase tracking-wider text-muted'>
+                {statusLabel[p.status]}
+              </span>
+              <FiArrowUpRight
+                className='shrink-0 text-muted transition-colors group-hover:text-accent'
+                size={14}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -2,78 +2,107 @@
 
 ## One line
 
-**Everyone is an open-source community where artists and builders make music software together, and a studio that ships it.**
+**Everyone is an open ecosystem for music and technology: a community, a product studio, and eventually a venture arm, built around one idea. Artists should be able to influence, build, own and improve the technology that powers their work.**
+
+Public line: _Music is better when everyone builds it._
 
 ## The problem
 
-Music has a software problem. Technology made music easier to reach and harder to share: listening drifted toward isolation, and artists became tenants on platforms they don't shape. Most music software is built _for_ artists, rarely _with_ them. Good ideas from hackathons and side projects die because nobody tests, maintains or distributes them.
+Music has a software problem. Technology made music easier to reach and harder to share: listening drifted toward isolation, and artists became tenants on platforms they don't shape. The industry waits for technology companies to decide what artists need. Most music software is built _for_ artists, rarely _with_ them, and good ideas from hackathons and side projects die because nobody tests, maintains or distributes them.
 
-## What Everyone is
+## Three identities, kept separate
 
-Think of it as one company that combines two things:
+| Layer            | Who / what                                      | Role                                                                        |
+| ---------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
+| **George Arubi** | DJ, technologist, product thinker, public voice | Personal brand, writing, keynotes. Grows on its own terms.                  |
+| **Everyone**     | The organization, community and infrastructure  | Where interests become products, services, events and investments.          |
+| **The products** | FanSync, Algorhythm, Playlist Archives, …       | Things people actually use, contribute to, and can build businesses around. |
 
-- **A community and its events**, like a listening bar that is also a gathering place for builders. Hackathons, keynotes, listening sessions, office hours.
-- **A product studio and directory**, like Product Hunt for music software. We build and ship open-source apps, help community members launch theirs, and keep a public index of what's out there (starting with the Music API Index).
+Why it matters: Everyone shouldn't depend on one personality, and George's identity shouldn't be boxed into one company. Products should be able to launch, evolve, spin out or be acquired without taking Everyone with them. **Everyone is the institution, not the product.**
 
-Behind both sits a **business model that looks like a small venture studio**: consulting pays the bills now, products become portfolio assets, and later we invest in the teams that come through the community.
+## The operating model: four divisions
+
+These are a way to organise the work, not four businesses to launch at once.
+
+| Division      | What it does                                                                    | Status                          |
+| ------------- | ------------------------------------------------------------------------------- | ------------------------------- |
+| **Community** | Hackathons, keynotes (Sessions), meetups, listening sessions, office hours      | Phase 01                        |
+| **Products**  | Open-source apps, experiments, infrastructure (APIs, SDKs), the Music API Index | Now                             |
+| **Studio**    | AI & product consulting, product development, music API integrations            | Now: this is the revenue engine |
+| **Ventures**  | Incubation, partnerships, angel investing, portfolio stewardship                | Later. Earned, not announced    |
+
+Don't position Everyone as a VC firm. Investing is a capability earned through relationships, deal flow and operating experience from the other three.
+
+## Inspirations, and what we borrow
+
+| Inspiration                                                | What to borrow                                                                      | What to avoid                                        |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **A Vinyl Bar in Shibuya** (creative music software label) | Release small, playful products _like singles_: a cadence, a personality, cover art | Being only a label; we also maintain and open-source |
+| **Measure of Music** (industry conference + 48h hackathon) | Keynotes, sponsors, industry education, a flagship hackathon                        | Being an annual event and nothing else               |
+| **Product Hunt**                                           | Launch days, discovery, feedback, distribution                                      | Generic listings with no curation                    |
+
+What Everyone adds that none of them have: **open infrastructure and long-term stewardship of products.**
+
+> **Market note (to verify):** a third-party review reported that Measure of Music won't return in 2027, after ~6 years, 11,600+ registrations, 99 projects and 600+ speakers. If true, there's a gap for a recurring music-tech hackathon and talk series. Treat it as a signal, not a plan to clone it. Confirm on measureofmusic.com before quoting it anywhere.
 
 ## Who it's for
 
-| Audience                                                | What they want                                               | What we give them                                                                  |
-| ------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| **Artists**                                             | Tools that fit how they work; ownership of fan relationships | A seat at the table: they write briefs, test builds, shape the roadmap             |
-| **Developers / builders**                               | Interesting problems, real users, a portfolio                | Hackathons, artist feedback, a place to launch, open-source repos to contribute to |
-| **Music companies** (labels, DSPs, music-tech startups) | Talent, ideas, AI strategy                                   | Consulting, sponsored hackathons, a direct line to artists and builders            |
-| **Fans** (later)                                        | Shared listening, closer connection to artists               | The products themselves                                                            |
+| Audience                     | What they want                                                        | What we give them                                                      |
+| ---------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Artists, DJs, producers**  | Tools that fit how they work; ownership of fan relationships and data | A seat at the table: they write briefs, test builds, shape roadmaps    |
+| **Developers, designers**    | Interesting problems, real users, a portfolio                         | Hackathons, artist feedback, a place to launch, repos to contribute to |
+| **Labels & music companies** | Talent, ideas, AI strategy                                            | Studio services, sponsored hackathons, a line to artists and builders  |
+| **Founders**                 | Validation, distribution, capital                                     | Community launch, studio support, later Ventures                       |
 
 ## The flywheel
 
 ```
-Events & content ──► Community (artists + builders)
-      ▲                         │
-      │                         ▼
-Consulting revenue ◄── Products built & tested together
-      │                         │
-      ▼                         ▼
-   The Fund  ◄──────── Products that find traction
+COMMUNITY            artists & builders share needs, ideas, problems
+    ↓
+DISCOVERY            find gaps in existing music tech
+    ↓
+BUILD                studio, open-source contributions, hackathons
+    ↓
+DISTRIBUTION         launch to the community, collect feedback, improve
+    ↓
+STEWARDSHIP          maintain, find a sustainable model, selectively invest
+    ↺  more products → more value and insight for the community
 ```
 
-1. Events and writing bring artists and builders in.
-2. The community builds and tests products together, in public.
-3. Products and the reputation behind them create consulting demand and sponsorship.
-4. Products that find traction get spun out or funded, and the returns feed the next cycle.
+Example: a hackathon surfaces a problem → someone prototypes it → Everyone launches it to the community → contributors improve it → the studio helps make it sustainable → Everyone may hold a stake or invest in the company behind it, **by agreement**.
 
-## Offering (what we sell / give today)
+## Ownership and IP (non-negotiable)
 
-1. **Community**: hackathons, keynotes, listening sessions, office hours. Free to join; events can be sponsored.
-2. **Artists**: contributor access to every product; artist-led briefs at hackathons.
-3. **Products**: open-source music apps (FanSync, Algorhythm, Silence Please, Co-Sign, Playlist Archives, Playlist API, …) plus the Music API Index.
-4. **Consulting**: AI and product strategy for artists, labels and music-tech teams, built on George's years in the industry.
-5. **Fund** (later): angel investing in music-tech teams.
+- **Contributing to an open-source project never gives Everyone ownership of someone's work.** Open-source licences, commercial licences, equity and investment rights are separate things, agreed separately.
+- **Keep entities separate** as soon as money is involved: the operating company (brand, community, studio revenue), individual product entities (when one spins out), and any investment vehicle. They can share the brand without sharing ownership or liabilities.
+- **Keep a portfolio register from day one:** every product, contributors, licence, ownership, status. It makes spin-outs and acquisitions clean later.
+- Get a lawyer before the first spin-out or equity conversation. This doc is not legal advice.
 
-## The long game: the agent layer
+## The long game: the Intelligence Layer
 
-Every product in the directory is open source and built on shared foundations. That makes something possible later: an AI agent that lets an artist say _"I wish my Spotify did X"_ and turns that into an issue, a branch and a pull request against the relevant open-source app, or a personal fork of it. MySpace-level personalisation, applied to music software instead of profile pages.
+An artist opens Everyone and says _"show me every playlist I'm on"_, _"build me a dashboard of where my listeners are growing"_, or _"I wish my Spotify library had a better way of organising music."_ The AI doesn't just answer; it makes the functionality happen, by configuring, combining or extending open-source tools.
 
-To make that work we need, in order:
+Three layers:
 
-1. Many working open-source music apps (Phase 00–01).
-2. A shared app template and SDK so the agent can reason about them consistently (Phase 01–02).
-3. Artist profiles and a feedback loop (Phase 02).
-4. The agent itself (Phase 03).
+1. **Product layer**: independent apps, APIs, tools and integrations.
+2. **Intelligence layer** (internal name: _Everyone Intelligence Layer_): shared context, artist preferences, tool discovery, agent orchestration.
+3. **Experience layer**: a conversational artist workspace where artists ask for what they want.
 
-## Structure (to discuss with a lawyer and accountant)
+The decision to make **now**, long before the agent exists: **every product should expose its capabilities through a well-defined API or tool interface** (an MCP server is the obvious shape today). That's what turns a pile of apps into something an agent can reason about. The Music API Index is the same bet from the other side: it's the map of external capabilities the agent will use.
 
-Not legal advice, just the shape to aim for:
+Guardrails for anything that changes software, permissions or artist data: explicit approval, scoped access, audit history, rollback.
 
-- **Everyone (operating company)**: brand, community, events, consulting revenue, employs or contracts the team.
-- **Products** live in the open-source org. When one finds traction, it can be **spun out** into its own entity with Everyone holding equity, or **sold**.
-- **Fund**: start as personal angel cheques or a syndicate (e.g. via a rolling-fund or SPV platform); formalise only once there's a track record.
-- Keep a simple **portfolio register** from day one: every product, who contributed, licence, ownership, status. That makes spin-outs and acquisitions clean later.
+## Revenue, in order
+
+1. **Studio** (now): consulting and product development. Funds everything else.
+2. **Sponsorship** (Phase 01): events, hackathons, the API Index.
+3. **Products** (Phase 02+): hosted versions, premium tiers, licensing.
+4. **Ventures** (later): equity from spin-outs and investments.
 
 ## What success looks like by end of 2027
 
-- A regular event rhythm (monthly) with a core group of artists and builders who keep coming back.
+- A regular event rhythm with artists and builders who keep coming back.
 - 2–3 products at a real v1 with active artist users.
-- Consulting revenue covering operating costs.
-- A writing practice that people actually read.
+- Studio revenue covering operating costs.
+- A writing practice people actually read.
+- People describe Everyone as _"where music software gets built with artists"_, not as George's side project.

@@ -32,8 +32,8 @@ const offering = [
   },
   {
     n: "04",
-    title: "Consulting",
-    body: "AI and product strategy for artists, labels and music-tech teams. Years of building in this industry, applied to your roadmap.",
+    title: "Studio",
+    body: "AI and product consulting for artists, labels and music-tech teams: opportunity assessments, product strategy, prototypes and engineering.",
     link: {
       href: `mailto:${site.email}?subject=${encodeURIComponent("Consulting enquiry")}`,
       label: "Work with us",
@@ -165,7 +165,16 @@ export default function Mission() {
           </p>
         </div>
 
-        <div className='mt-12 flex flex-wrap gap-3'>
+        <p className='mt-12 text-xl font-semibold tracking-tight'>
+          Everyone means everyone.
+        </p>
+        <p className='mt-2 text-fg/70'>
+          Artist with an idea, developer with a tool, founder with a question,
+          or just curious about where music is going: there&apos;s a place for
+          you here.
+        </p>
+
+        <div className='mt-6 flex flex-wrap gap-3'>
           <a
             href={site.links.discord}
             target='_blank'

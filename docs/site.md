@@ -23,18 +23,20 @@ src/
     dock.tsx            Bottom dock with magnification
     window.tsx          Window chrome every inner page sits in
     desktop-icon.tsx    Draggable folder/doc icons on the home page
-    widgets.tsx         "Now playing" product carousel, roadmap phase widget
+    widgets.tsx         product list and roadmap phase widgets
     api-index.tsx       Searchable, filterable API list
     icons.tsx           Folder/doc glyphs, icon + colour per directory
+  config/palette.ts     Icon colour families (see docs/design.md)
   config/site.ts        Name, links, directory list (add a section here)
 ```
 
 ## Common edits
 
-- **Add a section**: add an entry to `directories` in `src/config/site.ts`, an icon + tint in `components/icons.tsx`, and a route in `src/app/<key>/page.tsx` wrapped in `<Window>`. It shows up on the desktop, menubar and dock automatically.
+- **Add a section**: add an entry to `directories` in `src/config/site.ts`, an icon + palette family in `components/icons.tsx` (pick the family using `docs/design.md`), and a route in `src/app/<key>/page.tsx` wrapped in `<Window>`. It shows up on the desktop, menubar and dock automatically.
 - **Add an API**: append to `musicApis` in `src/data/music-apis.ts`.
 - **Add a product**: append to `products` in `src/data/products.ts`.
-- **Change colours**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
+- **Change icon colours**: edit `src/config/palette.ts`.
+- **Change UI colours**: edit the CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
 
 ## Redirects
 

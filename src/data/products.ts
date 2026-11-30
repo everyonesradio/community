@@ -5,7 +5,22 @@
  * Copy marked `// TODO(copy)` is a placeholder written from the repo name and
  * description; replace it with the real one-liner. See docs/content-todo.md.
  */
+import type { PaletteKey } from "@/config/palette";
+
 export type ProductStatus = "live" | "beta" | "building" | "archived";
+
+/**
+ * Not every repo is an equally mature product.
+ * - product: actively maintained application
+ * - experiment: early concept or prototype
+ * - infrastructure: APIs, libraries, SDKs, developer tools
+ * - community: built with or by the Everyone community
+ */
+export type ProductKind =
+  | "product"
+  | "experiment"
+  | "infrastructure"
+  | "community";
 
 export interface Product {
   slug: string;
@@ -16,8 +31,9 @@ export interface Product {
   tags: string[];
   repo: string;
   url?: string;
-  /** Two-color gradient for the app icon (CSS colors) */
-  icon: [string, string];
+  kind: ProductKind;
+  /** Icon colour family. See docs/design.md for how to pick one. */
+  family: PaletteKey;
   glyph: string;
 }
 
@@ -34,7 +50,8 @@ export const products: Product[] = [
     tags: ["Fan data", "Artists"],
     repo: gh("fan-sync"),
     url: "https://fan-sync.vercel.app/",
-    icon: ["#2558fc", "#8c2efa"],
+    kind: "product",
+    family: "rose",
     glyph: "FS",
   },
   {
@@ -47,7 +64,8 @@ export const products: Product[] = [
     tags: ["AI", "Vinyl", "Discovery"],
     repo: gh("algorhythm"),
     url: "https://algo-rhythm.vercel.app",
-    icon: ["#f97316", "#db2777"],
+    kind: "product",
+    family: "amber",
     glyph: "Ar",
   },
   {
@@ -60,7 +78,8 @@ export const products: Product[] = [
     tags: ["Listening"],
     repo: gh("silence-please"),
     url: "https://silence-please.vercel.app",
-    icon: ["#111827", "#4b5563"],
+    kind: "experiment",
+    family: "graphite",
     glyph: "Sh",
   },
   {
@@ -73,7 +92,8 @@ export const products: Product[] = [
     tags: ["Community", "Discovery"],
     repo: gh("co-sign"),
     url: "https://cosign-beta.vercel.app",
-    icon: ["#059669", "#0ea5e9"],
+    kind: "experiment",
+    family: "blue",
     glyph: "Co",
   },
   {
@@ -86,7 +106,8 @@ export const products: Product[] = [
     tags: ["Playlists", "Archive"],
     repo: gh("playlist-archives"),
     url: "https://playlist-archives.vercel.app",
-    icon: ["#1db954", "#065f46"],
+    kind: "product",
+    family: "teal",
     glyph: "Pa",
   },
   {
@@ -98,7 +119,8 @@ export const products: Product[] = [
     status: "live",
     tags: ["API", "Python", "Playlists"],
     repo: gh("playlist-api"),
-    icon: ["#ff4500", "#b91c1c"],
+    kind: "infrastructure",
+    family: "indigo",
     glyph: "{}",
   },
   {
@@ -111,7 +133,8 @@ export const products: Product[] = [
     tags: ["Commerce", "Merch"],
     repo: gh("bandcamp-store"),
     url: "https://hifi-challenge-nine.vercel.app",
-    icon: ["#1da0c3", "#0f172a"],
+    kind: "experiment",
+    family: "coral",
     glyph: "Bc",
   },
 ];
@@ -121,4 +144,11 @@ export const statusLabel: Record<ProductStatus, string> = {
   beta: "Beta",
   building: "Building",
   archived: "Archived",
+};
+
+export const kindLabel: Record<ProductKind, string> = {
+  product: "Product",
+  experiment: "Experiment",
+  infrastructure: "Infrastructure",
+  community: "Community",
 };

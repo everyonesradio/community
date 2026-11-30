@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 import { FaDiscord } from "react-icons/fa";
 import { directories, site } from "@/config/site";
 import { DesktopIcon } from "@/components/desktop-icon";
-import { NowPlaying, PhaseWidget } from "@/components/widgets";
+import { PhaseWidget, ProductsWidget } from "@/components/widgets";
 
-const pillars = ["community", "artists", "products", "consulting"];
+const pillars = ["community", "products", "studio"];
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -53,10 +53,12 @@ export default function Desktop() {
           {...rise(0.26)}
           className='mt-5 max-w-xl text-lg leading-relaxed text-fg/75 sm:text-xl'
         >
-          We build music software with artists, in public. Hackathons and
-          keynotes to bring people together, open-source products to try and
-          fork, and AI &amp; product consulting for the teams building what
-          comes next.
+          <span className='font-semibold text-fg'>
+            Music is better when everyone builds it.
+          </span>{" "}
+          We make music software with artists, in public: hackathons and
+          keynotes, open-source products to try and fork, and an AI &amp;
+          product studio for the teams building what comes next.
         </motion.p>
         <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
           <a
@@ -84,7 +86,7 @@ export default function Desktop() {
           ))}
           <li className='chip opacity-60'>
             <span className='h-1.5 w-1.5 rounded-full border border-muted' />
-            fund (soon)
+            ventures (later)
           </li>
         </motion.ul>
       </section>
@@ -105,7 +107,7 @@ export default function Desktop() {
           {...rise(0.7)}
           className='grid w-full gap-4 sm:grid-cols-2 lg:max-w-sm lg:grid-cols-1'
         >
-          <NowPlaying />
+          <ProductsWidget />
           <PhaseWidget />
         </motion.div>
       </section>

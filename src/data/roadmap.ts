@@ -25,7 +25,7 @@ export const phases: Phase[] = [
         label: "Site",
         items: [
           "Desktop-style home, light & dark",
-          "Mission page: community, artists, products, consulting",
+          "Mission page: community, products, studio",
           "Music API Index with search",
           "Products directory mirroring GitHub",
         ],
@@ -38,9 +38,9 @@ export const phases: Phase[] = [
         ],
       },
       {
-        label: "Business",
+        label: "Studio",
         items: [
-          "Package the AI & product consulting offer",
+          "Package the AI & product consulting offer, plus a /services page",
           "First two paid engagements",
         ],
       },
@@ -85,6 +85,7 @@ export const phases: Phase[] = [
           "'Tried & tested' artist reviews",
           "Open submissions to the API Index and directory",
           "Artist and builder profiles",
+          "Every product exposes its features as an API / agent tool",
         ],
       },
     ],
@@ -109,15 +110,15 @@ export const phases: Phase[] = [
   },
   {
     id: "04",
-    name: "The Fund",
+    name: "Ventures",
     window: "2028+",
     status: "later",
     goal: "Back the builders who grow up in the community.",
     tracks: [
       {
-        label: "Capital",
+        label: "Ventures",
         items: [
-          "Angel cheques into music-tech teams",
+          "Incubate hackathon ideas; angel cheques into music-tech teams",
           "Spin out products that find traction",
           "Portfolio support: talent, distribution, artist network",
         ],

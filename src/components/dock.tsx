@@ -10,7 +10,8 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { directories } from "@/config/site";
-import { directoryIcons, directoryTint } from "./icons";
+import { gradient } from "@/config/palette";
+import { directoryFamily, directoryIcons, directorySwatch } from "./icons";
 
 const items = [
   { key: "home" as const, href: "/", label: "Home" },
@@ -46,7 +47,8 @@ function DockItem({
     }
   );
   const Icon = directoryIcons[item.key];
-  const [from, to] = directoryTint[item.key];
+  const family = directoryFamily[item.key];
+  const swatch = directorySwatch(item.key);
 
   return (
     <Link
@@ -63,10 +65,11 @@ function DockItem({
         style={{
           width: size,
           height: size,
-          backgroundImage: `linear-gradient(135deg, ${from}, ${to})`,
+          backgroundImage: gradient(family),
+          color: swatch.ink,
         }}
         whileTap={{ scale: 0.9 }}
-        className='grid aspect-square place-items-center rounded-[28%] text-white shadow-icon ring-1 ring-inset ring-white/20'
+        className='grid aspect-square place-items-center rounded-[28%] shadow-icon ring-1 ring-inset ring-white/20'
       >
         <Icon className='h-[42%] w-[42%]' />
       </motion.span>

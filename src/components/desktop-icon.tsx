@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, type RefObject } from "react";
 import { motion } from "framer-motion";
 import type { Directory } from "@/config/site";
-import { directoryTint, DocGlyph, FolderGlyph } from "./icons";
+import { directorySwatch, DocGlyph, FolderGlyph } from "./icons";
 
 /**
  * A draggable desktop icon. Click (or Enter) opens the directory; dragging
@@ -20,7 +20,7 @@ export function DesktopIcon({
 }) {
   const router = useRouter();
   const dragged = useRef(false);
-  const tint = directoryTint[dir.key];
+  const tint = directorySwatch(dir.key);
 
   return (
     <motion.button

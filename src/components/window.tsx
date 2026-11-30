@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { DirectoryKey } from "@/config/site";
-import { directoryIcons, directoryTint } from "./icons";
+import { gradient } from "@/config/palette";
+import { directoryFamily, directoryIcons, directorySwatch } from "./icons";
 
 interface WindowProps {
   /** Directory this window belongs to; drives the title icon */
@@ -23,7 +24,7 @@ export function Window({
   width = "wide",
 }: WindowProps) {
   const Icon = directoryIcons[dir];
-  const [from, to] = directoryTint[dir];
+  const swatch = directorySwatch(dir);
 
   return (
     <motion.section
@@ -48,9 +49,10 @@ export function Window({
         </div>
         <div className='pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 font-mono text-[12px] text-muted'>
           <span
-            className='grid h-4 w-4 place-items-center rounded text-white'
+            className='grid h-4 w-4 place-items-center rounded'
             style={{
-              backgroundImage: `linear-gradient(135deg, ${from}, ${to})`,
+              backgroundImage: gradient(directoryFamily[dir]),
+              color: swatch.ink,
             }}
           >
             <Icon size={10} />

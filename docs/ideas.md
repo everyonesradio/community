@@ -7,7 +7,6 @@ Not on the roadmap yet. Add freely; promote to `roadmap.md` when something earns
 - **Terminal mode**: press `~` to open a terminal window: `ls`, `cd products`, `open fansync`, `cat mission.md`. Fits the OS metaphor and is fun to demo.
 - **Real windows**: open several pages as draggable, stackable windows on the desktop (keep URLs in sync).
 - **Command palette** (⌘K): jump to any product, API or post.
-- **"Now playing" becomes real**: show what the community is listening to (Spotify/Last.fm, opt-in).
 - **Product detail pages** with screenshots, changelog pulled from GitHub releases, contributor avatars.
 - **API Index extras**: auth type, pricing, rate limits, SDK languages, "last verified" date; a weekly link checker in CI.
 - **Wallpaper picker**: let visitors change the orb palette; artists could design wallpapers.
@@ -31,3 +30,10 @@ Not on the roadmap yet. Add freely; promote to `roadmap.md` when something earns
 - **Consulting packages**: AI audit (2 weeks), product sprint (6 weeks), fractional product lead (monthly).
 - **Sponsorship tiers** for events and the API Index.
 - **Portfolio register** template for tracking ownership of community-built products.
+
+## From the strategy review (parked)
+
+- **OS chrome flavour**: "Everyone OS · 2027" in the menubar, an "All systems creative" status line, File / Edit / View menus that actually do things.
+- **Latest release widget**: feature the newest product release on the desktop once releases have dates.
+- **Artist workspace concept**: a mock of the Phase 03 conversational workspace ("What would you like your music software to do?") as a teaser page.
+- **Interviews and conversations** as a Substack format alongside essays and product breakdowns.
