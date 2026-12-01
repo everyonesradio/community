@@ -51,9 +51,8 @@ export default function Desktop() {
           <span className='font-semibold text-fg'>
             Music is better when everyone builds it.
           </span>{" "}
-          We make music software with artists, in public: hackathons and
-          keynotes, open-source products to try and fork, and an AI &amp;
-          product studio for the teams building what comes next.
+          We make music software for artists &amp; labels, open-source products,
+          and AI consulting for the teams building what comes next.
         </motion.p>
         <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
           <a href={`mailto:${site.email}`} className='btn-primary'>
