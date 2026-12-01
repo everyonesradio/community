@@ -15,15 +15,15 @@ Use what exists before building something new. If a pattern appears twice, extra
 
 ## Windows and pages
 
-| Component                       | Use                                                                                                                                             |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Window`                        | Every inner page. Props: `dir` (palette + icon), `path` (title bar), `status` (bottom bar), `width` (`"wide"` default, `"prose"` for documents) |
-| `WindowHeader`                  | Eyebrow + title + intro paragraph at the top of a window                                                                                        |
-| `StatusBadge`                   | Product status pill. Don't hand-roll status colors                                                                                              |
-| `DesktopIcon`                   | Draggable folder/doc icon on the desktop. Driven by `directories` in `site.ts`                                                                  |
-| `FolderGlyph`, `DocGlyph`       | The SVG icons, tinted by a palette swatch                                                                                                       |
-| `ProductsWidget`, `PhaseWidget` | Desktop widgets (home only)                                                                                                                     |
-| `ApiIndex`                      | Searchable, filterable list for the Music API Index                                                                                             |
+| Component                       | Use                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Window`                        | Every inner page. Props: `dir` (palette + icon), `path` (title bar), `width` (`"wide"` default, `"prose"` for documents) |
+| `WindowHeader`                  | Eyebrow + title + intro paragraph at the top of a window                                                                 |
+| `StatusBadge`                   | Product status pill. Don't hand-roll status colors                                                                       |
+| `DesktopIcon`                   | Draggable folder/doc icon on the desktop. Driven by `directories` in `site.ts`                                           |
+| `FolderGlyph`, `DocGlyph`       | The SVG icons, tinted by a palette swatch                                                                                |
+| `ProductsWidget`, `PhaseWidget` | Desktop widgets (home only)                                                                                              |
+| `ApiIndex`                      | Searchable, filterable list for the Music API Index                                                                      |
 
 ## Utilities (`globals.css`)
 
@@ -33,7 +33,7 @@ Use what exists before building something new. If a pattern appears twice, extra
 | `btn-primary`            | The one primary action per window                                                          |
 | `btn-ghost`              | Secondary actions                                                                          |
 | `chip`                   | Tags, categories, cadence, durations                                                       |
-| `text-gradient`          | The wordmark and one highlighted phrase per page at most                                   |
+| `text-gradient`          | The wordmark and each page title's highlighted phrase (`WindowHeader` `highlight`)         |
 | `prose-os`               | Paragraph rhythm for document windows                                                      |
 | `desktop-grid`           | Dotted desktop background                                                                  |
 

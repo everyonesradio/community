@@ -8,7 +8,6 @@ import { FiGitPullRequest } from "react-icons/fi";
 import { ApiIndex } from "@/components/api-index";
 import { Window, WindowHeader } from "@/components/window";
 import { site } from "@/config/site";
-import { musicApis } from "@/data/music-apis";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,18 +25,13 @@ const submitUrl = `${site.links.repo}/issues/new?${new URLSearchParams({
 
 export default function MusicAPIs() {
   return (
-    <Window
-      dir='music-apis'
-      path='~/everyone/music-apis'
-      status={
-        <>
-          <span>{musicApis.length} APIs</span>
-          <span>community maintained</span>
-        </>
-      }
-    >
+    <Window dir='music-apis' path='~/everyone/music-apis'>
       <div className='flex flex-col justify-between gap-4 sm:flex-row sm:items-end'>
-        <WindowHeader eyebrow='./music-apis' title='The Music API Index'>
+        <WindowHeader
+          eyebrow='./music-apis'
+          title='The Music API Index'
+          highlight='Music API Index'
+        >
           Everything you can build on, in one place. Streaming catalogs, live
           events, AI audio tools, analytics and open metadata, for your next
           hack or your next company.

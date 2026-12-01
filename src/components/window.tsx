@@ -19,18 +19,10 @@ interface WindowProps {
   /** Path shown in the title bar, e.g. `~/everyone/products` */
   path: string;
   children: React.ReactNode;
-  /** Bottom status bar, e.g. "33 items" */
-  status?: React.ReactNode;
   width?: "prose" | "wide";
 }
 
-export function Window({
-  dir,
-  path,
-  children,
-  status,
-  width = "wide",
-}: WindowProps) {
+export function Window({ dir, path, children, width = "wide" }: WindowProps) {
   const Icon = directoryIcons[dir];
   const swatch = directorySwatch(dir);
 
@@ -74,25 +66,28 @@ export function Window({
         </div>
       </div>
       <div className='px-5 py-8 sm:px-10 sm:py-10'>{children}</div>
-      {status && (
-        <div className='flex h-8 items-center justify-between border-t border-line/10 px-4 font-mono text-[11px] text-muted'>
-          {status}
-        </div>
-      )}
     </motion.section>
   );
 }
 
-/** Large page heading used inside windows */
+/** Large page heading used inside windows. `highlight` is the phrase that takes the orb gradient; without it, the whole title does. */
 export function WindowHeader({
   eyebrow,
   title,
+  highlight = title,
   children,
 }: {
   eyebrow?: string;
   title: string;
+  highlight?: string;
   children?: React.ReactNode;
 }) {
+  const at = title.lastIndexOf(highlight);
+  const [before, phrase, after] =
+    at === -1
+      ? ["", title, ""]
+      : [title.slice(0, at), highlight, title.slice(at + highlight.length)];
+
   return (
     <header className='mb-8 max-w-2xl'>
       {eyebrow && (
@@ -101,7 +96,9 @@ export function WindowHeader({
         </p>
       )}
       <h1 className='text-3xl font-semibold tracking-tight sm:text-4xl'>
-        {title}
+        {before}
+        <span className='text-gradient'>{phrase}</span>
+        {after}
       </h1>
       {children && (
         <div className='mt-3 text-base leading-relaxed text-fg/70'>

@@ -17,7 +17,7 @@
 - `WindowHeader` → optional filters → grid (`grid gap-4 sm:grid-cols-2 lg:grid-cols-3`) or Finder-style rows (`ApiIndex`).
 - Cards: `rounded-2xl border border-line/10 bg-fg/2 p-5`, hover lift. Whole card clickable with a stretched link (`after:absolute after:inset-0`) and secondary buttons on `relative z-10`.
 - End with a dashed "add yours" card that leads to a real action (email, issue, PR).
-- Status bar (`Window status`): count on the left, source on the right.
+- No status bar under the window. Counts and sources go in the page, if anywhere.
 
 ## A detail page (`/products/[slug]` is the reference)
 

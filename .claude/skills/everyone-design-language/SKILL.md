@@ -87,7 +87,7 @@ Light is warm paper with saturated orbs; dark is near-black with orbs at lower o
 - Directories are **folders** (`name/`) when they hold many things, **documents** (`name.md`) when they're one piece of writing.
 - Every inner page sits in a `<Window>` whose title bar shows the path (`~/everyone/products/fan-sync`).
 - The red traffic light closes to the desktop. Yellow and green are decorative; don't give them jobs.
-- **Mono** (JetBrains Mono) for the OS layer: file names, paths, eyebrows (`./products`, `## about`), labels, status bars, timestamps. **Inter** for everything people read.
+- **Mono** (JetBrains Mono) for the OS layer: file names, paths, eyebrows (`./products`, `## about`), labels, timestamps. **Inter** for everything people read.
 - One primary button (`btn-primary`) per window: the next step in that window's story.
 
 ### 7. Motion marks a change of state
@@ -104,7 +104,7 @@ Visible `:focus-visible` on everything interactive. Full keyboard operation (des
 
 ### 10. Restraint
 
-No cards inside cards. No emoji in UI. No gradients except the palette recipe, the wordmark and the orbs. No stock photos. Lucide/Feather-weight line icons (`react-icons/fi`) at 14–16px.
+No cards inside cards. No emoji in UI. No gradients except the palette recipe, the orbs, the wordmark and page titles (one phrase each, via `text-gradient`). No stock photos. Lucide/Feather-weight line icons (`react-icons/fi`) at 14–16px.
 
 ## Before you call it done
 

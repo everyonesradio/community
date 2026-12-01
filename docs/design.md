@@ -27,7 +27,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
 4. **Green is never an icon color.** It means "live". Using it decoratively dilutes the signal.
 5. **Amber uses dark ink.** It's the only family light enough that white glyphs fail contrast.
-6. **Orbs and wordmark move together; UI and icons don't.** The orbs travel the whole hue wheel (see Motion). The wordmark gradient (`text-gradient`) and the typewriter caret (`bg-orb`) follow them through `--orb-1`/`--orb-3`, set by the background at a text-safe lightness (≥ 3.9:1 against the page in light mode, ≥ 7:1 in dark; display text needs 3:1) and defaulting to `--accent`/`--accent2` without WebGL. Links, focus rings, buttons and the icon palette stay fixed.
+6. **Orbs and wordmark move together; UI and icons don't.** The orbs travel the whole hue wheel (see Motion). The wordmark gradient (`text-gradient`, also on one phrase of every page title) and the typewriter caret (`bg-orb`) follow them through `--orb-1`/`--orb-3`, set by the background at a text-safe lightness (≥ 3.9:1 against the page in light mode, ≥ 7:1 in dark; display text needs 3:1) and defaulting to `--accent`/`--accent2` without WebGL. Links, focus rings, buttons and the icon palette stay fixed.
 
 ### Adding a new family
 
@@ -59,7 +59,7 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 ## Type
 
 - **Inter** for reading and headings. Tight tracking on large display sizes.
-- **JetBrains Mono** for the OS layer: file names, paths, eyebrows, labels, status bars, timestamps.
+- **JetBrains Mono** for the OS layer: file names, paths, eyebrows, labels, timestamps.
 - Rule of thumb: if it would appear in a file manager or terminal, it's mono.
 
 ## Motion (Framer Motion)
