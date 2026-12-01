@@ -14,8 +14,6 @@ import { Typewriter } from "@/components/typewriter";
 import { PhaseWidget, ProductsWidget } from "@/components/widgets";
 import { navDirectories, site } from "@/config/site";
 
-const pillars = ["community", "products", "consulting"];
-
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -63,18 +61,6 @@ export default function Desktop() {
             Our mission
           </Link>
         </motion.div>
-        <motion.ul
-          {...rise(0.42)}
-          className='mt-10 flex flex-wrap gap-2'
-          aria-label='What we do'
-        >
-          {pillars.map((p) => (
-            <li key={p} className='chip'>
-              <span className='h-1.5 w-1.5 rounded-full bg-accent' />
-              {p}
-            </li>
-          ))}
-        </motion.ul>
       </section>
 
       {/* Desktop: icons + widgets */}
