@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Roadmap",
     description:
-      "What Everyone is building, phase by phase: foundation, community, the directory, the agent and ventures.",
+      "What Everyone is building, phase by phase: foundation, community, the directory, the agent and partnerships.",
     path: "/roadmap",
   }),
   robots: { index: false, follow: true },

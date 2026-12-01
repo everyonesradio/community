@@ -4,7 +4,7 @@ Guidance for any coding agent (Claude Code, Cursor, Codex) working in this repo.
 
 ## What this is
 
-The public site for **Everyone**, an open ecosystem for music and technology: a community, a product studio, and later a venture arm, built around one idea. Artists should be able to influence, build, own and improve the technology that powers their work.
+The public site for **Everyone**, an open ecosystem for music and technology: a community, open-source products, and AI & product consulting that funds both, built around one idea. Artists should be able to influence, build, own and improve the technology that powers their work.
 
 The site is **Everyone OS**: a desktop with folders, a dock and windows. Every directory is a real page. Read `docs/vision.md` for the company, `docs/design.md` for the look, and `docs/decisions.md` before changing anything that was already decided.
 
@@ -66,14 +66,14 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 
 Everyone's own skills live in `.claude/skills/everyone-*` and are committed:
 
-| Skill                      | Use when                                                                     |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| `everyone-product-flow`    | Starting any non-trivial task. Routes to the right skills and defines "done" |
-| `everyone-design-language` | Building, restyling or reviewing any UI, or writing UI copy                  |
-| `everyone-add-product`     | Adding or updating a product in the directory                                |
-| `everyone-api-index`       | Adding, editing or auditing Music API Index entries                          |
-| `everyone-writing`         | Substack posts, launch notes, event recaps, announcements                    |
-| `everyone-studio-proposal` | Drafting a Studio (consulting) proposal or scope                             |
+| Skill                          | Use when                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| `everyone-product-flow`        | Starting any non-trivial task. Routes to the right skills and defines "done" |
+| `everyone-design-language`     | Building, restyling or reviewing any UI, or writing UI copy                  |
+| `everyone-add-product`         | Adding or updating a product in the directory                                |
+| `everyone-api-index`           | Adding, editing or auditing Music API Index entries                          |
+| `everyone-writing`             | Substack posts, launch notes, event recaps, announcements                    |
+| `everyone-consulting-proposal` | Drafting a consulting proposal or scope, including partnership terms         |
 
 Optional engineering skills (Matt Pocock's `grill-with-docs`, `to-spec`, `tdd`, `code-review`, …) install locally with `./scripts/update-agent-skills.sh`. They are gitignored here because this repo is public; `docs/agents/` holds the config they read (issue tracker, triage labels, domain docs).
 

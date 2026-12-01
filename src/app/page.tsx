@@ -14,7 +14,7 @@ import { Typewriter } from "@/components/typewriter";
 import { PhaseWidget, ProductsWidget } from "@/components/widgets";
 import { navDirectories, site } from "@/config/site";
 
-const pillars = ["community", "products", "studio"];
+const pillars = ["community", "products", "consulting"];
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -51,8 +51,9 @@ export default function Desktop() {
           <span className='font-semibold text-fg'>
             Music is better when everyone builds it.
           </span>{" "}
-          We make music software for artists &amp; labels, open-source products,
-          and AI consulting for the teams building what comes next.
+          We build for artists, labels and music-tech teams: open-source music
+          software made with the people who use it, and AI &amp; product
+          consulting from people who&apos;ve shipped in music.
         </motion.p>
         <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
           <a href={`mailto:${site.email}`} className='btn-primary'>
@@ -73,10 +74,6 @@ export default function Desktop() {
               {p}
             </li>
           ))}
-          <li className='chip opacity-60'>
-            <span className='h-1.5 w-1.5 rounded-full border border-muted' />
-            ventures (later)
-          </li>
         </motion.ul>
       </section>
 
