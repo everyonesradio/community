@@ -20,17 +20,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Events() {
   return (
-    <Window
-      dir='events'
-      path='~/everyone/events'
-      status={
-        <>
-          <span>{eventFormats.length} formats</span>
-          <span>first dates announced on Discord</span>
-        </>
-      }
-    >
-      <WindowHeader eyebrow='./events' title='Get in the room.'>
+    <Window dir='events' path='~/everyone/events'>
+      <WindowHeader
+        eyebrow='./events'
+        title='Get in the room.'
+        highlight='the room.'
+      >
         Software gets better when the people who make it and the people who use
         it share a room. The first calendar is being set now. Join the Discord
         to hear first, or get in touch to host or sponsor.

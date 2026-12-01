@@ -25,18 +25,12 @@ const badge: Record<PhaseStatus, string> = {
 
 export default function Roadmap() {
   return (
-    <Window
-      dir='roadmap'
-      path='~/everyone/roadmap.md'
-      width='prose'
-      status={
-        <>
-          <span>{phases.length} phases</span>
-          <span>built in public</span>
-        </>
-      }
-    >
-      <WindowHeader eyebrow='# roadmap' title='Phase by phase.'>
+    <Window dir='roadmap' path='~/everyone/roadmap.md' width='prose'>
+      <WindowHeader
+        eyebrow='# roadmap'
+        title='Phase by phase.'
+        highlight='phase.'
+      >
         Everything at once is nothing at all. Here&apos;s the order we&apos;re
         building in, and why each step earns the next.
       </WindowHeader>

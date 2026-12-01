@@ -26,18 +26,13 @@ const H2 = ({ children }: { children: React.ReactNode }) => (
 
 export default function Services() {
   return (
-    <Window
-      dir='services'
-      path='~/everyone/services.md'
-      status={
-        <>
-          <span>services.md</span>
-          <span>consulting</span>
-        </>
-      }
-    >
+    <Window dir='services' path='~/everyone/services.md'>
       <div className='flex flex-col justify-between gap-6 lg:flex-row lg:items-end'>
-        <WindowHeader eyebrow='# consulting' title='AI & product for music.'>
+        <WindowHeader
+          eyebrow='# consulting'
+          title='AI & product for music.'
+          highlight='for music.'
+        >
           We help artists, labels and music-tech teams figure out what to build,
           then build it with them. We work like partners, not vendors, and
           we&apos;re in it for the long term.

@@ -69,17 +69,7 @@ const principles = [
 
 export default function Mission() {
   return (
-    <Window
-      dir='mission'
-      path='~/everyone/mission.md'
-      width='prose'
-      status={
-        <>
-          <span>mission.md</span>
-          <span>last edited Nov 2026</span>
-        </>
-      }
-    >
+    <Window dir='mission' path='~/everyone/mission.md' width='prose'>
       <article>
         <p className='font-mono text-xs uppercase tracking-[0.2em] text-accent'>
           # mission
