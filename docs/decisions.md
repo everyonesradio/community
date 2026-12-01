@@ -2,6 +2,11 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-12: Page titles share the gradient
+
+- **Every page title carries the orb gradient on one phrase**, like the mission's "software problem." `WindowHeader` takes a `highlight` (the phrase); without it the whole title takes the gradient. Product pages gradient the product name. One look across pages instead of a one-off on mission.
+- **Windows have no status bar.** The bottom strip ("about.md · 1 person · open to more", item counts) and its divider are gone; they added noise without telling anyone anything useful.
+
 ### 2026-12: Wordmark lightness
 
 - **Wordmark and caret colors: a touch lighter in light mode (OKLCH 0.56, was 0.50), a touch darker in dark mode (0.72, was 0.76).** The light version read muddy. Worst-case contrast is now 3.9:1 on paper and 7.3:1 on near-black; the wordmark is display text, which needs 3:1.

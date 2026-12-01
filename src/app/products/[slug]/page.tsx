@@ -71,18 +71,7 @@ export default async function ProductPage({ params }: Props) {
   ];
 
   return (
-    <Window
-      dir='products'
-      path={`~/everyone/products/${p.slug}`}
-      status={
-        <>
-          <Link href='/products' className='hover:text-fg'>
-            ← products
-          </Link>
-          <span>{path}</span>
-        </>
-      }
-    >
+    <Window dir='products' path={`~/everyone/products/${p.slug}`}>
       <Link
         href='/products'
         className='mb-6 inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-fg'
@@ -106,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
             {typeLabel[p.type]}
           </p>
           <h1 className='mt-1 text-3xl font-semibold tracking-tight sm:text-4xl'>
-            {p.name}
+            <span className='text-gradient'>{p.name}</span>
           </h1>
           <p className='mt-2 text-lg text-fg/80'>{p.tagline}</p>
           <div className='mt-5 flex flex-wrap gap-2'>

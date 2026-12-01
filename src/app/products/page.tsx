@@ -22,19 +22,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Products() {
   return (
-    <Window
-      dir='products'
-      path='~/everyone/products'
-      status={
-        <>
-          <span>{products.length} items</span>
-          <span>github.com/everyonesradio</span>
-        </>
-      }
-    >
+    <Window dir='products' path='~/everyone/products'>
       <WindowHeader
         eyebrow='./products'
         title='Software, tried and tested by artists.'
+        highlight='tested by artists.'
       >
         Every product we build is open source. Try it, fork it, break it, and
         tell us what it should do next. The best ideas usually come from the

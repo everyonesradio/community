@@ -42,21 +42,12 @@ const phaseStatus: Record<PhaseStatus, string> = {
 
 export default function About() {
   return (
-    <Window
-      dir='about'
-      path='~/everyone/about.md'
-      width='prose'
-      status={
-        <>
-          <span>about.md</span>
-          <span>
-            {team.length} {team.length === 1 ? "person" : "people"} · open to
-            more
-          </span>
-        </>
-      }
-    >
-      <WindowHeader eyebrow='# about' title='The company behind Everyone.'>
+    <Window dir='about' path='~/everyone/about.md' width='prose'>
+      <WindowHeader
+        eyebrow='# about'
+        title='The company behind Everyone.'
+        highlight='Everyone.'
+      >
         Everyone is an open ecosystem for music and technology: a community,
         open-source products, and a consulting practice that pays for both. One
         idea holds it together. Artists should be able to influence, build, own

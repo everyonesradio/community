@@ -35,17 +35,7 @@ export default async function Notes() {
   const posts = await getPosts();
 
   return (
-    <Window
-      dir='notes'
-      path='~/everyone/notes'
-      width='prose'
-      status={
-        <>
-          <span>{posts.length} posts</span>
-          <span>via Substack</span>
-        </>
-      }
-    >
+    <Window dir='notes' path='~/everyone/notes' width='prose'>
       <WindowHeader eyebrow='./notes' title='Notes'>
         Notes on music, software and the business between them: what we&apos;re
         building, what we&apos;re learning, and where music tech is heading.
