@@ -9,4 +9,4 @@ Everyone is open source, so work is tracked in public on **GitHub Issues** at `e
 
 **Issues and PRs from outside are welcome** and are a request surface: API submissions (`api-index`), product ideas, bug reports. Triage them; don't ignore them.
 
-Private planning (Studio clients, ventures, money) never goes in public issues.
+Private planning (consulting clients, partnerships, money) never goes in public issues.

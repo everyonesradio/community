@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Everyone Studio: AI & product consulting and product development for artists, labels and music-tech teams.",
+    "AI & product consulting for artists, labels and music-tech teams, built for the long term.",
   path: "/services",
 });
 
@@ -32,21 +32,18 @@ export default function Services() {
       status={
         <>
           <span>services.md</span>
-          <span>Everyone Studio</span>
+          <span>consulting</span>
         </>
       }
     >
       <div className='flex flex-col justify-between gap-6 lg:flex-row lg:items-end'>
-        <WindowHeader
-          eyebrow='# everyone studio'
-          title='AI & product for music.'
-        >
+        <WindowHeader eyebrow='# consulting' title='AI & product for music.'>
           We help artists, labels and music-tech teams figure out what to build,
-          and then build it. The same people who run the Everyone community and
-          ship its open-source products, working on yours.
+          then build it with them. We work like partners, not vendors, and
+          we&apos;re in it for the long term.
         </WindowHeader>
         <a
-          href={site.links.studio}
+          href={site.links.consulting}
           className='btn-primary mb-8 shrink-0 self-start lg:self-auto'
         >
           <FiMail /> Start a conversation
@@ -151,7 +148,7 @@ export default function Services() {
 
       <section className='mt-14 rounded-2xl border border-line/10 bg-fg/2 p-6 sm:p-8'>
         <h2 className='text-2xl font-semibold tracking-tight'>
-          Why Everyone Studio
+          Why work with us
         </h2>
         <ul className='mt-4 grid gap-4 text-sm sm:grid-cols-3'>
           <li>
@@ -176,7 +173,7 @@ export default function Services() {
           </li>
         </ul>
         <div className='mt-6 flex flex-wrap gap-3'>
-          <a href={site.links.studio} className='btn-primary'>
+          <a href={site.links.consulting} className='btn-primary'>
             <FiMail /> Start a conversation
           </a>
           <Link href='/products' className='btn-ghost'>

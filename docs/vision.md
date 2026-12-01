@@ -2,7 +2,7 @@
 
 ## One line
 
-**Everyone is an open ecosystem for music and technology: a community, a product studio, and eventually a venture arm, built around one idea. Artists should be able to influence, build, own and improve the technology that powers their work.**
+**Everyone is an open ecosystem for music and technology: a community, open-source products, and AI & product consulting that funds both, built around one idea. Artists should be able to influence, build, own and improve the technology that powers their work.**
 
 Public line: _Music is better when everyone builds it._
 
@@ -20,18 +20,17 @@ Music has a software problem. Technology made music easier to reach and harder t
 
 Why it matters: Everyone shouldn't depend on one personality, and George's identity shouldn't be boxed into one company. Products should be able to launch, evolve, spin out or be acquired without taking Everyone with them. **Everyone is the institution, not the product.**
 
-## The operating model: four divisions
+## The operating model: three divisions
 
-These are a way to organize the work, not four businesses to launch at once.
+These are a way to organize the work, not three businesses to launch at once.
 
-| Division      | What it does                                                                    | Status                          |
-| ------------- | ------------------------------------------------------------------------------- | ------------------------------- |
-| **Community** | Hackathons, keynotes (Sessions), meetups, listening sessions, office hours      | Phase 01                        |
-| **Products**  | Open-source apps, experiments, infrastructure (APIs, SDKs), the Music API Index | Now                             |
-| **Studio**    | AI & product consulting, product development, music API integrations            | Now: this is the revenue engine |
-| **Ventures**  | Incubation, partnerships, angel investing, portfolio stewardship                | Later. Earned, not announced    |
+| Division       | What it does                                                                                                               | Status                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Community**  | Hackathons, keynotes (Sessions), meetups, listening sessions, office hours                                                 | Phase 01                        |
+| **Products**   | Open-source apps, experiments, infrastructure (APIs, SDKs), the Music API Index                                            | Now                             |
+| **Consulting** | AI & product consulting, product development, music API integrations. Regular fees, plus a partnership option for startups | Now: this is the revenue engine |
 
-Don't position Everyone as a VC firm. Investing is a capability earned through relationships, deal flow and operating experience from the other three.
+There is no separate venture division. The venture ambition lives inside consulting as a way of working: long-term, and for startups we want to back, paid partly in equity (see "Consulting with skin in the game" below). Don't position Everyone as a VC firm; investing is earned through the relationships and operating experience consulting builds.
 
 ## Inspirations, and what we borrow
 
@@ -47,12 +46,12 @@ What Everyone adds that none of them have: **open infrastructure and long-term s
 
 ## Who it's for
 
-| Audience                     | What they want                                                        | What we give them                                                      |
-| ---------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Artists, DJs, producers**  | Tools that fit how they work; ownership of fan relationships and data | A seat at the table: they write briefs, test builds, shape roadmaps    |
-| **Developers, designers**    | Interesting problems, real users, a portfolio                         | Hackathons, artist feedback, a place to launch, repos to contribute to |
-| **Labels & music companies** | Talent, ideas, AI strategy                                            | Studio services, sponsored hackathons, a line to artists and builders  |
-| **Founders**                 | Validation, distribution, capital                                     | Community launch, studio support, later Ventures                       |
+| Audience                     | What they want                                                        | What we give them                                                       |
+| ---------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Artists, DJs, producers**  | Tools that fit how they work; ownership of fan relationships and data | A seat at the table: they write briefs, test builds, shape roadmaps     |
+| **Developers, designers**    | Interesting problems, real users, a portfolio                         | Hackathons, artist feedback, a place to launch, repos to contribute to  |
+| **Labels & music companies** | Talent, ideas, AI strategy                                            | Consulting, sponsored hackathons, a line to artists and builders        |
+| **Founders**                 | Validation, distribution, capital                                     | Community launch, consulting, a partnership option for startups we back |
 
 ## The flywheel
 
@@ -61,20 +60,32 @@ COMMUNITY            artists & builders share needs, ideas, problems
     ↓
 DISCOVERY            find gaps in existing music tech
     ↓
-BUILD                studio, open-source contributions, hackathons
+BUILD                consulting work, open-source contributions, hackathons
     ↓
 DISTRIBUTION         launch to the community, collect feedback, improve
     ↓
-STEWARDSHIP          maintain, find a sustainable model, selectively invest
+STEWARDSHIP          maintain, find a sustainable model, grow alongside the best teams
     ↺  more products → more value and insight for the community
 ```
 
-Example: a hackathon surfaces a problem → someone prototypes it → Everyone launches it to the community → contributors improve it → the studio helps make it sustainable → Everyone may hold a stake or invest in the company behind it, **by agreement**.
+Example: a hackathon surfaces a problem → someone prototypes it → Everyone launches it to the community → contributors improve it → consulting helps make it sustainable → Everyone may take part of its fee as a stake in the company behind it, **by agreement**.
+
+## Consulting with skin in the game
+
+Consulting is how Everyone pays its way, and how it acts on the mission with paying clients.
+
+- **Regular fees are the default.** Fixed fees for audits and sprints, retainers for fractional product leadership. That's how most clients work with us, and what covers costs.
+- **Partnership is an option for startups we want to back long term:** a reduced fee plus a small, vesting equity stake. We do well when they do.
+- **Ground rules:** small minority stakes, no board seat by default, equity vests with delivery, we disclose the stake and give advice that doesn't favor us when that's right, everything in writing and reviewed by their lawyer.
+- **Artists and labels pay regular fees.** Partnerships are for startups. Artist profit-share, if it ever comes up, needs its own decision and never touches masters, publishing or names.
+- **Guardrails from history:** dot-com consultancies that leaned on equity were hit hardest when the market turned. Cap how much revenue comes from equity, and keep it in a separate vehicle once there are more than a handful of positions.
+
+Research and sources: `docs/research/partnership-consulting.md`.
 
 ## Ownership and IP (non-negotiable)
 
 - **Contributing to an open-source project never gives Everyone ownership of someone's work.** Open-source licenses, commercial licenses, equity and investment rights are separate things, agreed separately.
-- **Keep entities separate** as soon as money is involved: the operating company (brand, community, studio revenue), individual product entities (when one spins out), and any investment vehicle. They can share the brand without sharing ownership or liabilities.
+- **Keep entities separate** as soon as money is involved: the operating company (brand, community, consulting revenue), individual product entities (when one spins out), and a separate vehicle for any partnership equity. They can share the brand without sharing ownership or liabilities.
 - **Keep a portfolio register from day one:** every product, contributors, license, ownership, status. It makes spin-outs and acquisitions clean later.
 - Get a lawyer before the first spin-out or equity conversation. This doc is not legal advice.
 
@@ -94,15 +105,15 @@ Guardrails for anything that changes software, permissions or artist data: expli
 
 ## Revenue, in order
 
-1. **Studio** (now): consulting and product development. Funds everything else.
+1. **Consulting** (now): AI & product consulting and product development, on regular fees. The revenue engine; funds everything else.
 2. **Sponsorship** (Phase 01): events, hackathons, the API Index.
 3. **Products** (Phase 02+): hosted versions, premium tiers, licensing.
-4. **Ventures** (later): equity from spin-outs and investments.
+4. **Partnerships** (over time): equity from startups that chose the partnership option, and from spin-outs. Upside, never the plan for paying the bills.
 
 ## What success looks like by end of 2027
 
 - A regular event rhythm with artists and builders who keep coming back.
 - 2–3 products at a real v1 with active artist users.
-- Studio revenue covering operating costs.
+- Consulting revenue covering operating costs.
 - A writing practice people actually read.
 - People describe Everyone as _"where music software gets built with artists"_, not as George's side project.

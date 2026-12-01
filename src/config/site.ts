@@ -27,10 +27,10 @@ export const site = {
     substack: "https://georgearubi.substack.com",
     substackProfile: "https://substack.com/@georgearubi",
     waitlist: "https://1c9jh8g7jq6.typeform.com/to/SawCuFuh",
-    /** Studio enquiries. Swap for a Cal.com / Calendly link when there is one. */
-    studio:
+    /** Consulting enquiries. Swap for a Cal.com / Calendly link when there is one. */
+    consulting:
       "mailto:everyonesradio@gmail.com?subject=" +
-      encodeURIComponent("Everyone Studio enquiry"),
+      encodeURIComponent("Consulting enquiry"),
   },
 } as const;
 
@@ -90,20 +90,20 @@ export const directories: Directory[] = [
     blurb: "Notes on music, software and the business between them.",
   },
   {
+    key: "services",
+    href: "/services",
+    file: "services.md",
+    label: "Services",
+    kind: "doc",
+    blurb: "AI & product consulting, built for the long term.",
+  },
+  {
     key: "mission",
     href: "/mission",
     file: "mission.md",
     label: "Mission",
     kind: "doc",
     blurb: "Why we exist and what we offer.",
-  },
-  {
-    key: "services",
-    href: "/services",
-    file: "services.md",
-    label: "Services",
-    kind: "doc",
-    blurb: "Everyone Studio: AI & product consulting and development.",
   },
   {
     key: "about",

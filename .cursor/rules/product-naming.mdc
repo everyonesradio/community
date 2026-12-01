@@ -6,7 +6,7 @@ alwaysApply: true
 # Naming
 
 - The company is **Everyone**. "Everyone's Radio" is the legacy name and the GitHub org (`everyonesradio`); use it only when referring to the org or its URLs.
-- Divisions: **Community**, **Products**, **Studio** (AI & product consulting and development; the page is `/services`), **Ventures** (later; never call Everyone a VC firm or fund).
+- Divisions: **Community**, **Products**, **Consulting** (AI & product consulting and development; the page is `/services`). Not "Studio". There is no Ventures division: long-term **partnerships** with startups are an option inside consulting. Never call Everyone a VC firm or fund.
 - **Everyone OS** is the site's design language, not a product.
 - Product **types**: Product, Experiment, Infrastructure, Community (not "kinds").
 - Product statuses: Live, Beta, Building, Archived.
@@ -17,5 +17,5 @@ alwaysApply: true
 ❌ Everyone's Radio launches a new app
 ✅ Everyone releases Algorhythm
 ❌ Everyone Fund invested in…
-✅ (not until Phase 04, and then "Everyone Ventures")
+✅ Everyone took part of its consulting fee as equity in X (a partnership)
 ```

@@ -6,14 +6,15 @@ import { useRef } from "react";
 
 // ** Third-Party Imports
 import { motion } from "framer-motion";
-import { FaDiscord } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
 
 // ** APIs, Custom Components, Hooks, Utils, etc.
 import { DesktopIcon } from "@/components/desktop-icon";
+import { Typewriter } from "@/components/typewriter";
 import { PhaseWidget, ProductsWidget } from "@/components/widgets";
 import { navDirectories, site } from "@/config/site";
 
-const pillars = ["community", "products", "studio"];
+const pillars = ["community", "products", "consulting"];
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -31,29 +32,17 @@ export default function Desktop() {
     >
       {/* Hero */}
       <section className='pt-6 lg:pt-0'>
-        <motion.p {...rise(0)} className='mb-5 font-mono text-xs text-muted'>
-          ~/everyone <span className='text-accent'>$</span> whoami
-        </motion.p>
         <motion.h1
           {...rise(0.08)}
-          className='text-gradient select-none text-[clamp(4rem,13vw,10rem)] font-semibold leading-[0.85] tracking-tighter'
+          className='text-gradient mb-[-0.15em] select-none pb-[0.15em] text-[clamp(4rem,13vw,10rem)] font-semibold leading-[0.85] tracking-tighter'
         >
           Everyone
         </motion.h1>
         <motion.p
           {...rise(0.18)}
-          className='mt-6 font-mono text-sm text-fg/80 sm:text-base'
+          className='mt-12 font-mono text-sm text-fg/80 sm:text-base'
         >
-          {site.tagline}
-          <motion.span
-            className='ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-accent'
-            animate={{ opacity: [1, 1, 0, 0] }}
-            transition={{
-              duration: 1,
-              repeat: Infinity,
-              times: [0, 0.5, 0.5, 1],
-            }}
-          />
+          <Typewriter text={site.tagline} delay={0.6} />
         </motion.p>
         <motion.p
           {...rise(0.26)}
@@ -62,21 +51,16 @@ export default function Desktop() {
           <span className='font-semibold text-fg'>
             Music is better when everyone builds it.
           </span>{" "}
-          We make music software with artists, in public: hackathons and
-          keynotes, open-source products to try and fork, and an AI &amp;
-          product studio for the teams building what comes next.
+          We build for artists, labels and music-tech teams: open-source music
+          software made with the people who use it, and AI &amp; product
+          consulting from people who&apos;ve shipped in music.
         </motion.p>
         <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
-          <a
-            href={site.links.discord}
-            target='_blank'
-            rel='noreferrer'
-            className='btn-primary'
-          >
-            <FaDiscord /> Join the community
+          <a href={`mailto:${site.email}`} className='btn-primary'>
+            <FiMail /> Get in touch
           </a>
           <Link href='/mission' className='btn-ghost'>
-            Read the mission
+            Our mission
           </Link>
         </motion.div>
         <motion.ul
@@ -90,10 +74,6 @@ export default function Desktop() {
               {p}
             </li>
           ))}
-          <li className='chip opacity-60'>
-            <span className='h-1.5 w-1.5 rounded-full border border-muted' />
-            ventures (later)
-          </li>
         </motion.ul>
       </section>
 

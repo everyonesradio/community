@@ -42,8 +42,8 @@ const offering = [
   },
   {
     n: "04",
-    title: "Studio",
-    body: "AI and product consulting for artists, labels and music-tech teams: opportunity assessments, product strategy, prototypes and engineering.",
+    title: "Consulting",
+    body: "AI and product consulting for artists, labels and music-tech teams. Built for the long term.",
     link: { href: "/services", label: "Services" },
   },
 ];

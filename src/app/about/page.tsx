@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "The company behind Everyone: a community, a product studio and, in time, a venture arm for music and technology. Founded by George Arubi.",
+    "The company behind Everyone: a community, open-source products and AI & product consulting for music and technology. Founded by George Arubi.",
   path: "/about",
 });
 
@@ -32,7 +32,6 @@ const H2 = ({ id, children }: { id?: string; children: React.ReactNode }) => (
 const divisionStatus: Record<(typeof divisions)[number]["status"], string> = {
   Now: "text-accent border-accent/30 bg-accent/10",
   Next: "text-fg/80 border-line/20 bg-fg/5",
-  Later: "text-muted border-dashed border-line/25",
 };
 
 const phaseStatus: Record<PhaseStatus, string> = {
@@ -58,14 +57,14 @@ export default function About() {
       }
     >
       <WindowHeader eyebrow='# about' title='The company behind Everyone.'>
-        Everyone is an open ecosystem for music and technology: a community, a
-        product studio, and in time a venture arm. One idea holds it together.
-        Artists should be able to influence, build, own and improve the
-        technology that powers their work.
+        Everyone is an open ecosystem for music and technology: a community,
+        open-source products, and a consulting practice that pays for both. One
+        idea holds it together. Artists should be able to influence, build, own
+        and improve the technology that powers their work.
       </WindowHeader>
 
       <H2>## the company</H2>
-      <ul className='mt-4 grid gap-3 sm:grid-cols-2'>
+      <ul className='mt-4 grid gap-3 md:grid-cols-3'>
         {divisions.map((d) => (
           <li
             key={d.name}
@@ -215,7 +214,7 @@ export default function About() {
         >
           <FaDiscord /> Join the community
         </a>
-        <a href={site.links.studio} className='btn-ghost'>
+        <a href={site.links.consulting} className='btn-ghost'>
           <FiMail /> Start a conversation
         </a>
       </div>

@@ -53,7 +53,7 @@ export function DesktopIcon({
       whileTap={{ scale: 0.94 }}
       whileDrag={{ scale: 1.06, zIndex: 20, cursor: "grabbing" }}
       aria-label={`Open ${dir.label}: ${dir.blurb}`}
-      className='group flex w-[82px] cursor-default touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-hidden focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[100px]'
+      className='group flex w-[82px] cursor-pointer touch-none select-none flex-col items-center gap-1.5 rounded-xl p-2 outline-hidden focus-visible:bg-accent/15 focus-visible:ring-1 focus-visible:ring-accent/50 sm:w-[100px]'
     >
       <span className='block h-12 w-14 transition-transform sm:h-16 sm:w-[72px]'>
         {dir.kind === "folder" ? (

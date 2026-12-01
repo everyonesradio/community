@@ -10,7 +10,7 @@ For non-trivial work, read **`.claude/skills/everyone-product-flow/SKILL.md`** f
 - **UI:** `.claude/skills/everyone-design-language/` before writing code; capture before/after in both themes.
 - **Products / APIs:** `everyone-add-product`, `everyone-api-index`.
 - **Words:** `everyone-writing`.
-- **Studio:** `everyone-studio-proposal`.
+- **Consulting:** `everyone-consulting-proposal`.
 - **Big or foggy ideas:** write a proposal (issue or ADR) and check the phase in `docs/roadmap.md` before building.
 
 Skip only for continuations, pure meta, or an explicit **just do it**.

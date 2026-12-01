@@ -2,7 +2,7 @@
 
 Think in phases, not everything at once. Each phase has a goal, a short list of deliverables, and **exit criteria**: what must be true before the next phase gets real attention. Dates are targets, not promises.
 
-**Why this order:** the studio starts on day one because it pays for everything else and George already does the work. Community comes before the directory because a directory with no community is just a list. The agent and ventures come last because they depend on everything before them.
+**Why this order:** consulting starts on day one because it pays for everything else and George already does the work. Community comes before the directory because a directory with no community is just a list. The agent and partnerships come last because they depend on everything before them.
 
 The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from navigation for now; About shows a short version.
 
@@ -15,7 +15,7 @@ The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from 
 **Site**
 
 - [x] Desktop-style landing page (OS directory, WebGL orbs, Framer Motion, light & dark)
-- [x] Mission page replaces About: short manifesto + the offering (community, products, studio)
+- [x] Mission page replaces About: short manifesto + the offering (community, products, consulting)
 - [x] Music API Index: search, categories, "open access" filter, submit-via-issue
 - [x] Products directory mirroring github.com/everyonesradio
 - [x] Notes page (was Writings) wired to Substack RSS (empty state until the first post)
@@ -34,9 +34,9 @@ The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from 
 - [ ] Create the Substack publication (`georgearubi.substack.com`) and publish post #1
 - [ ] Cadence: 2 posts/month. Mix: product write-ups, industry essays, event recaps
 
-**Studio**
+**Consulting**
 
-- [ ] Write the Studio offer in two lines of work:
+- [ ] Write the consulting offer in two lines of work:
   - **AI & product consulting**: AI opportunity assessments, product strategy and roadmaps, AI workflow design, technical advisory
   - **Product development**: MVPs, music API integrations, artist and music-company infrastructure
 - [ ] `/services` page (linked from Mission and home)
@@ -110,15 +110,14 @@ The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from 
 
 ---
 
-## Phase 04: Ventures (2028+)
+## Phase 04: Partnerships (2028+)
 
-**Goal:** Back the builders who grow up in the community.
+**Goal:** Grow alongside the teams we work with and the builders who come up in the community.
 
-- Incubate ideas from hackathons; partner with independent founders
-- Angel cheques into music-tech teams (start personal / syndicate)
-- Separate investment vehicle from the operating company
-- Spin out products with traction; Everyone keeps equity
-- Portfolio support: talent from the community, distribution through the directory, artist network
+- Equity partnerships with startups through consulting (reduced fee + small vesting stake), alongside regular fees
+- Spin out products that find traction; Everyone keeps a stake
+- Angel cheques once there's a track record
+- A separate vehicle for partnership equity, apart from the operating company
 
 ---
 

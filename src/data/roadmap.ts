@@ -25,7 +25,7 @@ export const phases: Phase[] = [
         label: "Site",
         items: [
           "Desktop-style home, light & dark",
-          "Mission page: community, products, studio",
+          "Mission page: community, products, consulting",
           "Music API Index with search",
           "Products directory mirroring GitHub",
         ],
@@ -38,7 +38,7 @@ export const phases: Phase[] = [
         ],
       },
       {
-        label: "Studio",
+        label: "Consulting",
         items: [
           "Package the AI & product consulting offer, plus a /services page",
           "First two paid engagements",
@@ -110,17 +110,17 @@ export const phases: Phase[] = [
   },
   {
     id: "04",
-    name: "Ventures",
+    name: "Partnerships",
     window: "2028+",
     status: "later",
-    goal: "Back the builders who grow up in the community.",
+    goal: "Grow alongside the teams we work with and the builders who come up in the community.",
     tracks: [
       {
-        label: "Ventures",
+        label: "Partnerships",
         items: [
-          "Incubate hackathon ideas; angel cheques into music-tech teams",
+          "Long-term partnerships with the startups we work with",
           "Spin out products that find traction",
-          "Portfolio support: talent, distribution, artist network",
+          "Angel cheques once there's a track record",
         ],
       },
     ],
