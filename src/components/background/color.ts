@@ -82,3 +82,25 @@ export const hueAt = (start: number, seconds: number) =>
 /** One color per offset group for a base hue. */
 export const paletteAt = (baseHue: number) =>
   HUE_OFFSETS.map((offset) => orbColor(baseHue + offset));
+
+/** Text-safe lightness: dark enough on warm paper, light enough on near-black. */
+const TEXT_LIGHTNESS = { light: 0.5, dark: 0.76 } as const;
+const TEXT_CHROMA = 0.2;
+
+/**
+ * Colors for UI that follows the orbs (the wordmark gradient, the caret),
+ * at a lightness that keeps readable contrast against the page background.
+ */
+export const textPaletteAt = (baseHue: number, dark: boolean) =>
+  HUE_OFFSETS.map((offset) => {
+    const hue = (((baseHue + offset) % 360) + 360) % 360;
+    return oklchToInt(
+      TEXT_LIGHTNESS[dark ? "dark" : "light"],
+      TEXT_CHROMA,
+      hue
+    );
+  });
+
+/** 0xRRGGBB → "r g b", the channel format the CSS tokens use. */
+export const toChannels = (n: number) =>
+  `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;

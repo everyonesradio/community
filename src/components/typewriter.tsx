@@ -50,7 +50,7 @@ export function Typewriter({ text, delay = 0.5, speed = 35 }: TypewriterProps) {
       <span aria-hidden>
         {text.slice(0, shown)}
         <motion.span
-          className='ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-accent'
+          className='ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-orb'
           animate={{ opacity: [1, 1, 0, 0] }}
           transition={{
             duration: 1,

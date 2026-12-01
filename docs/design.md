@@ -27,7 +27,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
 4. **Green is never an icon color.** It means "live". Using it decoratively dilutes the signal.
 5. **Amber uses dark ink.** It's the only family light enough that white glyphs fail contrast.
-6. **Orbs, wordmark and icons are separate color systems.** The orbs travel the whole hue wheel (see Motion); the wordmark uses `--accent`/`--accent2`; icons use the palette. Don't paint icons with the wordmark gradient or tie UI colors to the orbs.
+6. **Orbs and wordmark move together; UI and icons don't.** The orbs travel the whole hue wheel (see Motion). The wordmark gradient (`text-gradient`) and the typewriter caret (`bg-orb`) follow them through `--orb-1`/`--orb-3`, set by the background at a text-safe lightness (≥ 5:1 against the page in both themes) and defaulting to `--accent`/`--accent2` without WebGL. Links, focus rings, buttons and the icon palette stay fixed.
 
 ### Adding a new family
 

@@ -12,7 +12,13 @@ import { Application, Container, Graphics } from "pixi.js";
 import { createNoise2D } from "simplex-noise";
 
 // ** Local Imports
-import { HUE_OFFSETS, hueAt, paletteAt } from "./color";
+import {
+  HUE_OFFSETS,
+  hueAt,
+  paletteAt,
+  textPaletteAt,
+  toChannels,
+} from "./color";
 import {
   createPointer,
   OrbMotion,
@@ -150,9 +156,17 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         // A new starting hue each visit; the wheel then turns slowly.
         const startHue = Math.random() * 360;
         const startedAt = performance.now();
-        const paint = (hue: number) => {
+        const root = document.documentElement;
+        let lastTextPaint = -Infinity;
+        const paint = (hue: number, now = performance.now()) => {
           const palette = paletteAt(hue);
           orbs.forEach((orb) => (orb.graphics.tint = palette[orb.group]));
+          // The wordmark and caret follow at a text-safe lightness, a few times a second.
+          if (now - lastTextPaint < 250) return;
+          lastTextPaint = now;
+          const text = textPaletteAt(hue, root.classList.contains("dark"));
+          root.style.setProperty("--orb-1", toChannels(text[0]));
+          root.style.setProperty("--orb-3", toChannels(text[2]));
         };
         paint(startHue);
 
@@ -162,6 +176,9 @@ export default function Background({ onReady }: { onReady?: () => void }) {
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           orbs.forEach((orb) => orb.step(bounds, pointer, 0, 0));
+          // No repaint loop to follow theme changes, so the text keeps the default accents.
+          root.style.removeProperty("--orb-1");
+          root.style.removeProperty("--orb-3");
           return;
         }
 
@@ -207,6 +224,8 @@ export default function Background({ onReady }: { onReady?: () => void }) {
       layerRef.current = null;
       if (onResize) window.removeEventListener("resize", onResize);
       detachPointer?.();
+      document.documentElement.style.removeProperty("--orb-1");
+      document.documentElement.style.removeProperty("--orb-3");
       if (ready) app.destroy({ removeView: false }, { children: true });
       canvas.remove();
     };

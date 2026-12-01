@@ -7,7 +7,8 @@ A short log so we don't relitigate. Newest first. Format: **decision** · why ·
 - **Orb colors cycle through every hue**, slowly (full wheel every 4 minutes), from a random start each visit. Blue-to-violet was never an Everyone rule; more color is welcome.
 - **Recipe from George Francis's generative landing page:** a base hue plus neighbors at +30° and +60°, so the three colors always harmonize.
 - **OKLCH instead of HSL** so yellows and greens don't glare and every hue reads at a similar brightness; lightness lifts a little through yellow-green to avoid olive. Same lightness in light and dark (the first dark-mode pass looked right; a brighter dark variant was tried and dropped).
-- **UI colors don't follow the orbs.** `--accent`, links, focus rings and the icon palette stay fixed for contrast and meaning. Reduced motion and the static fallback keep a fixed palette.
+- **The wordmark and the typewriter caret follow the orbs** through `--orb-1`/`--orb-3`, at a darker (light mode) or lighter (dark mode) version of the same hues, so they keep at least 5:1 contrast with the page.
+- **Other UI colors don't follow.** `--accent`, links, focus rings, buttons and the icon palette stay fixed for contrast and meaning. Reduced motion and the static fallback keep the default accents.
 
 ### 2026-12: Consulting, not Studio; partnerships instead of Ventures
 
