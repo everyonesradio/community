@@ -16,7 +16,7 @@ export interface TeamMember {
 export const team: TeamMember[] = [
   {
     name: "George Arubi",
-    role: "CEO / Founder",
+    role: "Founder/CEO",
     bio: "DJ, software engineer and product lead. I've spent my career building music-tech products, and started Everyone so artists can shape the software they depend on.", // TODO(copy)
     initials: "GA",
     links: [
