@@ -32,7 +32,7 @@ The human-readable guide is `docs/design.md`. If it disagrees with this skill, t
 
 **Familiar OS grammar, warm community, real work on the desktop.**
 
-The grammar is borrowed from desktop computing: menubar, dock, folders, `.md` documents, windows with traffic lights, a path in the title bar, mono type for anything a file manager would show. The warmth comes from the people and the music: warm paper in light mode, the blue-to-violet orbs, plain human copy. The credibility comes from content: real products, real statuses, real posts. Decoration never stands in for any of it.
+The grammar is borrowed from desktop computing: menubar, dock, folders, `.md` documents, windows with traffic lights, a path in the title bar, mono type for anything a file manager would show. The warmth comes from the people and the music: warm paper in light mode, orbs that slowly travel the color wheel, plain human copy. The credibility comes from content: real products, real statuses, real posts. Decoration never stands in for any of it.
 
 ## Emotional targets
 
