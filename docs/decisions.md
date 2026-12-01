@@ -2,6 +2,10 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-12: Faster color cycle
+
+- **The color cycle is 1.5× faster:** a full turn of the wheel every 160s (was 240s), so the change is easier to notice during a visit.
+
 ### 2026-12: Orbs travel the color wheel
 
 - **Orb colors cycle through every hue**, slowly (full wheel every 4 minutes), from a random start each visit. Blue-to-violet was never an Everyone rule; more color is welcome.
