@@ -46,7 +46,7 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 
 - [ ] Confirm the three packages (AI Audit, Product Sprint, Fractional Product Lead), their lengths and "You get" lines.
 - [ ] Add 2–3 example engagements or past clients once you're happy to name them.
-- [ ] Swap `site.links.studio` (currently email) for a booking link if you use Cal.com or Calendly.
+- [ ] Swap `site.links.consulting` (currently email) for a booking link if you use Cal.com or Calendly.
 
 ## Vercel settings
 
@@ -61,3 +61,8 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 ## Spelling
 
 - [x] Copy, docs and skills moved to American English.
+
+## Consulting partnerships (`src/data/services.ts`)
+
+- [ ] Confirm the partnership terms before talking to a startup: fee discount, stake range, vesting, and which entity holds the equity. Open questions are in `docs/research/partnership-consulting.md`.
+- [ ] Get a lawyer to review the first partnership agreement.

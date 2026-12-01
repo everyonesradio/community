@@ -9,7 +9,7 @@ export default function Image() {
   return renderOg({
     path: "~/everyone/about.md",
     title: "The company behind Everyone.",
-    subtitle: "A community, a product studio and, in time, a venture arm.",
+    subtitle: "A community, open-source products and AI & product consulting.",
     family: "rose",
   });
 }

@@ -15,7 +15,7 @@ Not every repo is an equally mature product. The directory labels each one (`typ
 
 ## Stages
 
-1. **Idea**: submitted (Discord, hackathon, artist brief) or spotted by the studio.
+1. **Idea**: submitted (Discord, hackathon, artist brief) or spotted through consulting work.
 2. **Problem**: one paragraph on the artist use case. Who has the problem, what they do today, why it's bad.
 3. **Prototype**: smallest thing that tests the idea. Usually an _experiment_.
 4. **Feedback**: at least 3 artists use it for real. Write down what they said.

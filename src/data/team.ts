@@ -26,7 +26,7 @@ export const team: TeamMember[] = [
   },
 ];
 
-/** The four divisions from docs/vision.md, with where each one stands. */
+/** The three divisions from docs/vision.md, with where each one stands. */
 export const divisions = [
   {
     name: "Community",
@@ -39,14 +39,9 @@ export const divisions = [
     text: "Open-source apps, experiments and infrastructure, plus the Music API Index. Built in public and tested by artists.",
   },
   {
-    name: "Studio",
+    name: "Consulting",
     status: "Now",
-    text: "AI & product consulting and product development for artists, labels and music-tech teams. It funds everything else.",
-  },
-  {
-    name: "Ventures",
-    status: "Later",
-    text: "Incubation, partnerships and angel investing in the teams that grow out of the community. Earned, not announced.",
+    text: "AI & product consulting for artists, labels and music-tech teams, built for the long term. It funds everything else.",
   },
 ] as const;
 
@@ -59,7 +54,7 @@ export const flywheel = [
   { step: "Discovery", text: "We find the gaps in today's music software." },
   {
     step: "Build",
-    text: "The studio, hackathons and contributors make something.",
+    text: "Consulting work, hackathons and contributors make something.",
   },
   {
     step: "Release",
@@ -67,6 +62,6 @@ export const flywheel = [
   },
   {
     step: "Stewardship",
-    text: "We keep it alive, make it sustainable, and back the best teams.",
+    text: "We keep it alive, make it sustainable, and grow alongside the best teams.",
   },
 ] as const;

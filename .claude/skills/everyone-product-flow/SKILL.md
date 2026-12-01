@@ -3,7 +3,7 @@ name: everyone-product-flow
 description: >-
   Everyone's product development flow: how agent-built work on the Everyone community site and
   its products goes from ask to merged PR. Routes every non-trivial task (new page, product
-  listing, API entry, copy, docs, Studio work) to the right Everyone skills and optional
+  listing, API entry, copy, docs, consulting work) to the right Everyone skills and optional
   engineering/playbook skills, and defines what "done" means. Use at the start of any feature,
   UX or copy change, content update, or agent-built change before writing code. Skip only for
   pure continuations ("yes", "go"), meta questions about tooling, or an explicit "just do it".
@@ -49,9 +49,9 @@ New directory? Follow the "Add a directory" recipe in `everyone-design-language/
 
 `everyone-writing`. Page copy also follows the CTA lexicon in `everyone-design-language/references/voice.md`.
 
-### E — Studio work (consulting)
+### E — Consulting work
 
-`everyone-studio-proposal` for scopes and proposals. Client work happens in the client's repo, not here; only public case studies come back to this site, with permission.
+`everyone-consulting-proposal` for scopes, proposals and partnership terms. Client work happens in the client's repo, not here; only public case studies come back to this site, with permission.
 
 ### F — Docs, roadmap, decisions
 

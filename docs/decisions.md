@@ -2,6 +2,15 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-12: Consulting, not Studio; partnerships instead of Ventures
+
+- **"Studio" is now "Consulting"** everywhere (site, data, docs, the `everyone-consulting-proposal` skill). Same offer: AI & product consulting and product development. Consulting is the revenue engine.
+- **No separate Ventures division.** The venture ambition is folded into how consulting works: regular fees by default, plus a **partnership option for startups we want to back long term** (reduced fee + small vesting equity). Artists and labels pay regular fees.
+- **Why:** firms like Red Antler, Andersen and McKinsey (dot-com era) and Silicon Valley law firms have tied services to client upside. It works when cash still pays the bills and stakes stay small and disclosed; it hurts when equity replaces cash. See `docs/research/partnership-consulting.md`.
+- **How we're paid stays internal.** Fees, the partnership option and its terms live in `docs/vision.md`, the research note and the `everyone-consulting-proposal` skill, not on the site. The site says consulting is long-term work, nothing about pricing models.
+- **Phase 04 is now "Partnerships"** (was Ventures). The home page drops the "ventures (later)" chip.
+- **Hero line** now says who we build for, how, and what we're expert in: "We build for artists, labels and music-tech teams: open-source music software made with the people who use it, and AI & product consulting from people who've shipped in music."
+
 ### 2026-11: Events back
 
 - **Events is visible again** on the desktop, menubar, dock and sitemap, and indexable. Mission's Community card links to it again. The roadmap stays hidden.

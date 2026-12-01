@@ -1,6 +1,7 @@
 /**
- * Everyone Studio offer. Draft copy — confirm packages, durations and
- * examples before launch (docs/content-todo.md).
+ * Everyone's consulting offer. Draft copy: confirm packages, durations and
+ * examples before launch (docs/content-todo.md). How we're paid, including
+ * partnerships, is internal: docs/vision.md and the consulting-proposal skill.
  */
 export interface Practice {
   name: string;

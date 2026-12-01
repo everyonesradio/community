@@ -12,10 +12,10 @@
 | **Products**           | Division and directory: open-source apps, experiments and infrastructure                                       |
 | **Product type**       | Product · Experiment · Infrastructure · Community                                                              |
 | **Status**             | Live · Beta · Building · Archived                                                                              |
-| **Studio**             | Division: AI & product consulting and product development. Page: `/services`                                   |
-| **Ventures**           | Future division (Phase 04): incubation, partnerships, angel investing                                          |
+| **Consulting**         | Division and revenue engine: AI & product consulting and product development. Page: `/services`                |
+| **Partnership**        | A consulting option for startups we want to back: reduced fee plus a small vesting equity stake                |
 | **Music API Index**    | Curated list of music APIs at `/music-apis`, data in `src/data/music-apis.ts`                                  |
 | **Release**            | Launching a product to the community, treated like a single dropping                                           |
-| **Phase**              | A stage of the roadmap (00 Foundation → 04 Ventures)                                                           |
+| **Phase**              | A stage of the roadmap (00 Foundation → 04 Partnerships)                                                       |
 | **Intelligence Layer** | The future agent layer that lets artists personalize and extend their software (`docs/vision.md`)              |
 | **Portfolio register** | Record of every product, its contributors, license and ownership                                               |

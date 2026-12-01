@@ -25,7 +25,7 @@ This adapts the external review's 90-day plan to where we actually are. Sprint 2
 - [x] Events page
 - [ ] API Index v2: auth, pricing, rate limits, commercial-use notes, a short editorial take per API
 - [ ] /community page (contributors, artists, how to take part)
-- [ ] /services page for the Studio
+- [x] /services page for consulting
 - [ ] Org-wide CONTRIBUTING.md and repo template
 - [ ] First 2 Substack posts
 
