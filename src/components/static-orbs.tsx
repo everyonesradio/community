@@ -1,5 +1,5 @@
 /**
- * CSS-only stand-in for the WebGL orbs: same palette and placement, no
+ * CSS-only stand-in for the WebGL orbs: same placement, a fixed palette, no
  * animation. Rendered on the server for an instant first paint, and kept on
  * low-power devices instead of WebGL.
  */

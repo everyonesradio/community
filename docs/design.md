@@ -27,7 +27,7 @@ Every folder, dock tile, window badge and product icon comes from **one palette*
 3. **Products pick a family by what they're about**, not by personal taste: fan/community products lean rose, listening/vinyl/editorial lean amber, data/infra lean indigo or teal. Two products may share a family; the glyph tells them apart.
 4. **Green is never an icon color.** It means "live". Using it decoratively dilutes the signal.
 5. **Amber uses dark ink.** It's the only family light enough that white glyphs fail contrast.
-6. **Brand gradient ≠ icon palette.** The hero wordmark and orbs use the brand trio (blue 222° → indigo 252° → violet 282°, from the original site). Icons sit _beside_ the brand; don't paint icons with the wordmark gradient.
+6. **Orbs and wordmark move together; UI and icons don't.** The orbs travel the whole hue wheel (see Motion). The wordmark gradient (`text-gradient`) and the typewriter caret (`bg-orb`) follow them through `--orb-1`/`--orb-3`, set by the background at a text-safe lightness (≥ 5:1 against the page in both themes) and defaulting to `--accent`/`--accent2` without WebGL. Links, focus rings, buttons and the icon palette stay fixed.
 
 ### Adding a new family
 
@@ -64,6 +64,7 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 
 ## Motion (Framer Motion)
 
+- **The orbs change color slowly.** A base hue travels the full wheel every 4 minutes, starting somewhere random each visit, with two neighbors 30° and 60° along (George Francis's recipe). Colors are computed in OKLCH so every hue reads at a similar brightness, with a lift through yellow-green. `src/components/background/color.ts`; the static fallback stays fixed.
 - **The orbs are alive.** On capable devices three smaller orbs follow the pointer (blue leads, indigo and violet trail), the rest lean toward it, a click makes everything bounce away with a short springy wobble, and after 3 seconds without input (or when the pointer leaves the window) they all settle back into their ambient drift. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
 
 - Windows open with a short spring (scale 0.97 → 1, y 24 → 0). Nothing else on the page animates in with them.

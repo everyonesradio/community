@@ -11,6 +11,7 @@
   --color-line: rgb(var(--line));
   --color-accent: rgb(var(--accent));
   --color-accent2: rgb(var(--accent2));
+  --color-orb: rgb(var(--orb-1));
   --color-live: rgb(var(--live));
   --color-warn: rgb(var(--warn));
 
@@ -39,8 +40,8 @@
   background-image: linear-gradient(
     100deg,
     rgb(var(--fg)) 10%,
-    rgb(var(--accent)) 55%,
-    rgb(var(--accent2)) 95%
+    rgb(var(--orb-1)) 55%,
+    rgb(var(--orb-3)) 95%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -87,6 +88,9 @@
     --panel-alpha: 0.66;
     --accent: 37 88 252; /* hue 222 — the original Everyone blue */
     --accent2: 140 46 250; /* hue 282 */
+    /* Follow the orbs' colors (set by the background); default to the accents. */
+    --orb-1: var(--accent);
+    --orb-3: var(--accent2);
     --live: 22 163 74;
     --warn: 217 119 6;
 
