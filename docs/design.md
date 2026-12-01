@@ -64,7 +64,7 @@ Light and dark are designed separately, not inverted: light is warm paper with s
 
 ## Motion (Framer Motion)
 
-- **The orbs change color slowly.** A base hue travels the full wheel every 4 minutes, starting somewhere random each visit, with two neighbors 30° and 60° along (George Francis's recipe). Colors are computed in OKLCH so every hue reads at a similar brightness, with a lift through yellow-green. `src/components/background/color.ts`; the static fallback stays fixed.
+- **The orbs change color slowly.** A base hue travels the full wheel every 2 minutes 40 seconds, starting somewhere random each visit, with two neighbors 30° and 60° along (George Francis's recipe). Colors are computed in OKLCH so every hue reads at a similar brightness, with a lift through yellow-green. `src/components/background/color.ts`; the static fallback stays fixed.
 - **The orbs are alive.** On capable devices three smaller orbs follow the pointer (blue leads, indigo and violet trail), the rest lean toward it, a click makes everything bounce away with a short springy wobble, and after 3 seconds without input (or when the pointer leaves the window) they all settle back into their ambient drift. Physics lives in `src/components/background/motion.ts`; tune the constants there, keep it subtle.
 
 - Windows open with a short spring (scale 0.97 → 1, y 24 → 0). Nothing else on the page animates in with them.
