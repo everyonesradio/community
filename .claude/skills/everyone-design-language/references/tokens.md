@@ -4,17 +4,18 @@ All tokens live in `src/app/globals.css`. Values are RGB channels so Tailwind ca
 
 ## Color roles
 
-| Token                   | Light                                             | Dark                | Use                                                           |
-| ----------------------- | ------------------------------------------------- | ------------------- | ------------------------------------------------------------- |
-| `bg`                    | `244 243 239` warm paper                          | `8 9 14` near-black | Desktop, page background                                      |
-| `fg`                    | `17 17 22`                                        | `236 235 242`       | Body text, primary buttons (`bg-fg text-bg`)                  |
-| `muted`                 | `98 98 110`                                       | `150 150 166`       | Secondary text, labels, timestamps                            |
-| `line`                  | `17 17 22`                                        | `255 255 255`       | Borders and dividers, always with alpha (`/10`, `/15`, `/20`) |
-| `accent`                | `37 88 252` (hue 222, the original Everyone blue) | `110 140 255`       | Links, focus rings, selection, eyebrows                       |
-| `accent2`               | `140 46 250` (hue 282)                            | `182 120 255`       | Second stop of the wordmark gradient                          |
-| `live`                  | `22 163 74`                                       | `74 222 128`        | **Only** for live / healthy status                            |
-| `warn`                  | `217 119 6`                                       | `251 191 36`        | Building / in progress status                                 |
-| `panel` + `panel-alpha` | white @ 0.66                                      | `18 19 28` @ 0.62   | Glass surfaces (via `glass`, `glass-strong`)                  |
+| Token                   | Light                                             | Dark                | Use                                                                                                                                              |
+| ----------------------- | ------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `bg`                    | `244 243 239` warm paper                          | `8 9 14` near-black | Desktop, page background                                                                                                                         |
+| `fg`                    | `17 17 22`                                        | `236 235 242`       | Body text, primary buttons (`bg-fg text-bg`)                                                                                                     |
+| `muted`                 | `98 98 110`                                       | `150 150 166`       | Secondary text, labels, timestamps                                                                                                               |
+| `line`                  | `17 17 22`                                        | `255 255 255`       | Borders and dividers, always with alpha (`/10`, `/15`, `/20`)                                                                                    |
+| `accent`                | `37 88 252` (hue 222, the original Everyone blue) | `110 140 255`       | Links, focus rings, selection, eyebrows                                                                                                          |
+| `accent2`               | `140 46 250` (hue 282)                            | `182 120 255`       | Default second stop of the wordmark gradient                                                                                                     |
+| `orb-1`, `orb-3`        | follows the orbs                                  | follows the orbs    | Wordmark gradient and typewriter caret only. Set by the background at a text-safe lightness; defaults to `accent` / `accent2`. Utility: `bg-orb` |
+| `live`                  | `22 163 74`                                       | `74 222 128`        | **Only** for live / healthy status                                                                                                               |
+| `warn`                  | `217 119 6`                                       | `251 191 36`        | Building / in progress status                                                                                                                    |
+| `panel` + `panel-alpha` | white @ 0.66                                      | `18 19 28` @ 0.62   | Glass surfaces (via `glass`, `glass-strong`)                                                                                                     |
 
 Surfaces inside a window use `bg-fg/2` (cards) or `bg-fg/4` (inputs, hover). Borders are `border-line/10` by default, `/15` for ghost buttons, `/20`–`/25` for dashed "add" cards.
 

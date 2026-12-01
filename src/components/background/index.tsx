@@ -13,6 +13,13 @@ import { createNoise2D } from "simplex-noise";
 
 // ** Local Imports
 import {
+  HUE_OFFSETS,
+  hueAt,
+  paletteAt,
+  textPaletteAt,
+  toChannels,
+} from "./color";
+import {
   createPointer,
   OrbMotion,
   releasePointer,
@@ -25,22 +32,6 @@ import {
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
 const map = (n: number, a1: number, b1: number, a2: number, b2: number) =>
   ((n - a1) / (b1 - a1)) * (b2 - a2) + a2;
-
-/** hsl(h, s%, l%) → 0xRRGGBB */
-const hslToInt = (h: number, s: number, l: number) => {
-  s /= 100;
-  l /= 100;
-  const k = (n: number) => (n + h / 30) % 12;
-  const a = s * Math.min(l, 1 - l);
-  const f = (n: number) =>
-    Math.round(
-      255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))
-    );
-  return (f(0) << 16) + (f(8) << 8) + f(4);
-};
-
-// The original Everyone palette: base hue 222 with two complements.
-const PALETTE = [222, 252, 282].map((h) => hslToInt(h, 95, 50));
 
 const ORB_ALPHA = { light: 0.72, dark: 0.5 } as const;
 
@@ -67,15 +58,16 @@ class Orb {
   baseY = 0;
 
   constructor(
-    fill: number,
+    /** Which hue group (0–2) this orb takes its color from. */
+    readonly group: number,
     private noise: (x: number, y: number) => number,
     options: { radius?: number; follow?: Follow } = {}
   ) {
     this.radius =
       options.radius ?? random(window.innerHeight / 6, window.innerHeight / 3);
     this.motion = new OrbMotion({ follow: options.follow });
-    // Draw once; each frame only moves and scales the shape.
-    this.graphics.circle(0, 0, this.radius).fill(fill);
+    // Draw once in white; color comes from the tint, which changes over time.
+    this.graphics.circle(0, 0, this.radius).fill(0xffffff);
   }
 
   step(bounds: Bounds, pointer: PointerState, weight: number, dt: number) {
@@ -140,20 +132,20 @@ export default function Background({ onReady }: { onReady?: () => void }) {
 
         const drifters = Array.from(
           { length: 8 },
-          (_, i) => new Orb(PALETTE[i % PALETTE.length], noise)
+          (_, i) => new Orb(i % HUE_OFFSETS.length, noise)
         );
         // Three smaller orbs chase the pointer, each trailing the one before.
         const h = window.innerHeight;
         const followers = [
-          new Orb(PALETTE[0], noise, {
+          new Orb(0, noise, {
             radius: h / 6,
             follow: { rate: 3.4, dx: 0, dy: 0 },
           }),
-          new Orb(PALETTE[1], noise, {
+          new Orb(1, noise, {
             radius: h / 7.5,
             follow: { rate: 2.3, dx: 70, dy: 40 },
           }),
-          new Orb(PALETTE[2], noise, {
+          new Orb(2, noise, {
             radius: h / 8.5,
             follow: { rate: 1.2, dx: -70, dy: 55 },
           }),
@@ -161,12 +153,32 @@ export default function Background({ onReady }: { onReady?: () => void }) {
         const orbs = [...drifters, ...followers];
         orbs.forEach((orb) => layer.addChild(orb.graphics));
 
+        // A new starting hue each visit; the wheel then turns slowly.
+        const startHue = Math.random() * 360;
+        const startedAt = performance.now();
+        const root = document.documentElement;
+        let lastTextPaint = -Infinity;
+        const paint = (hue: number, now = performance.now()) => {
+          const palette = paletteAt(hue);
+          orbs.forEach((orb) => (orb.graphics.tint = palette[orb.group]));
+          // The wordmark and caret follow at a text-safe lightness, a few times a second.
+          if (now - lastTextPaint < 250) return;
+          lastTextPaint = now;
+          const text = textPaletteAt(hue, root.classList.contains("dark"));
+          root.style.setProperty("--orb-1", toChannels(text[0]));
+          root.style.setProperty("--orb-3", toChannels(text[2]));
+        };
+        paint(startHue);
+
         const pointer = createPointer();
         const clicks: Click[] = [];
         let weight = 0;
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           orbs.forEach((orb) => orb.step(bounds, pointer, 0, 0));
+          // No repaint loop to follow theme changes, so the text keeps the default accents.
+          root.style.removeProperty("--orb-1");
+          root.style.removeProperty("--orb-3");
           return;
         }
 
@@ -203,6 +215,7 @@ export default function Background({ onReady }: { onReady?: () => void }) {
             orbs.forEach((orb) => orb.motion.kick(click, orb.baseX, orb.baseY));
           }
           orbs.forEach((orb) => orb.step(bounds, pointer, weight, dt));
+          paint(hueAt(startHue, (performance.now() - startedAt) / 1000));
         });
       });
 
@@ -211,6 +224,8 @@ export default function Background({ onReady }: { onReady?: () => void }) {
       layerRef.current = null;
       if (onResize) window.removeEventListener("resize", onResize);
       detachPointer?.();
+      document.documentElement.style.removeProperty("--orb-1");
+      document.documentElement.style.removeProperty("--orb-3");
       if (ready) app.destroy({ removeView: false }, { children: true });
       canvas.remove();
     };
