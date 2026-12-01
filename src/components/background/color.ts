@@ -10,7 +10,7 @@
 export const HUE_OFFSETS = [0, 30, 60] as const;
 
 /** Seconds for the base hue to travel the full wheel. */
-export const CYCLE_SECONDS = 240;
+export const CYCLE_SECONDS = 160;
 
 const LIGHTNESS = 0.58;
 /** Extra lightness at the center of the yellow-green band. */
@@ -84,7 +84,7 @@ export const paletteAt = (baseHue: number) =>
   HUE_OFFSETS.map((offset) => orbColor(baseHue + offset));
 
 /** Text-safe lightness: dark enough on warm paper, light enough on near-black. */
-const TEXT_LIGHTNESS = { light: 0.5, dark: 0.76 } as const;
+const TEXT_LIGHTNESS = { light: 0.56, dark: 0.72 } as const;
 const TEXT_CHROMA = 0.2;
 
 /**
