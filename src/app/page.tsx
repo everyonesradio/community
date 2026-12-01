@@ -47,15 +47,15 @@ export default function Desktop() {
           className='mt-5 max-w-xl text-lg leading-relaxed text-fg/75 sm:text-xl'
         >
           <span className='font-semibold text-fg'>
-            Music is better when everyone builds it.
+            Music is better when everyone's involved.
           </span>{" "}
-          We build for artists, labels and music-tech teams: open-source music
-          software made with the people who use it, and AI &amp; product
-          consulting from people who&apos;ve shipped in music.
+          We build for artists, labels and music teams building what's next:
+          open-source music software made with the people who use it, and AI
+          &amp; product consulting from people who&apos;ve shipped in music.
         </motion.p>
         <motion.div {...rise(0.34)} className='mt-8 flex flex-wrap gap-3'>
           <a href={`mailto:${site.email}`} className='btn-primary'>
-            <FiMail /> Get in touch
+            <FiMail /> Work with us
           </a>
           <Link href='/mission' className='btn-ghost'>
             Our mission
