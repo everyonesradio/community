@@ -78,13 +78,15 @@ Mixtape (make something for someone) and Needle Drop (a daily game) become one g
 1. **Play.** A room of 3D instruments: a pad, keys, a bass, a mic with vocal chops. Each one is played with taps or keys and sounds good from the first touch.
 2. **Build the song.** Record a part on each instrument, then stack the parts into sections (intro, verse, hook) like blocks.
 3. **Send it.** A song is shared as a link that plays it back in the same room. The link holds what was played, not an audio file, so it's light and anyone who opens it can **flip it**: keep your parts and add their own.
-4. **Come back.** A daily prompt ("a beat with only three sounds", "finish this hook") keeps it a game. Finishing prompts unlocks new instruments and kits.
+4. **Come back.** A daily song, revealed one instrument at a time: first just the drums, and every wrong guess brings in the next part (bass, keys, vocals). Guess it in fewer parts for a better score, then that song's kit opens on the instruments to play and flip.
+
+**Sending.** A song goes out on a tape with a handwritten label. If it's a flip of an artist's song, whoever gets it hears your version first, then has to guess the original. Every artist's kit links to where to buy their music.
 
 **Campaigns.** An artist or label turns its catalog into a kit: its own stems on the instruments, before a release or a tour. Fans make songs from it and send them around; the artist picks favorites and shares them. Each campaign states up front what the artist may do with fans' songs.
 
 **Sounds come from people.** The default kits are recorded by artists in the Everyone community and paid for. Campaign kits use stems the artist supplies. Splitting a mix into stems is only done with the artist's approval. Nothing is generated.
 
-The name is open. Working ideas: **Bounce** (bouncing is how a producer exports a finished song to send it), **Dub** (dubbing a tape for a friend, dub mixing parts in and out), **Jam**.
+The name is open. Working ideas: **Four Track** (a cassette you record four parts on: four parts revealed, four parts you play, a tape you send), **Soundcheck**, **Overdub**, **Bounce**, **Dub**.
 
 ## Later: connecting products
 
