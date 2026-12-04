@@ -11,7 +11,7 @@ Direction:
 1. **Grow FanSync** into the place an artist keeps their fans: release pages, stubs, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
 2. **Start Tour Guide**: show prep, day sheets, guest list, merch table and settlement, in one shared place per tour.
 3. **Grow Algorhythm** for crate diggers: Rabbit Hole and Crate Map.
-4. **Build one game for music lovers**: a song revealed stem by stem, then yours to flip and send to a friend.
+4. **Build one game for music lovers**: 3D instruments in the browser. Make a song, send it, and let people flip it.
 
 No AI-generated audio, anywhere.
 
@@ -71,18 +71,20 @@ Algorhythm already turns a scan into streaming links and a find in the public Li
 
 Crate Map reverses the Library's "no city field" decision, so it needs a yes first.
 
-## 4. A game: Mixtape, Needle Drop and the Stem Beatpad
+## 4. A game: make a song in the browser and send it
 
-Mixtape (make something for someone) and Needle Drop (guess the song) become one game, built on the [Stem Beatpad](https://foil-zinnia-4e5.notion.site/Stem-Beatpad-6d13f98ecf8546a8b500aaffc9afffbd) (a 3D pad that plays, loops and records an artist's stems).
+Mixtape (make something for someone) and Needle Drop (a daily game) become one game, grown from the [Stem Beatpad](https://foil-zinnia-4e5.notion.site/Stem-Beatpad-6d13f98ecf8546a8b500aaffc9afffbd): **3D instruments you play in the browser. Make a song from them and send it to someone.** Anyone can make music, no lessons and no software to learn.
 
-1. **Guess.** Each day's song starts with one stem: just the drums. Every wrong guess unmutes another: bass, keys, then vocals.
-2. **Play.** Once you've got it (or given up), the whole pad opens. Play the stems, loop them, record a flip.
-3. **Send.** Your flip goes to a friend on a tape with a handwritten label. They hear your version first and have to guess the song too.
-4. **Buy.** Every song links to where to buy it from the artist.
+1. **Play.** A room of 3D instruments: a pad, keys, a bass, a mic with vocal chops. Each one is played with taps or keys and sounds good from the first touch.
+2. **Build the song.** Record a part on each instrument, then stack the parts into sections (intro, verse, hook) like blocks.
+3. **Send it.** A song is shared as a link that plays it back in the same room. The link holds what was played, not an audio file, so it's light and anyone who opens it can **flip it**: keep your parts and add their own.
+4. **Come back.** A daily prompt ("a beat with only three sounds", "finish this hook") keeps it a game. Finishing prompts unlocks new instruments and kits.
 
-Artists and labels run their own edition with stems they supply, before a release or a tour. Stems come from the artist. Separating a mix into stems is only done with the artist's approval, and nothing is generated.
+**Campaigns.** An artist or label turns its catalog into a kit: its own stems on the instruments, before a release or a tour. Fans make songs from it and send them around; the artist picks favorites and shares them. Each campaign states up front what the artist may do with fans' songs.
 
-The name is open. Working ideas: **Dub** (dubbing a tape for a friend, dub mixing stems in and out, a dubplate cut for one person), **Unmute**, **Solo**.
+**Sounds come from people.** The default kits are recorded by artists in the Everyone community and paid for. Campaign kits use stems the artist supplies. Splitting a mix into stems is only done with the artist's approval. Nothing is generated.
+
+The name is open. Working ideas: **Bounce** (bouncing is how a producer exports a finished song to send it), **Dub** (dubbing a tape for a friend, dub mixing parts in and out), **Jam**.
 
 ## Later: connecting products
 
@@ -95,5 +97,6 @@ FanSync could connect to other music apps and APIs (ours and other people's) so 
 
 ## Open questions
 
-- Who supplies the game's first stems? The Stem Beatpad's stems (THEFOODLORD & Dir. Tetsuo) are the obvious start, if they agree.
+- Who supplies the game's first campaign kit? The Stem Beatpad's stems (THEFOODLORD & Dir. Tetsuo) are the obvious start, if they agree.
+- What a campaign's terms say about fans' songs: credit, sharing, and whether the artist can release them.
 - Spotify's extended-quota rules affect pre-save. Check what Apple Music and Deezer allow before committing to release pages.
