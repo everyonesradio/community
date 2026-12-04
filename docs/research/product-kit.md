@@ -9,9 +9,9 @@ The point of Jellykit isn't that it has 547 tools. It's **one front door, one sm
 Direction:
 
 1. **Grow FanSync** into the place an artist keeps their fans: release pages, stubs, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
-2. **Start Tour Guide**: show prep, day sheets, guest list, merch table and settlement, in one shared place per tour.
+2. **Start Tour Guide**: show prep, band & crew, day sheets, run of show, guest list, merch table and settlement, in one shared place per tour.
 3. **Grow Algorhythm** for crate diggers: Rabbit Hole and Crate Map.
-4. **Build one game for music lovers**: 3D instruments in the browser. Make a song, send it, and let people flip it.
+4. **Build Bounce**, a game for music lovers: 3D instruments in the browser. Make a song, send it, and let people flip it.
 
 No AI-generated audio, anywhere.
 
@@ -71,7 +71,7 @@ Algorhythm already turns a scan into streaming links and a find in the public Li
 
 Crate Map reverses the Library's "no city field" decision, so it needs a yes first.
 
-## 4. A game: make a song in the browser and send it
+## 4. Bounce: make a song in the browser and send it
 
 Mixtape (make something for someone) and Needle Drop (a daily game) become one game, grown from the [Stem Beatpad](https://foil-zinnia-4e5.notion.site/Stem-Beatpad-6d13f98ecf8546a8b500aaffc9afffbd): **3D instruments you play in the browser. Make a song from them and send it to someone.** Anyone can make music, no lessons and no software to learn.
 
@@ -86,7 +86,7 @@ Mixtape (make something for someone) and Needle Drop (a daily game) become one g
 
 **Sounds come from people.** The default kits are recorded by artists in the Everyone community and paid for. Campaign kits use stems the artist supplies. Splitting a mix into stems is only done with the artist's approval. Nothing is generated.
 
-The name is open. Working ideas: **Four Track** (a cassette you record four parts on: four parts revealed, four parts you play, a tape you send), **Soundcheck**, **Overdub**, **Bounce**, **Dub**.
+Scoped in [everyonesradio/bounce](https://github.com/everyonesradio/bounce) ([roadmap](https://github.com/everyonesradio/bounce/issues/6)).
 
 ## Later: connecting products
 
