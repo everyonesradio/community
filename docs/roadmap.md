@@ -118,6 +118,7 @@ The public page is `/roadmap` (data in `src/data/roadmap.ts`). It's hidden from 
 - Spin out products that find traction; Everyone keeps a stake
 - Angel cheques once there's a track record
 - A separate vehicle for partnership equity, apart from the operating company
+- FanSync integrations: connect FanSync to other music apps and APIs, ours and partners', so artists see more of their fans in one place. Each product stays standalone until then.
 
 ---
 
