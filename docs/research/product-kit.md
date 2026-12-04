@@ -8,9 +8,10 @@ The point of Jellykit isn't that it has 547 tools. It's **one front door, one sm
 
 Direction:
 
-1. **Grow FanSync** into the place an artist keeps their fans: release pages, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
+1. **Grow FanSync** into the place an artist keeps their fans: release pages, stubs, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
 2. **Start Tour Guide**: show prep, day sheets, guest list, merch table and settlement, in one shared place per tour.
-3. **Build fun apps for music lovers**, the way Algorhythm and Playlist Archives work: Stubs, Mixtape, Rabbit Hole, Needle Drop, Crate Map.
+3. **Grow Algorhythm** for crate diggers: Rabbit Hole and Crate Map.
+4. **Build one game for music lovers**: a song revealed stem by stem, then yours to flip and send to a friend.
 
 No AI-generated audio, anywhere.
 
@@ -45,6 +46,7 @@ FanSync is its own product. Today it gives a fan a license: a photo, a signature
 | Release pages & pre-save          | A page for each release on the artist's domain; "notify me", then pre-save; release-day email                                    | [#108](https://github.com/everyonesradio/fan-sync/issues/108) |
 | Inner Circle membership           | Tiers earned from what a fan does in FanSync, presale codes, member drops, an optional paid tier through the artist's own Stripe | [#109](https://github.com/everyonesradio/fan-sync/issues/109) |
 | Private listens                   | Unreleased music for press, curators and Inner Circle fans: links for each person, streaming only, a listen log                  | [#110](https://github.com/everyonesradio/fan-sync/issues/110) |
+| Stubs                             | Fans claim the shows they went to and get a ticket stub on their license; the artist sees who was in the room                    | [#112](https://github.com/everyonesradio/fan-sync/issues/112) |
 
 ## 2. Tour Guide
 
@@ -58,17 +60,29 @@ Everything a tour needs in one place:
 
 It stands on its own. Offline first, because venues have bad signal.
 
-## 3. Five apps for music lovers
+## 3. Algorhythm grows
 
-Each one is free and small, works without an account, and stands on its own. Each can also be set up for an artist or label, so the same app that delights fans is a demo for consulting.
+Algorhythm already turns a scan into streaming links and a find in the public Library. Two features make it a place to dig, not just look up:
 
-| App             | The fun part                                                                                                                                                                                              | Built on                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| **Stubs**       | Log every show you've been to and get a wall of ticket stubs, with setlists, stats and the first time you saw each artist. A band can run its own version: "every show we've played, with who was there." | setlist.fm                    |
-| **Mixtape**     | Make a mixtape for someone: pick the songs, write the J-card by hand, record a short spoken intro. It plays on whatever service they use. Labels can run one around a release.                            | Streaming links (any service) |
-| **Rabbit Hole** | Start from any song and follow where it leads: samples, covers, who played on it, the studio, the producer's other records. A map you keep clicking through.                                              | MusicBrainz, Discogs          |
-| **Needle Drop** | A daily game: a few seconds of a song, guess it in as few tries as you can. Any artist or label can run one for their own catalog, which works well before a release or a tour.                           | Deezer 30-second previews     |
-| **Crate Map**   | A community map of independent record stores and listening bars, plus what people found there. Log what you found on the shelf.                                                                           | Community submissions         |
+| Feature         | What it does                                                                                                                      | Issue                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Rabbit Hole** | Follow any record through its credits, studio, samples and the people on it. Every name leads to more records. A trail is a link. | [#64](https://github.com/everyonesradio/algorhythm/issues/64) |
+| **Crate Map**   | Optionally tag a find with the store it came from. Store pages and a map of independent record stores, built from real finds.     | [#65](https://github.com/everyonesradio/algorhythm/issues/65) |
+
+Crate Map reverses the Library's "no city field" decision, so it needs a yes first.
+
+## 4. A game: Mixtape, Needle Drop and the Stem Beatpad
+
+Mixtape (make something for someone) and Needle Drop (guess the song) become one game, built on the [Stem Beatpad](https://foil-zinnia-4e5.notion.site/Stem-Beatpad-6d13f98ecf8546a8b500aaffc9afffbd) (a 3D pad that plays, loops and records an artist's stems).
+
+1. **Guess.** Each day's song starts with one stem: just the drums. Every wrong guess unmutes another: bass, keys, then vocals.
+2. **Play.** Once you've got it (or given up), the whole pad opens. Play the stems, loop them, record a flip.
+3. **Send.** Your flip goes to a friend on a tape with a handwritten label. They hear your version first and have to guess the song too.
+4. **Buy.** Every song links to where to buy it from the artist.
+
+Artists and labels run their own edition with stems they supply, before a release or a tour. Stems come from the artist. Separating a mix into stems is only done with the artist's approval, and nothing is generated.
+
+The name is open. Working ideas: **Dub** (dubbing a tape for a friend, dub mixing stems in and out, a dubplate cut for one person), **Unmute**, **Solo**.
 
 ## Later: connecting products
 
@@ -81,5 +95,5 @@ FanSync could connect to other music apps and APIs (ours and other people's) so 
 
 ## Open questions
 
-- Which fan app goes first? Needle Drop is the fastest to build and the easiest to share. Stubs has the most to show over time.
+- Who supplies the game's first stems? The Stem Beatpad's stems (THEFOODLORD & Dir. Tetsuo) are the obvious start, if they agree.
 - Spotify's extended-quota rules affect pre-save. Check what Apple Music and Deezer allow before committing to release pages.
