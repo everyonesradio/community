@@ -20,12 +20,12 @@ Call notes or the inbound message, who the client is (artist/manager, label/dist
 
 ## Pick the shape
 
-Start from the packages in `src/data/services.ts` and adapt:
+Start from the path in `src/data/services.ts` (strategy, build, run). A client can take one step or several in order:
 
-- **AI Audit** (2 weeks): they don't know where AI fits. Output: prioritized opportunities, effort, risk, a recommended first build.
-- **Product Sprint** (4–6 weeks): a known problem that needs a working prototype tested with real artists or fans.
-- **Fractional Product Lead** (monthly): a team that needs senior product leadership.
-- **Custom**: integrations, MVPs, infrastructure. Still name the outcome and the end date.
+- **01 Strategy · AI & Product Audit** (2 weeks): they don't know where AI or product work fits. Output: opportunities ranked by effort, risk and payoff, a roadmap, a recommended first build.
+- **02 Build · Product Sprint** (4–6 weeks): a known problem that needs a working prototype tested with real artists or fans.
+- **03 Build · Integrations & Infrastructure** (scoped): connecting streaming, live, analytics or metadata services; pipelines, dashboards, artist and label infrastructure. Still name the outcome and the end date.
+- **04 Run · Fractional Product Lead** (monthly): a team that needs senior product leadership, or someone to look after what we built after launch.
 
 ## Structure (one page)
 
