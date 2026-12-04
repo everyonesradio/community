@@ -44,7 +44,8 @@ The Notion page, shibuyaaa.com, measureofmusic.com, the TechCrunch article and L
 
 ## Services (`src/data/services.ts`)
 
-- [ ] Confirm the three packages (AI Audit, Product Sprint, Fractional Product Lead), their lengths and "You get" lines.
+- [ ] Confirm the four steps of the path (AI & Product Audit, Product Sprint, Integrations & Infrastructure, Fractional Product Lead), their lengths and what's included.
+- [ ] Swap the "Example work" links from our own products to client work once you're happy to name clients.
 - [ ] Add 2–3 example engagements or past clients once you're happy to name them.
 - [ ] Swap `site.links.consulting` (currently email) for a booking link if you use Cal.com or Calendly.
 

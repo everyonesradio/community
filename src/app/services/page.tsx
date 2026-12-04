@@ -8,13 +8,20 @@ import { FiArrowRight, FiCheck, FiMail } from "react-icons/fi";
 // ** APIs, Custom Components, Hooks, Utils, etc.
 import { Window, WindowHeader } from "@/components/window";
 import { site } from "@/config/site";
-import { audiences, packages, practices, steps } from "@/data/services";
+import {
+  audiences,
+  intro,
+  path,
+  reasons,
+  steps,
+  unsure,
+} from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "AI & product consulting for artists, labels and music-tech teams, built for the long term.",
+    "AI & product consulting and product development for artists, labels and music-tech teams. You own what we build.",
   path: "/services",
 });
 
@@ -24,83 +31,84 @@ const H2 = ({ children }: { children: React.ReactNode }) => (
   </h2>
 );
 
+const StartButton = ({ ghost = false }: { ghost?: boolean }) => (
+  <a
+    href={site.links.consulting}
+    className={ghost ? "btn-ghost" : "btn-primary"}
+  >
+    <FiMail /> Start a conversation
+  </a>
+);
+
 export default function Services() {
   return (
     <Window dir='services' path='~/everyone/services.md'>
       <div className='flex flex-col justify-between gap-6 lg:flex-row lg:items-end'>
         <WindowHeader
           eyebrow='# consulting'
-          title='AI & product for music.'
-          highlight='for music.'
+          title={intro.title}
+          highlight={intro.highlight}
         >
-          We help artists, labels and music-tech teams figure out what to build,
-          then build it with them. We work like partners, not vendors, and
-          we&apos;re in it for the long term.
+          {intro.text}
         </WindowHeader>
-        <a
-          href={site.links.consulting}
-          className='btn-primary mb-8 shrink-0 self-start lg:self-auto'
-        >
-          <FiMail /> Start a conversation
-        </a>
+        <div className='mb-8 shrink-0 self-start lg:self-auto'>
+          <StartButton />
+        </div>
       </div>
 
-      <section aria-labelledby='practices'>
+      <section aria-labelledby='path'>
         <H2>
-          <span id='practices'>## what we do</span>
+          <span id='path'>## the path</span>
         </H2>
-        <div className='mt-4 grid gap-4 md:grid-cols-2'>
-          {practices.map((p) => (
-            <article
-              key={p.name}
-              className='rounded-2xl border border-line/10 bg-fg/2 p-6'
-            >
-              <h3 className='text-xl font-semibold'>{p.name}</h3>
-              <p className='mt-2 text-muted'>{p.summary}</p>
-              <ul className='mt-4 space-y-2'>
-                {p.items.map((i) => (
-                  <li key={i} className='flex gap-2.5 text-sm'>
-                    <FiCheck className='mt-0.5 shrink-0 text-accent' />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className='mt-14' aria-labelledby='packages'>
-        <H2>
-          <span id='packages'>## ways to work together</span>
-        </H2>
-        <ol className='mt-4 grid gap-4 md:grid-cols-3'>
-          {packages.map((p, i) => (
+        <ol className='mt-4 divide-y divide-line/10 border-y border-line/10'>
+          {path.map((s, i) => (
             <li
-              key={p.name}
-              className='flex flex-col rounded-2xl border border-line/10 p-5'
+              key={s.name}
+              className='grid gap-3 py-6 md:grid-cols-[180px_1fr] md:gap-8'
             >
-              <div className='flex items-center justify-between'>
-                <span className='font-mono text-xs text-muted'>0{i + 1}</span>
-                <span className='chip'>{p.length}</span>
-              </div>
-              <h3 className='mt-3 text-lg font-semibold'>{p.name}</h3>
-              <p className='mt-1.5 flex-1 text-sm leading-relaxed text-muted'>
-                {p.description}
-              </p>
-              <p className='mt-4 border-t border-line/10 pt-3 text-sm'>
-                <span className='font-mono text-[10px] tracking-widest text-muted uppercase'>
-                  You get
+              <div className='flex items-center gap-3 md:flex-col md:items-start md:gap-2'>
+                <span className='font-mono text-xs tracking-[0.2em] text-muted uppercase'>
+                  0{i + 1} · {s.stage}
                 </span>
-                <br />
-                {p.outcome}
-              </p>
+                <span className='chip'>{s.length}</span>
+              </div>
+              <div>
+                <h3 className='text-xl font-semibold'>{s.name}</h3>
+                <p className='mt-1 text-fg/80'>{s.promise}</p>
+                <ul className='mt-4 grid gap-2 sm:grid-cols-2'>
+                  {s.included.map((item) => (
+                    <li key={item} className='flex gap-2.5 text-sm text-muted'>
+                      <FiCheck className='mt-0.5 shrink-0 text-accent' />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {s.example && (
+                  <p className='mt-4 text-sm'>
+                    <span className='font-mono text-[10px] tracking-widest text-muted uppercase'>
+                      Example work
+                    </span>{" "}
+                    <Link
+                      href={s.example.href}
+                      className='underline decoration-line/30 underline-offset-4 hover:decoration-accent'
+                    >
+                      {s.example.text}
+                    </Link>
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ol>
-        <p className='mt-3 text-sm text-muted'>
-          Pricing is scoped per project. Something else in mind? Ask.
-        </p>
+        <div className='mt-6 flex flex-col gap-4 rounded-2xl border border-line/10 bg-fg/2 p-6 sm:flex-row sm:items-center sm:justify-between'>
+          <div>
+            <p className='font-semibold'>{unsure.title}</p>
+            <p className='mt-1 text-sm text-muted'>{unsure.text}</p>
+          </div>
+          <div className='shrink-0'>
+            <StartButton ghost />
+          </div>
+        </div>
       </section>
 
       <div className='mt-14 grid gap-10 lg:grid-cols-2'>
@@ -141,36 +149,23 @@ export default function Services() {
         </section>
       </div>
 
-      <section className='mt-14 rounded-2xl border border-line/10 bg-fg/2 p-6 sm:p-8'>
-        <h2 className='text-2xl font-semibold tracking-tight'>
+      <section
+        className='mt-14 rounded-2xl border border-line/10 bg-fg/2 p-6 sm:p-8'
+        aria-labelledby='why'
+      >
+        <h2 id='why' className='text-2xl font-semibold tracking-tight'>
           Why work with us
         </h2>
         <ul className='mt-4 grid gap-4 text-sm sm:grid-cols-3'>
-          <li>
-            <p className='font-semibold'>We&apos;re in the industry</p>
-            <p className='mt-1 text-muted'>
-              Years of building music products, not a generalist agency learning
-              on your budget.
-            </p>
-          </li>
-          <li>
-            <p className='font-semibold'>Artists on tap</p>
-            <p className='mt-1 text-muted'>
-              Prototypes get tested by real artists and fans from the Everyone
-              community.
-            </p>
-          </li>
-          <li>
-            <p className='font-semibold'>You own it</p>
-            <p className='mt-1 text-muted'>
-              Clear IP terms. Open source only when you want it to be.
-            </p>
-          </li>
+          {reasons.map((r) => (
+            <li key={r.name}>
+              <p className='font-semibold'>{r.name}</p>
+              <p className='mt-1 text-muted'>{r.text}</p>
+            </li>
+          ))}
         </ul>
         <div className='mt-6 flex flex-wrap gap-3'>
-          <a href={site.links.consulting} className='btn-primary'>
-            <FiMail /> Start a conversation
-          </a>
+          <StartButton />
           <Link href='/products' className='btn-ghost'>
             See what we&apos;ve built <FiArrowRight />
           </Link>

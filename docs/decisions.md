@@ -2,6 +2,14 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-12: Services as one path
+
+- **The services page is one numbered path: strategy, build, run.** Four steps (AI & Product Audit, Product Sprint, Integrations & Infrastructure, Fractional Product Lead), each with one promise, what's included and example work. "Take one step or the whole path." Replaces the separate practices and packages sections.
+- **Ownership leads.** The headline is "Music software, built with you and owned by you.", since ownership is the mission and was buried in the handover step.
+- **Example work is real.** It links to our own products and the API Index until client work can be named. No logo walls, no unverified numbers.
+- **"Start a conversation" stays** as the CTA: more human than "Start a project".
+- **Why:** HIFI Labs' services page (Dec 2026) reads as one path with a repeated format and one way in, and it's easier to scan than our four sections were.
+
 ### 2026-12: Page titles share the gradient
 
 - **Every page title carries the orb gradient on one phrase**, like the mission's "software problem." `WindowHeader` takes a `highlight` (the phrase); without it the whole title takes the gradient. Product pages gradient the product name. One look across pages instead of a one-off on mission.

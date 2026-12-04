@@ -8,8 +8,8 @@ export const contentType = ogContentType;
 export default function Image() {
   return renderOg({
     path: "~/everyone/services.md",
-    title: "AI & product for music.",
-    subtitle: "Consulting for artists, labels and music-tech teams.",
+    title: "Music software, built with you and owned by you.",
+    subtitle: "AI & product consulting and product development for music.",
     family: "violet",
   });
 }
