@@ -26,7 +26,7 @@ Not on the roadmap yet. Add freely; promote to `roadmap.md` when something earns
 - **Vinyl-bar companion** (Algorhythm direction): what's playing right now, tip the selector, buy the record.
 - **FanSync integrations** (later, needs partners): connect FanSync to other music apps and APIs. Parked in Phase 04 of `roadmap.md`.
 - **Tour Guide**: show prep, day sheets, guest list, merch table and settlement for a tour.
-- **Fan apps**: Stubs (every show you've been to), Mixtape (a mixtape for someone), Rabbit Hole (follow a song's samples and credits), Needle Drop (a daily guess-the-song game), Crate Map (record stores and finds). Details in `research/product-kit.md`.
+- **Fan ideas, folded in:** Stubs is a FanSync feature; Rabbit Hole and Crate Map are Algorhythm features; Mixtape and Needle Drop become Bounce: 3D instruments in the browser, make a song and send it. Details in `research/product-kit.md`.
 
 ## Business
 

@@ -8,9 +8,10 @@ The point of Jellykit isn't that it has 547 tools. It's **one front door, one sm
 
 Direction:
 
-1. **Grow FanSync** into the place an artist keeps their fans: release pages, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
-2. **Start Tour Guide**: show prep, day sheets, guest list, merch table and settlement, in one shared place per tour.
-3. **Build fun apps for music lovers**, the way Algorhythm and Playlist Archives work: Stubs, Mixtape, Rabbit Hole, Needle Drop, Crate Map.
+1. **Grow FanSync** into the place an artist keeps their fans: release pages, stubs, private listens and an Inner Circle membership. Scoped in [fan-sync#111](https://github.com/everyonesradio/fan-sync/issues/111).
+2. **Start Tour Guide**: show prep, band & crew, day sheets, run of show, guest list, merch table and settlement, in one shared place per tour.
+3. **Grow Algorhythm** for crate diggers: Rabbit Hole and Crate Map.
+4. **Build Bounce**, a game for music lovers: 3D instruments in the browser. Make a song, send it, and let people flip it.
 
 No AI-generated audio, anywhere.
 
@@ -45,6 +46,7 @@ FanSync is its own product. Today it gives a fan a license: a photo, a signature
 | Release pages & pre-save          | A page for each release on the artist's domain; "notify me", then pre-save; release-day email                                    | [#108](https://github.com/everyonesradio/fan-sync/issues/108) |
 | Inner Circle membership           | Tiers earned from what a fan does in FanSync, presale codes, member drops, an optional paid tier through the artist's own Stripe | [#109](https://github.com/everyonesradio/fan-sync/issues/109) |
 | Private listens                   | Unreleased music for press, curators and Inner Circle fans: links for each person, streaming only, a listen log                  | [#110](https://github.com/everyonesradio/fan-sync/issues/110) |
+| Stubs                             | Fans claim the shows they went to and get a ticket stub on their license; the artist sees who was in the room                    | [#112](https://github.com/everyonesradio/fan-sync/issues/112) |
 
 ## 2. Tour Guide
 
@@ -58,17 +60,33 @@ Everything a tour needs in one place:
 
 It stands on its own. Offline first, because venues have bad signal.
 
-## 3. Five apps for music lovers
+## 3. Algorhythm grows
 
-Each one is free and small, works without an account, and stands on its own. Each can also be set up for an artist or label, so the same app that delights fans is a demo for consulting.
+Algorhythm already turns a scan into streaming links and a find in the public Library. Two features make it a place to dig, not just look up:
 
-| App             | The fun part                                                                                                                                                                                              | Built on                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| **Stubs**       | Log every show you've been to and get a wall of ticket stubs, with setlists, stats and the first time you saw each artist. A band can run its own version: "every show we've played, with who was there." | setlist.fm                    |
-| **Mixtape**     | Make a mixtape for someone: pick the songs, write the J-card by hand, record a short spoken intro. It plays on whatever service they use. Labels can run one around a release.                            | Streaming links (any service) |
-| **Rabbit Hole** | Start from any song and follow where it leads: samples, covers, who played on it, the studio, the producer's other records. A map you keep clicking through.                                              | MusicBrainz, Discogs          |
-| **Needle Drop** | A daily game: a few seconds of a song, guess it in as few tries as you can. Any artist or label can run one for their own catalog, which works well before a release or a tour.                           | Deezer 30-second previews     |
-| **Crate Map**   | A community map of independent record stores and listening bars, plus what people found there. Log what you found on the shelf.                                                                           | Community submissions         |
+| Feature         | What it does                                                                                                                      | Issue                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Rabbit Hole** | Follow any record through its credits, studio, samples and the people on it. Every name leads to more records. A trail is a link. | [#64](https://github.com/everyonesradio/algorhythm/issues/64) |
+| **Crate Map**   | Optionally tag a find with the store it came from. Store pages and a map of independent record stores, built from real finds.     | [#65](https://github.com/everyonesradio/algorhythm/issues/65) |
+
+Crate Map reverses the Library's "no city field" decision, so it needs a yes first.
+
+## 4. Bounce: make a song in the browser and send it
+
+Mixtape (make something for someone) and Needle Drop (a daily game) become one game, grown from the [Stem Beatpad](https://foil-zinnia-4e5.notion.site/Stem-Beatpad-6d13f98ecf8546a8b500aaffc9afffbd): **3D instruments you play in the browser. Make a song from them and send it to someone.** Anyone can make music, no lessons and no software to learn.
+
+1. **Play.** A room of 3D instruments: a pad, keys, a bass, a mic with vocal chops. Each one is played with taps or keys and sounds good from the first touch.
+2. **Build the song.** Record a part on each instrument, then stack the parts into sections (intro, verse, hook) like blocks.
+3. **Send it.** A song is shared as a link that plays it back in the same room. The link holds what was played, not an audio file, so it's light and anyone who opens it can **flip it**: keep your parts and add their own.
+4. **Come back.** A daily song, revealed one instrument at a time: first just the drums, and every wrong guess brings in the next part (bass, keys, vocals). Guess it in fewer parts for a better score, then that song's kit opens on the instruments to play and flip.
+
+**Sending.** A song goes out on a tape with a handwritten label. If it's a flip of an artist's song, whoever gets it hears your version first, then has to guess the original. Every artist's kit links to where to buy their music.
+
+**Campaigns.** An artist or label turns its catalog into a kit: its own stems on the instruments, before a release or a tour. Fans make songs from it and send them around; the artist picks favorites and shares them. Each campaign states up front what the artist may do with fans' songs.
+
+**Sounds come from people.** The default kits are recorded by artists in the Everyone community and paid for. Campaign kits use stems the artist supplies. Splitting a mix into stems is only done with the artist's approval. Nothing is generated.
+
+Scoped in [everyonesradio/bounce](https://github.com/everyonesradio/bounce) ([roadmap](https://github.com/everyonesradio/bounce/issues/6)).
 
 ## Later: connecting products
 
@@ -81,5 +99,6 @@ FanSync could connect to other music apps and APIs (ours and other people's) so 
 
 ## Open questions
 
-- Which fan app goes first? Needle Drop is the fastest to build and the easiest to share. Stubs has the most to show over time.
+- Who supplies the game's first campaign kit? The Stem Beatpad's stems (THEFOODLORD & Dir. Tetsuo) are the obvious start, if they agree.
+- What a campaign's terms say about fans' songs: credit, sharing, and whether the artist can release them.
 - Spotify's extended-quota rules affect pre-save. Check what Apple Music and Deezer allow before committing to release pages.
