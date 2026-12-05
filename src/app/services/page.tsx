@@ -36,7 +36,7 @@ const StartButton = ({ ghost = false }: { ghost?: boolean }) => (
     href={site.links.consulting}
     className={ghost ? "btn-ghost" : "btn-primary"}
   >
-    <FiMail /> Start a conversation
+    <FiMail /> Let&apos;s have a conversation
   </a>
 );
 
