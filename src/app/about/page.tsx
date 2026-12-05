@@ -206,7 +206,7 @@ export default function About() {
           <FaDiscord /> Join the community
         </a>
         <a href={site.links.consulting} className='btn-ghost'>
-          <FiMail /> Start a conversation
+          <FiMail /> Let&apos;s have a conversation
         </a>
       </div>
     </Window>

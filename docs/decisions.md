@@ -7,7 +7,7 @@ A short log so we don't relitigate. Newest first. Format: **decision** · why ·
 - **The services page is one numbered path: strategy, build, run.** Four steps (AI & Product Audit, Product Sprint, Integrations & Infrastructure, Fractional Product Lead), each with one promise, what's included and example work. "Take one step or the whole path." Replaces the separate practices and packages sections.
 - **Ownership leads.** The headline is "Music software, built with you and owned by you.", since ownership is the mission and was buried in the handover step.
 - **Example work is real.** It links to our own products and the API Index until client work can be named. No logo walls, no unverified numbers.
-- **"Start a conversation" stays** as the CTA: more human than "Start a project".
+- **"Let's have a conversation" is the CTA** (was "Start a conversation"): more personal, and more human than "Start a project".
 - **Why:** HIFI Labs' services page (Dec 2026) reads as one path with a repeated format and one way in, and it's easier to scan than our four sections were.
 
 ### 2026-12: Page titles share the gradient
