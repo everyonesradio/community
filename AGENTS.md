@@ -79,6 +79,15 @@ Optional engineering skills (Matt Pocock's `grill-with-docs`, `to-spec`, `tdd`, 
 
 Claude subagents in `.claude/agents/`: `design-reviewer` (UI diffs vs the design language, with captures) and `api-curator` (verifies and drafts API Index entries).
 
+## Notion is the project brain
+
+The plan for Community lives in Notion: [Community](https://app.notion.com/p/430a631088a48117a5abdbaaabaabe17). It holds what the project is, the roadmap, decisions, docs and what needs a person. The rules are in [How we run projects](https://app.notion.com/p/430a631088a48140aa61d205d325b057).
+
+- When a change alters the roadmap, a decision, what the product does or its status, update the Notion page in the same session: the date in the Now box, Roadmap, Decisions and Needs a person.
+- Link GitHub issues and PRs from Notion; don't copy them.
+- No Notion access? Say so in the PR body and list what the page needs.
+- Clients, partnerships and money stay in Notion, never in this repo.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

@@ -35,3 +35,5 @@ PR bodies, release notes and summaries follow the voice in `everyone-writing`: b
 ## Docs stay current
 
 A change that alters a decision, the roadmap, the palette or the product lifecycle updates the matching file in `docs/` in the same PR. Technical decisions with trade-offs get an ADR in `docs/adr/`.
+
+The same goes for the Notion project page: see "Notion is the project brain" in `AGENTS.md`.
