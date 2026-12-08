@@ -16,7 +16,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind 4 (CSS-
 
 ```bash
 npm run dev            # localhost:3000
-npm run lint           # ESLint 9 flat config, zero warnings allowed
+npm run lint           # ESLint 9 via @everyonesradio/config, zero warnings allowed
 npm run lint:fix       # autofix, then run format:imports
 npm run format:imports # add the // ** import section banners
 npm run format         # Prettier
@@ -28,7 +28,7 @@ npm run check:links    # check every Music API Index URL (needs outbound network
 
 A husky pre-commit hook runs lint-staged: import banners + Prettier on staged files.
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on every PR. All four pass before a PR is ready.
+Lint and Prettier config come from `@everyonesradio/config`; `eslint.config.mjs` only adds repo ignores. CI (`.github/workflows/ci.yml`) calls the shared workflow, which runs lint, format check, typecheck and build on every PR and on pushes to `main` and `develop`. All four pass before a PR is ready.
 
 ## Where things live
 
@@ -57,7 +57,8 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with. (`.cursor/rules/commit-message-style.mdc`)
 - **PR titles:** short Title Case headline. (`.cursor/rules/pr-title-style.mdc`)
-- **Branches:** `TS-<id>/<slug>`: the Notion ticket ID, then 2–3 words, e.g. `TS-115/fix-links`. Never commit to `main`. (`.cursor/rules/new-work-git-branch.mdc`)
+- **Branches:** `TS-<id>/<slug>`: the Notion ticket ID, then 2–3 words, e.g. `TS-115/fix-links`. Branch from `develop` and open PRs into `develop`. Never commit to `main` or `develop`. (`.cursor/rules/new-work-git-branch.mdc`)
+- **Deploys:** `main` is production, `develop` is staging. Deploy with a PR from `develop` into `main` titled `Deploy to prod (M/D)`, then a PR from `main` into `develop` titled `Sync w/ main (M/D)`.
 - **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetized. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
 - **Comments:** sparing. See `.cursor/rules/comment-style.mdc`.
 - **Naming:** the company is **Everyone**. See `.cursor/rules/product-naming.mdc`.

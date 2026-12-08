@@ -2,6 +2,11 @@
 
 A short log so we don't relitigate. Newest first. Format: **decision** · why · status.
 
+### 2026-12: Shared config and a develop branch
+
+- **Lint, Prettier and CI come from `@everyonesradio/config`**, shared by every Everyone repo. `eslint.config.mjs` only adds our extra ignores; the rules, `import/order` groups (builtins with third-party, matching the banner script) and Prettier settings are the shared ones. `.github/workflows/ci.yml` calls the shared workflow. Zero warnings, banners and husky + lint-staged stay. · One config to keep current instead of one per repo.
+- **`main` is production, `develop` is staging.** Branches come from `develop` and PRs go into `develop`. Deploy is a PR from `develop` into `main` titled `Deploy to prod (M/D)`, then a PR from `main` into `develop` titled `Sync w/ main (M/D)`. · Changes land on staging before they reach the live site.
+
 ### 2026-12: Services as one path
 
 - **The services page is one numbered path: strategy, build, run.** Four steps (AI & Product Audit, Product Sprint, Integrations & Infrastructure, Fractional Product Lead), each with one promise, what's included and example work. "Take one step or the whole path." Replaces the separate practices and packages sections.
@@ -78,7 +83,7 @@ Same setup as RCC (`hard-drive-frontend`), which shares this stack.
 
 - **ESLint 9 flat config** with type-checked `typescript-eslint` rules, `jsx-a11y`, `unused-imports`, and `import/order` separating React/Next → third-party → `@/` → relative → styles. Zero warnings allowed. ESLint 9 rather than 10 because `jsx-a11y` and the import plugin inside `eslint-config-next` don't support 10 yet.
 - **`// **` import section banners** via `scripts/apply-import-banners.mjs` (George's script from RCC). Node builtins sit under Third-Party, so ESLint groups `builtin` with `external` to agree with the script.
-- **Prettier** with the shared RCC/Patchbay `.prettierrc` (double quotes, single quotes in JSX, ES5 trailing commas, 80 columns). CI runs `format:check`.
+- **Prettier** with the shared RCC/Patchbay settings (now from `@everyonesradio/config`) (double quotes, single quotes in JSX, ES5 trailing commas, 80 columns). CI runs `format:check`.
 - **husky + lint-staged** pre-commit: banners and Prettier on staged files.
 
 ### 2026-11: Agent skills and rules
@@ -88,7 +93,7 @@ Modeled on the Patchbay (`hub-frontend`, `hub-api`) and RCC (`hard-drive-fronten
 - **`AGENTS.md` is the universal entry point; `CLAUDE.md` imports it** and adds Claude-specific workflow. Cursor rules in `.cursor/rules/` are the short law; skills in `.claude/skills/everyone-*` are the full detail.
 - **Everyone's own skills are written fresh and committed:** product flow, design language (with a capture script), add a product, API Index, writing, Studio proposals. Two subagents: `design-reviewer`, `api-curator`.
 - **Third-party skills are not vendored** because this repo is public. Matt Pocock's engineering skills install locally via `scripts/update-agent-skills.sh` (gitignored). Bartek Marzec's playbook skills, `deepen-task` and `context-curiosity-decisions` stay in George's private plugin and are referenced, not copied.
-- **George's house style carries over:** lowercase one-line commit messages, Title Case PR titles, no username branch prefixes. Branches are named for the Notion ticket: `TS-115/fix-links`.
+- **George's house style carries over:** lowercase one-line commit messages, Title Case PR titles, no username branch prefixes. Branches are named for the Notion ticket: `TS-115/fix-links`, cut from `develop` (see 2026-12).
 - **Comments: sparing, Patchbay-style, with one open-source exception:** contributor-facing data and config files keep short headers and field docs. RCC's "no comments at all" was too strict for a repo strangers edit. Import section banners adopted (see below).
 - **Issue tracker is GitHub Issues** (Patchbay uses Linear). Public by default; outside issues are a request surface.
 - **American English** everywhere (copy, docs, skills). UK spellings were swept out in the living-orbs PR.
