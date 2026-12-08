@@ -88,7 +88,7 @@ Modeled on the Patchbay (`hub-frontend`, `hub-api`) and RCC (`hard-drive-fronten
 - **`AGENTS.md` is the universal entry point; `CLAUDE.md` imports it** and adds Claude-specific workflow. Cursor rules in `.cursor/rules/` are the short law; skills in `.claude/skills/everyone-*` are the full detail.
 - **Everyone's own skills are written fresh and committed:** product flow, design language (with a capture script), add a product, API Index, writing, Studio proposals. Two subagents: `design-reviewer`, `api-curator`.
 - **Third-party skills are not vendored** because this repo is public. Matt Pocock's engineering skills install locally via `scripts/update-agent-skills.sh` (gitignored). Bartek Marzec's playbook skills, `deepen-task` and `context-curiosity-decisions` stay in George's private plugin and are referenced, not copied.
-- **George's house style carries over:** lowercase one-line commit messages, Title Case PR titles, no username branch prefixes.
+- **George's house style carries over:** lowercase one-line commit messages, Title Case PR titles, no username branch prefixes. Branches are named for the Notion ticket: `TS-115/fix-links`.
 - **Comments: sparing, Patchbay-style, with one open-source exception:** contributor-facing data and config files keep short headers and field docs. RCC's "no comments at all" was too strict for a repo strangers edit. Import section banners adopted (see below).
 - **Issue tracker is GitHub Issues** (Patchbay uses Linear). Public by default; outside issues are a request surface.
 - **American English** everywhere (copy, docs, skills). UK spellings were swept out in the living-orbs PR.
