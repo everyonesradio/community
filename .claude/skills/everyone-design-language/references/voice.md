@@ -21,17 +21,17 @@ Everyone sounds like George talks: a product person and engineer who DJs. Brief,
 
 Verb first. Say what happens.
 
-| Do                    | Not                                                 |
-| --------------------- | --------------------------------------------------- |
-| Join the community    | Sign up                                             |
-| Start a conversation  | Contact us                                          |
-| Submit an API         | Add yours!                                          |
-| Suggest a feature     | Feedback                                            |
-| Open FanSync          | Launch app                                          |
-| Source                | View on GitHub → (fine in prose, long for a button) |
-| Subscribe on Substack | Subscribe!                                          |
-| Host or sponsor       | Partner with us                                     |
-| Read the mission      | Learn more                                          |
+| Do                        | Not                                                 |
+| ------------------------- | --------------------------------------------------- |
+| Join the community        | Sign up                                             |
+| Let's have a conversation | Contact us                                          |
+| Submit an API             | Add yours!                                          |
+| Suggest a feature         | Feedback                                            |
+| Open FanSync              | Launch app                                          |
+| Source                    | View on GitHub → (fine in prose, long for a button) |
+| Subscribe on Substack     | Subscribe!                                          |
+| Host or sponsor           | Partner with us                                     |
+| Read the mission          | Learn more                                          |
 
 ## Page copy pattern
 

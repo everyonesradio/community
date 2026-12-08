@@ -57,7 +57,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with. (`.cursor/rules/commit-message-style.mdc`)
 - **PR titles:** short Title Case headline. (`.cursor/rules/pr-title-style.mdc`)
-- **Branches:** `feature/…`, `fix/…`, `chore/…`, `content/…`. Never commit to `main`.
+- **Branches:** `TS-<id>/<slug>`: the Notion ticket ID, then 2–3 words, e.g. `TS-115/fix-links`. Never commit to `main`. (`.cursor/rules/new-work-git-branch.mdc`)
 - **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetized. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
 - **Comments:** sparing. See `.cursor/rules/comment-style.mdc`.
 - **Naming:** the company is **Everyone**. See `.cursor/rules/product-naming.mdc`.
@@ -78,6 +78,15 @@ Everyone's own skills live in `.claude/skills/everyone-*` and are committed:
 Optional engineering skills (Matt Pocock's `grill-with-docs`, `to-spec`, `tdd`, `code-review`, …) install locally with `./scripts/update-agent-skills.sh`. They are gitignored here because this repo is public; `docs/agents/` holds the config they read (issue tracker, triage labels, domain docs).
 
 Claude subagents in `.claude/agents/`: `design-reviewer` (UI diffs vs the design language, with captures) and `api-curator` (verifies and drafts API Index entries).
+
+## Notion is the project brain
+
+The plan for Community lives in Notion: [Community](https://app.notion.com/p/430a631088a48117a5abdbaaabaabe17). It holds what the project is, the roadmap, decisions, docs and what needs a person. The rules are in [How we run projects](https://app.notion.com/p/430a631088a48140aa61d205d325b057).
+
+- When a change alters the roadmap, a decision, what the product does or its status, update the Notion page in the same session: the date in the Now box, Roadmap, Decisions and Needs a person.
+- Link GitHub issues and PRs from Notion; don't copy them.
+- No Notion access? Say so in the PR body and list what the page needs.
+- Clients, partnerships and money stay in Notion, never in this repo.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
