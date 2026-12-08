@@ -29,25 +29,24 @@
     "simplex-noise": "^4.0.3"
   },
   "devDependencies": {
+    "@everyonesradio/config": "github:everyonesradio/config#main",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-unused-imports": "^4.4.1",
+    "eslint-config-next": "^16.5.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "postcss": "^8",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.73.0"
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": "22.x"
   },
+  "prettier": "@everyonesradio/config/prettier",
   "lint-staged": {
     "*.{ts,tsx}": [
       "node scripts/apply-import-banners.mjs",
