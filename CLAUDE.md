@@ -5,7 +5,7 @@
 ## Start of work
 
 1. `git status -sb` and `git fetch`. Never edit on a stale checkout or on `main`.
-2. If you're on `main`, branch first (`feature/…`, `fix/…`, `chore/…`, `content/…`). If you're already on a feature branch, stay on it.
+2. If you're on `main`, branch first: `TS-<id>/<slug>` from the Notion ticket, e.g. `TS-115/fix-links`. If you're already on a feature branch, stay on it.
 3. For anything non-trivial, load **`everyone-product-flow`** and pick a track before writing code.
 
 ## Before you write UI

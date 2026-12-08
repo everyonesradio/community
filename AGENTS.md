@@ -57,7 +57,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck and build on 
 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with. (`.cursor/rules/commit-message-style.mdc`)
 - **PR titles:** short Title Case headline. (`.cursor/rules/pr-title-style.mdc`)
-- **Branches:** `feature/…`, `fix/…`, `chore/…`, `content/…`. Never commit to `main`.
+- **Branches:** `TS-<id>/<slug>`: the Notion ticket ID, then 2–3 words, e.g. `TS-115/fix-links`. Never commit to `main`. (`.cursor/rules/new-work-git-branch.mdc`)
 - **Imports:** grouped under `// **` section banners (React → Third-Party → `@/` → `../` → `./` → styles), alphabetized. ESLint `import/order` enforces the order; `npm run format:imports` adds the banners.
 - **Comments:** sparing. See `.cursor/rules/comment-style.mdc`.
 - **Naming:** the company is **Everyone**. See `.cursor/rules/product-naming.mdc`.
